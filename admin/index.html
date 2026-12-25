@@ -306,6 +306,70 @@ input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--bo
   .topbar h1{font-size:24px}
   .designs{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ===== premium polish (look only — no feature removed) ===== */
+:root{--radius:22px;--shadow:0 10px 34px rgba(10,45,32,.10),0 2px 8px rgba(10,45,32,.06)}
+@media(prefers-color-scheme:dark){:root{--shadow:0 14px 38px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.35)}}
+body{background:radial-gradient(900px 480px at 85% -120px,rgba(16,163,127,.16),transparent 60%),radial-gradient(700px 420px at -160px 30%,rgba(14,165,233,.10),transparent 60%),var(--bg)}
+.sidebar{background:linear-gradient(180deg,#0a1f16 0%,#0c1712 45%,#07120d 100%);box-shadow:8px 0 34px rgba(0,0,0,.22)}
+.sidebar .brand{border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+.brand-mark{background:linear-gradient(135deg,#10a37f,#0ea5e9);box-shadow:0 8px 20px rgba(16,163,127,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.nav-btn{transition:background .18s,transform .18s}
+.nav-btn:hover{transform:translateX(3px)}
+.nav-btn.active{background:linear-gradient(120deg,var(--accent),#0b8a6a);box-shadow:0 8px 20px rgba(16,163,127,.4)}
+.topbar h1{letter-spacing:-.02em;font-size:30px}
+.sub{font-size:15.5px}
+.search-wrap input{border-radius:17px;padding:16px 16px 16px 48px}
+.search-wrap input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(16,163,127,.18)}
+.card{border-radius:22px;padding:24px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 16px 44px rgba(10,45,32,.14),0 3px 10px rgba(10,45,32,.07)}
+.card h2{letter-spacing:-.01em}
+.num{background:linear-gradient(135deg,rgba(16,163,127,.22),rgba(14,165,233,.18));border:1px solid rgba(16,163,127,.25)}
+.badge{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.btn{background:linear-gradient(120deg,var(--accent),#0b8a6a);box-shadow:0 8px 20px rgba(16,163,127,.32);transition:transform .15s,box-shadow .15s,background .15s;border-radius:15px}
+.btn:hover{box-shadow:0 12px 26px rgba(16,163,127,.4);transform:translateY(-1px)}
+.btn.secondary{background:var(--surface);box-shadow:0 3px 10px rgba(10,45,32,.07)}
+.btn.secondary:hover{background:var(--surface2)}
+.btn.danger{background:linear-gradient(120deg,#e5484d,#c81e1e);box-shadow:0 8px 20px rgba(229,72,77,.3)}
+.btn.reset-btn{box-shadow:none;background:var(--surface2)}
+input[type=text],input[type=url],input[type=password],input[type=datetime-local],textarea,select{border-radius:15px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(16,163,127,.16)}
+.switch .track{box-shadow:inset 0 2px 6px rgba(0,0,0,.18)}
+.switch input:checked + .track{background:linear-gradient(120deg,#16a34a,#10a37f)}
+.stat{border-radius:20px;position:relative;overflow:hidden}
+.stat:before{content:'';position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),#0ea5e9)}
+.stat .num2{letter-spacing:-.02em}
+.phone{border-radius:32px;border-width:3px;box-shadow:0 20px 46px rgba(10,45,32,.18)}
+.phone-bar{background:linear-gradient(180deg,var(--surface),var(--surface2))}
+.design-opt,.anim-opt,.scene-opt,.template-opt{transition:border-color .15s,transform .15s,box-shadow .15s;border-radius:16px}
+.design-opt:hover,.anim-opt:hover,.scene-opt:hover,.template-opt:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(10,45,32,.12)}
+.design-opt.selected,.anim-opt.selected,.scene-opt.selected,.template-opt.selected{box-shadow:0 0 0 3px rgba(16,163,127,.25),0 8px 18px rgba(16,163,127,.18)}
+.preset{transition:transform .18s,box-shadow .18s;box-shadow:0 10px 24px rgba(0,0,0,.18);border:0}
+.preset:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(0,0,0,.24)}
+.preset.selected{outline:3px solid #fff;box-shadow:0 0 0 5px var(--accent),0 16px 32px rgba(0,0,0,.24)}
+.swatch{transition:transform .15s}
+.swatch:hover{transform:scale(1.12)}
+.item{border-radius:17px}
+.alert-card{border-radius:17px}
+.login-card{border-radius:28px}
+.state-line{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 6px}
+.state-chip{display:inline-flex;gap:5px;align-items:center;background:var(--surface2);border:1px solid var(--border);color:var(--text2);font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px}
+.state-chip b{color:var(--text)}
+.state-chip.hot{background:rgba(16,163,127,.13);border-color:rgba(16,163,127,.4);color:var(--accent-dark)}
+@media(prefers-color-scheme:dark){.state-chip.hot{color:#4ade80}}
+.theme-opt{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1.5px solid var(--border);border-radius:16px;padding:14px 15px;margin-top:12px;cursor:pointer;font-weight:400}
+.theme-opt input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent);cursor:pointer}
+.theme-opt b{display:block;font-size:15px}
+.theme-opt small{display:block;color:var(--text2);font-size:13px;font-weight:500;margin-top:2px}
+.theme-opt:has(input:checked){border-color:var(--accent);background:rgba(16,163,127,.09);box-shadow:0 0 0 3px rgba(16,163,127,.16)}
+@media(max-width:860px){
+  .main{padding:18px 13px 96px}
+  .topbar h1{font-size:25px}
+  .card{padding:19px 16px;border-radius:20px}
+  .mobile-nav .nav-btn{box-shadow:0 4px 14px rgba(10,45,32,.09)}
+  .mobile-nav .nav-btn.active{background:linear-gradient(120deg,var(--accent),#0b8a6a)}
+  .state-chip{font-size:12px;padding:5px 9px}
+}
 </style>
 </head>
 <body>
@@ -423,6 +487,7 @@ function switchRow(id,name,hint){
 }
 function saveBtn(section,label){return '<button class="btn big" type="button" data-save="'+section+'">'+label+'</button>'}
 function resetBtn(section,label){return '<button class="btn reset-btn big" type="button" data-reset="'+section+'">↩️ '+(label||'Reset Design to Normal')+'</button>'}
+function stateLine(id){return '<div class="state-line" id="state-'+id+'" aria-live="polite"></div>'}
 
 function buildViews(){
   var nav=VIEWS.map(function(v){return '<button type="button" class="nav-btn" data-view="'+v.id+'"><span class="ic">'+v.icon+'</span>'+v.title+'</button>'}).join('');
@@ -458,33 +523,36 @@ function buildViews(){
       '<div id="activityList"><p class="explain">No activity yet.</p></div>');
 
   var look =
-    card('🪄','One-Tap Themes','Pick a ready theme — design, animation, scene and color change together. Preview below, then save. You can undo.','',
+    card('🪄','One-Tap Themes','A theme changes ONLY the main color and the design style of banner, popup, logo, social links, ad and posts. It does NOT touch your animations, scenes, ON/OFF switches or text — unless you tick the boxes below. Preview first, then save. Undo brings your exact previous settings back.','',
       '<div class="presets" id="presetList"></div>'+
+      '<label class="theme-opt"><input type="checkbox" id="presetAnimScene"> <span><b>Also change animations &amp; scenes</b><small>Theme animation/scene styles replace your current choices. Your Animations ON/OFF switch itself never changes.</small></span></label>'+
+      '<label class="theme-opt"><input type="checkbox" id="presetText"> <span><b>Also add theme banner &amp; popup text and turn them ON</b><small>Without this tick, your banner/popup text and ON/OFF switches stay exactly as they are.</small></span></label>'+
       '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
       '<button class="btn" id="presetSave" type="button" disabled>Save Theme</button>'+
       '<button class="btn secondary" id="presetUndo" type="button" disabled>↩ Undo</button></div>'+
-      '<p class="explain" id="presetNote" style="margin-top:10px">Tap a theme to preview it in the cards below. Nothing changes on the website until you tap Save Theme.</p>')+
-    card('✨','Animations On / Off','One switch for every animation on the website. Each thing below also has its own animation choice.','badgeAnim',
-      switchRow('animOn','Animations','ON = animations and scene decorations show on the website. OFF = clean normal look, no animations and no scene decorations (your scene choices stay saved).')+
+      '<p class="explain" id="presetNote" style="margin-top:10px">Tap a theme to preview it in the cards below. Nothing changes on the website until you tap Save Theme. Maintenance, platforms, APIs and blocked words are never changed by a theme.</p>')+
+    card('✨','Animations On / Off','This is the MASTER switch: it controls animations and scene decorations for EVERYTHING below. Each thing also has its own animation and scene choice in its own card — normal/default for every thing is No Animation + No Scene, so nothing moves or shows until you pick it yourself.','badgeAnim',
+      stateLine('animations')+
+      switchRow('animOn','Animations (master switch)','ON = the animation/scene you picked in each card shows. OFF = clean normal look everywhere, no animations and no scene decorations (your choices stay saved).')+
       '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
       '<option value="slow">🐢 Slow</option><option value="normal">🚶 Normal</option><option value="fast">⚡ Fast</option></select>'+
       saveBtn('animations','Save Animation Settings')+resetBtn('animations','Reset Animations to Normal'))+
     card(2,'Maintenance Mode','Turn ON to close the website. Visitors see a maintenance page instead of the downloader.','badgeMaint',
-      '<div class="editor"><div>'+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
+      '<div class="editor"><div>'+stateLine('maintenance')+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
       '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
       switchRow('maintSchedOn','⏰ Schedule (auto on/off)','ON = maintenance turns on and off by itself at the times below.')+
       '<label for="maintSchedStart">Start date & time</label><input type="datetime-local" id="maintSchedStart">'+
       '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+resetBtn('maintenance','Reset Maintenance Design to Normal')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
-      '<div class="editor"><div>'+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
+      '<div class="editor"><div>'+stateLine('banner')+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
       '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
       switchRow('bannerSchedOn','⏰ Schedule (auto on/off)','ON = the banner turns on and off by itself at the times below.')+
       '<label for="bannerSchedStart">Start date & time</label><input type="datetime-local" id="bannerSchedStart">'+
       '<label for="bannerSchedEnd">End date & time</label><input type="datetime-local" id="bannerSchedEnd">'+designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+resetBtn('banner','Reset Banner Design to Normal')+'</div>'+preview('pvBanner')+'</div>')+
     card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
-      '<div class="editor"><div>'+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
+      '<div class="editor"><div>'+stateLine('popup')+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
       '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
       '<label for="popupText">Popup text</label><textarea id="popupText"></textarea>'+
       '<label for="popupLink">Button link (optional)</label><input type="url" id="popupLink" placeholder="https://...">'+
@@ -492,17 +560,17 @@ function buildViews(){
       switchRow('popupSchedOn','⏰ Schedule (auto on/off)','ON = the popup turns on and off by itself at the times below.')+
       '<label for="popupSchedStart">Start date & time</label><input type="datetime-local" id="popupSchedStart">'+
       '<label for="popupSchedEnd">End date & time</label><input type="datetime-local" id="popupSchedEnd">'+designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+resetBtn('popup','Reset Popup Design to Normal')+'</div>'+preview('pvPopup')+'</div>')+
-    card(9,'Site Name & Logo','The name and logo shown at the top of your website.','',
-      '<div class="editor"><div>'+
+    card(9,'Site Name & Logo','The name and logo shown at the top of your website. Normal = clean logo, no ring/scene around it.','',
+      '<div class="editor"><div>'+stateLine('site')+
       '<label for="siteName">Site name</label><input type="text" id="siteName">'+
       '<label for="siteLogo">Logo image link (leave empty for the GNT box)</label><input type="url" id="siteLogo" placeholder="https://.../logo.png">'+
       designPicker('site')+scenePicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+resetBtn('site','Reset Design to Normal')+'</div>'+preview('pvSite')+'</div>')+
     card(12,'Theme Color','The main color of buttons and highlights on the website. Pick a ready color or your own.','',
-      '<div class="editor"><div><label>Ready colors</label><div class="swatches" id="swatches"></div>'+
+      '<div class="editor"><div>'+stateLine('theme')+'<label>Ready colors</label><div class="swatches" id="swatches"></div>'+
       '<label for="themeColor">Or pick any color</label><input type="color" id="themeColor" value="#10a37f">'+
       saveBtn('theme','Save Color')+resetBtn('theme','Reset Color to Normal')+'</div>'+preview('pvTheme')+'</div>')+
     card(10,'Social Links','These links show at the bottom of the website. Leave a box empty to hide that link.','',
-      '<div class="editor"><div>'+
+      '<div class="editor"><div>'+stateLine('social')+
       '<label for="socialWhatsapp">WhatsApp channel link</label><input type="url" id="socialWhatsapp">'+
       '<label for="socialTelegram">Telegram link</label><input type="url" id="socialTelegram">'+
       '<label for="socialYoutube">YouTube link</label><input type="url" id="socialYoutube">'+
@@ -510,18 +578,18 @@ function buildViews(){
       '<label for="socialInstagram">Instagram link</label><input type="url" id="socialInstagram">'+
       designPicker('social')+scenePicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+resetBtn('social','Reset Design to Normal')+'</div>'+preview('pvSocial')+'</div>')+
     card(11,'Ad Banner','Show your own ad image on the website. Turn OFF to hide it.','badgeAd',
-      '<div class="editor"><div>'+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
+      '<div class="editor"><div>'+stateLine('ad')+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
       '<label for="adImage">Ad image link</label><input type="url" id="adImage" placeholder="https://.../ad.jpg">'+
       '<label for="adLink">Link when ad is clicked</label><input type="url" id="adLink" placeholder="https://...">'+
       designPicker('ad')+scenePicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+resetBtn('ad','Reset Ad Design to Normal')+'</div>'+preview('pvAd')+'</div>')+
-    card('↩️','Reset Design Settings','Made a mess with designs, animations and scenes? One tap brings every design back to normal.','',
-      '<p class="explain">✅ <b>Will reset:</b> every design, animation, animated scene, maintenance page design and theme color.</p>'+
-      '<p class="explain">💾 <b>Will stay:</b> your posts, banner/popup text, site name & logo, social links, ad, platforms, APIs, blocked words and password.</p>'+
-      '<button class="btn danger big" type="button" data-reset-all>↩️ Reset All Design Settings to Normal</button>');
+    card('↩️','Reset All Design & Looks','One tap brings the whole website back to the exact original design, like the first day it was deployed.','',
+      '<p class="explain">✅ <b>Back to original:</b> original GNT color, name, logo and social links; maintenance OFF with the default message; banner, popup and ad OFF and cleared; Classic design, No Animation and No Scene everywhere — no logo ring, nothing extra. Exactly the first deployed website.</p>'+
+      '<p class="explain">💾 <b>Will stay:</b> your posts, platform switches, custom APIs, blocked words, password and stats.</p>'+
+      '<button class="btn danger big" type="button" data-reset-all>↩️ Reset All Design & Looks to Original</button>');
 
   var content =
     card(5,'Posts / Updates','Write updates here. They appear on the website for your visitors.','',
-      '<div class="editor"><div>'+
+      '<div class="editor"><div>'+stateLine('postDesign')+
       '<label for="postTitle">Post title</label><input type="text" id="postTitle" placeholder="Example: Instagram downloads fixed">'+
       '<label for="postText">Post text</label><textarea id="postText"></textarea>'+
       '<label for="postLink">Link (optional)</label><input type="url" id="postLink" placeholder="https://...">'+
@@ -532,8 +600,8 @@ function buildViews(){
       '</div>'+preview('pvPost')+'</div><div id="postList"></div>');
 
   var downloads =
-    card('🎬','Download & Error Scenes','Choose the animated scene while a download is working, and the scene visitors see if a link fails.','',
-      '<div class="editor"><div>'+
+    card('🎬','Download & Error Scenes','Choose the animated scene while a download is working, and the scene visitors see if a link fails. Normal = plain spinner and plain warning icon.','',
+      '<div class="editor"><div>'+stateLine('experience')+
       scenePicker('download','Scene while downloading')+
       scenePicker('error','Scene when a link fails')+
       saveBtn('experience','Save Download & Error Scenes')+resetBtn('experience','Reset Scenes to Normal')+'</div>'+preview('pvExperience')+'</div>')+
@@ -556,8 +624,8 @@ function buildViews(){
 
   var more =
     card('↩️','Reset & Factory Reset','Bring design settings back to normal, or reset everything like a new website.','',
-      '<p class="explain">✅ <b>Reset All Design Settings:</b> every design, animation, scene and color back to normal. Posts, text, links, platforms, APIs and password stay.</p>'+
-      '<button class="btn danger big" type="button" data-reset-all>↩️ Reset All Design Settings to Normal</button>'+
+      '<p class="explain">✅ <b>Reset All Design & Looks:</b> whole website back to the exact original deployed design — original color/name/logo/social, maintenance/banner/popup/ad OFF, no animations, no scenes. Posts, platforms, APIs, blocked words and password stay.</p>'+
+      '<button class="btn danger big" type="button" data-reset-all>↩️ Reset All Design & Looks to Original</button>'+
       '<hr style="border:0;border-top:1px solid var(--border);margin:22px 0">'+
       '<p class="explain">⚠️ <b>Factory Reset Everything:</b> ALL settings back to normal — posts, platforms, APIs and blocked words are cleared too. Only your admin password and visitor/download stats stay. Download a backup first if unsure.</p>'+
       '<button class="btn danger big" type="button" data-reset-factory>⚠️ Factory Reset Everything</button>')+
@@ -589,8 +657,8 @@ function showView(id){
 
 /* ---------- state <-> form ---------- */
 var designState={maintenance:'classic',banner:'classic',popup:'classic',site:'classic',social:'classic',ad:'classic',postDesign:'classic'};
-var animState={maintenance:'fade',banner:'slide-down',popup:'zoom',site:'fade',social:'slide-up',ad:'zoom',postDesign:'slide-up'};
-var sceneState={maintenance:'gears',banner:'megaphone',popup:'gift',site:'orbit',social:'chat-bubbles',ad:'shine',post:'badge-star',download:'gears',error:'robot-sad'};
+var animState={maintenance:'none',banner:'none',popup:'none',site:'none',social:'none',ad:'none',postDesign:'none'};
+var sceneState={maintenance:'none',banner:'none',popup:'none',site:'none',social:'none',ad:'none',post:'none',download:'none',error:'none'};
 var templateState='classic-center';
 function animOf(v,fallback){return ANIM_KEYS.indexOf(v)>=0?v:fallback}
 function pvAnim(key){ // preview animation class, respects global switch
@@ -618,9 +686,9 @@ function fill(){
   var ga=S.animations||{on:true,speed:'normal'};
   $('animOn').checked=ga.on!==false;
   $('animSpeed').value=['slow','normal','fast'].indexOf(ga.speed)>=0?ga.speed:'normal';
-  animState={maintenance:animOf(S.maintenance.animation,'fade'),banner:animOf(S.banner.animation,'slide-down'),
-    popup:animOf(S.popup.animation,'zoom'),site:animOf(S.site.animation,'fade'),social:animOf(S.social.animation,'slide-up'),
-    ad:animOf(S.ad.animation,'zoom'),postDesign:animOf(S.postAnimation,'slide-up')};
+  animState={maintenance:animOf(S.maintenance.animation,'none'),banner:animOf(S.banner.animation,'none'),
+    popup:animOf(S.popup.animation,'none'),site:animOf(S.site.animation,'none'),social:animOf(S.social.animation,'none'),
+    ad:animOf(S.ad.animation,'none'),postDesign:animOf(S.postAnimation,'none')};
   document.querySelectorAll('[data-anim-picker]').forEach(function(p){
     var key=p.dataset.animPicker;
     p.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.anim===animState[key])});
@@ -630,15 +698,15 @@ function fill(){
     p.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[key])});
   });
   sceneState={
-    maintenance:(S.maintenance&&S.maintenance.scene)||'gears',
-    banner:(S.banner&&S.banner.scene)||'megaphone',
-    popup:(S.popup&&S.popup.scene)||'gift',
-    site:(S.site&&S.site.scene)||'orbit',
-    social:(S.social&&S.social.scene)||'chat-bubbles',
-    ad:(S.ad&&S.ad.scene)||'shine',
-    post:S.postScene||'badge-star',
-    download:(S.experience&&S.experience.downloadScene)||'gears',
-    error:(S.experience&&S.experience.errorScene)||'robot-sad'
+    maintenance:(S.maintenance&&S.maintenance.scene)||'none',
+    banner:(S.banner&&S.banner.scene)||'none',
+    popup:(S.popup&&S.popup.scene)||'none',
+    site:(S.site&&S.site.scene)||'none',
+    social:(S.social&&S.social.scene)||'none',
+    ad:(S.ad&&S.ad.scene)||'none',
+    post:S.postScene||'none',
+    download:(S.experience&&S.experience.downloadScene)||'none',
+    error:(S.experience&&S.experience.errorScene)||'none'
   };
   templateState=(window.GNTScenes?window.GNTScenes.templateValid(S.maintenance&&S.maintenance.template):'classic-center');
   document.querySelectorAll('[data-scene-picker]').forEach(function(p){
@@ -715,15 +783,125 @@ function validate(section){
   return '';
 }
 
+
+/* ---------- independence: one card never changes another ----------
+   Saving/resetting one section must not wipe unsaved edits typed in other
+   cards. captureForm/restoreForm keep other cards exactly as typed. */
+var SECTION_INPUTS={
+  maintenance:['maintOn','maintMsg','maintUntil','maintSchedOn','maintSchedStart','maintSchedEnd'],
+  banner:['bannerOn','bannerText','bannerLink','bannerSchedOn','bannerSchedStart','bannerSchedEnd'],
+  popup:['popupOn','popupTitle','popupText','popupLink','popupLinkText','popupSchedOn','popupSchedStart','popupSchedEnd'],
+  site:['siteName','siteLogo'], theme:['themeColor'],
+  social:['socialWhatsapp','socialTelegram','socialYoutube','socialTiktok','socialInstagram'],
+  ad:['adOn','adImage','adLink'], postDesign:['postTitle','postText','postLink'],
+  animations:['animOn','animSpeed'], experience:[],
+  platforms:PLATFORMS.map(function(x){return 'plat-'+x}), blockedWords:['blockedWords']
+};
+var SECTION_SCENE_KEYS={maintenance:['maintenance'],banner:['banner'],popup:['popup'],site:['site'],
+  social:['social'],ad:['ad'],postDesign:['post'],experience:['download','error']};
+function syncPickers(){
+  document.querySelectorAll('[data-design-picker]').forEach(function(pk){
+    pk.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[pk.dataset.designPicker])})});
+  document.querySelectorAll('[data-anim-picker]').forEach(function(pk){
+    pk.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.anim===animState[pk.dataset.animPicker])})});
+  document.querySelectorAll('[data-scene-picker]').forEach(function(pk){
+    pk.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.scene===sceneState[pk.dataset.scenePicker])})});
+  document.querySelectorAll('.template-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.template===templateState)});
+  var tc=$('themeColor');
+  document.querySelectorAll('.swatch').forEach(function(b){b.classList.toggle('selected',!!tc&&b.dataset.color.toLowerCase()===tc.value.toLowerCase())});
+}
+function captureForm(){
+  var inputs={};
+  document.querySelectorAll('#views input[id],#views textarea[id],#views select[id]').forEach(function(el){
+    if(el.type==='file'||el.type==='password')return;
+    inputs[el.id]=el.type==='checkbox'?{c:el.checked}:{v:el.value};
+  });
+  return {inputs:inputs,design:JSON.parse(JSON.stringify(designState)),
+    anim:JSON.parse(JSON.stringify(animState)),scene:JSON.parse(JSON.stringify(sceneState)),template:templateState};
+}
+/* except = sections whose form now comes from saved settings (not restored).
+   designOnly=true: only design/animation/scene/color of except-sections is
+   taken from saved settings; typed text and ON/OFF switches stay as typed. */
+function restoreForm(cap,except,designOnly){
+  if(!cap)return;
+  except=except||[];
+  var skipInputs={},skipDesign={},skipAnim={},skipScene={};
+  except.forEach(function(sec){
+    if(designOnly){
+      if(sec==='theme')skipInputs.themeColor=1;
+      if(sec==='animations'){skipInputs.animOn=1;skipInputs.animSpeed=1}
+    }else{
+      (SECTION_INPUTS[sec]||[]).forEach(function(id){skipInputs[id]=1});
+    }
+    skipDesign[sec]=1;skipAnim[sec]=1;
+    (SECTION_SCENE_KEYS[sec]||[]).forEach(function(k){skipScene[k]=1});
+  });
+  Object.keys(cap.inputs).forEach(function(id){
+    if(skipInputs[id])return;
+    var el=$(id);if(!el)return;
+    if('c' in cap.inputs[id])el.checked=cap.inputs[id].c;else el.value=cap.inputs[id].v;
+  });
+  Object.keys(cap.design).forEach(function(k){if(!skipDesign[k])designState[k]=cap.design[k]});
+  Object.keys(cap.anim).forEach(function(k){if(!skipAnim[k])animState[k]=cap.anim[k]});
+  Object.keys(cap.scene).forEach(function(k){if(!skipScene[k])sceneState[k]=cap.scene[k]});
+  if(except.indexOf('maintenance')<0)templateState=cap.template;
+  syncPickers();renderPreviews();
+}
+function fillKeeping(cap,except,designOnly){fill();restoreForm(cap,except,designOnly)}
+/* after Reset All / its Undo, look-card text+switches must show the saved
+   (original / restored) values, not whatever was typed before */
+function dropLookInputs(cap){
+  ['maintenance','banner','popup','site','theme','social','ad','animations'].forEach(function(sec){
+    (SECTION_INPUTS[sec]||[]).forEach(function(id){delete cap.inputs[id]});
+  });
+  return cap;
+}
+
+/* ---------- per-card state badges: what is ON right now ---------- */
+function designName(v){var d=DESIGNS.find(function(x){return x[0]===v});return d?d[1]:'Classic'}
+function animName(v){var a=ANIMATIONS.find(function(x){return x[0]===v});return a?a[2]:'No Animation'}
+function sceneName(feature,v){
+  if(!v||v==='none')return 'No Scene';
+  var list=SCENE_CATALOG[feature]||[];
+  var x=list.find(function(y){return y[0]===v});
+  return x?x[2]:v;
+}
+function chip(label,value,hot){return '<span class="state-chip'+(hot?' hot':'')+'">'+esc(label)+': <b>'+esc(value)+'</b></span>'}
+function renderStateLines(){
+  function set(id,html){var el=$('state-'+id);if(el)el.innerHTML=html}
+  var masterOn=!$('animOn')||$('animOn').checked;
+  function look(key,feature,sceneKey){
+    return chip('Design',designName(designState[key]))+
+      chip('Animation',animName(animState[key]),animState[key]!=='none'&&masterOn)+
+      chip('Scene',sceneName(feature,sceneState[sceneKey]),sceneState[sceneKey]!=='none'&&masterOn)+
+      (masterOn?'':chip('Master switch','OFF — hidden',true));
+  }
+  set('animations',chip('Master switch',masterOn?'ON':'OFF',!masterOn)+
+    chip('Speed',($('animSpeed')?$('animSpeed').value:'normal'))+
+    chip('Controls','ALL cards below'));
+  set('maintenance',chip('Maintenance',$('maintOn')&&$('maintOn').checked?'ON (closed)':'OFF (open)',$('maintOn')&&$('maintOn').checked)+look('maintenance','maintenance','maintenance'));
+  set('banner',chip('Banner',$('bannerOn')&&$('bannerOn').checked?'ON':'OFF',$('bannerOn')&&$('bannerOn').checked)+look('banner','banner','banner'));
+  set('popup',chip('Popup',$('popupOn')&&$('popupOn').checked?'ON':'OFF',$('popupOn')&&$('popupOn').checked)+look('popup','popup','popup'));
+  set('site',look('site','site','site'));
+  set('theme',chip('Color',$('themeColor')?$('themeColor').value:'#10a37f'));
+  set('social',look('social','social','social'));
+  set('ad',chip('Ad',$('adOn')&&$('adOn').checked?'ON':'OFF',$('adOn')&&$('adOn').checked)+look('ad','ad','ad'));
+  set('postDesign',look('postDesign','post','post'));
+  set('experience',chip('Download scene',sceneName('download',sceneState.download),sceneState.download!=='none'&&masterOn)+
+    chip('Error scene',sceneName('error',sceneState.error),sceneState.error!=='none'&&masterOn)+
+    (masterOn?'':chip('Master switch','OFF — plain icons',true)));
+}
+
 var saveNote='';
 function saveSection(section,btn){
   var err=validate(section);
   if(err){toast(err,false);return Promise.resolve()}
   busy(btn,true,'Saving...');
+  var cap=captureForm();
   return api('saveSettings',{settings:collectSection(section),note:saveNote||''}).then(function(d){
     S=d.settings||collectSection(section);
     dirtySections.delete(section);updateSticky();
-    fill();
+    fillKeeping(cap,[section],false);
     if(btn){btn.disabled=false;var old=btn.dataset.old||btn.textContent;btn.textContent='Saved ✓';setTimeout(function(){btn.textContent=old},2200)}
     toast(d.message||'Saved ✓',true);
   }).catch(function(e){busy(btn,false);toast(e.message,false)});
@@ -732,6 +910,7 @@ function saveSection(section,btn){
 /* ---------- live previews ---------- */
 function renderPreviews(){
   if(!S)return;
+  renderStateLines();
   var accent=$('themeColor')?$('themeColor').value:'#10a37f';
   var speeds={slow:'1.4s',normal:'.7s',fast:'.35s'};
   var speed=$('animSpeed')?$('animSpeed').value:'normal';
@@ -1046,7 +1225,8 @@ var PRESETS=[
   theme:'#0284c7',design:'gradient',anim:'slide-up',bannerScene:'rocket',popupScene:'chat',postScene:'chat',
   bannerText:'🌊 Fast downloads from all platforms!',popupTitle:'Welcome! 👋',popupText:'Paste a link and download in seconds.'}
 ];
-var presetBackup=null,activePreset=null;
+var presetBackup=null,activePreset=null,presetSaved=false;
+var THEME_SECTIONS=['banner','popup','site','social','ad','postDesign','theme'];
 function renderPresets(){
   var box=$('presetList');if(!box)return;
   box.innerHTML=PRESETS.map(function(pr){
@@ -1054,54 +1234,90 @@ function renderPresets(){
       '<span class="pic">'+pr.icon+'</span>'+pr.name+'<small>'+pr.desc+'</small></button>';
   }).join('');
 }
+/* A theme by itself changes ONLY main color + design style. Animations,
+   scenes, banner/popup text and ON/OFF switches change ONLY if the owner
+   ticks those boxes. The Animations master switch is never touched. */
 function applyPreset(pr){
   if(!presetBackup)presetBackup=JSON.parse(JSON.stringify(S));
-  activePreset=pr.id;
+  activePreset=pr.id;presetSaved=false;
+  var b=presetBackup;
+  var withAnimScene=!!($('presetAnimScene')&&$('presetAnimScene').checked);
+  var withText=!!($('presetText')&&$('presetText').checked);
+  /* start from the owner's exact previous choices every time, so unticking
+     a box truly brings his own animation/scene/text choices back */
+  designState={maintenance:b.maintenance.design||'classic',banner:b.banner.design||'classic',popup:b.popup.design||'classic',
+    site:b.site.design||'classic',social:b.social.design||'classic',ad:b.ad.design||'classic',postDesign:b.postDesign||'classic'};
+  animState={maintenance:animOf(b.maintenance.animation,'none'),banner:animOf(b.banner.animation,'none'),
+    popup:animOf(b.popup.animation,'none'),site:animOf(b.site.animation,'none'),social:animOf(b.social.animation,'none'),
+    ad:animOf(b.ad.animation,'none'),postDesign:animOf(b.postAnimation,'none')};
+  sceneState={maintenance:(b.maintenance&&b.maintenance.scene)||'none',banner:(b.banner&&b.banner.scene)||'none',
+    popup:(b.popup&&b.popup.scene)||'none',site:(b.site&&b.site.scene)||'none',
+    social:(b.social&&b.social.scene)||'none',ad:(b.ad&&b.ad.scene)||'none',post:b.postScene||'none',
+    download:(b.experience&&b.experience.downloadScene)||'none',error:(b.experience&&b.experience.errorScene)||'none'};
+  $('bannerText').value=b.banner.text||'';$('bannerOn').checked=!!b.banner.on;
+  $('popupTitle').value=b.popup.title||'';$('popupText').value=b.popup.text||'';$('popupOn').checked=!!b.popup.on;
+  /* theme itself: color + design style only */
   ['banner','popup','site','social','ad','postDesign'].forEach(function(k){designState[k]=pr.design});
-  ['banner','popup','site','social','ad','postDesign'].forEach(function(k){animState[k]=pr.anim});
-  sceneState.banner=pr.bannerScene;sceneState.popup=pr.popupScene;sceneState.post=pr.postScene;
   $('themeColor').value=pr.theme;
-  if(pr.bannerText){$('bannerText').value=pr.bannerText;$('bannerOn').checked=true}
-  if(pr.popupTitle){$('popupTitle').value=pr.popupTitle;$('popupText').value=pr.popupText;$('popupOn').checked=true}
-  document.querySelectorAll('[data-design-picker]').forEach(function(p){
-    p.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[p.dataset.designPicker])})});
-  document.querySelectorAll('[data-anim-picker]').forEach(function(p){
-    p.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.anim===animState[p.dataset.animPicker])})});
-  document.querySelectorAll('[data-scene-picker]').forEach(function(p){
-    p.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.scene===sceneState[p.dataset.scenePicker])})});
-  document.querySelectorAll('.swatch').forEach(function(b){b.classList.toggle('selected',b.dataset.color.toLowerCase()===pr.theme.toLowerCase())});
-  renderPresets();renderPreviews();
+  if(withAnimScene){
+    ['banner','popup','site','social','ad','postDesign'].forEach(function(k){animState[k]=pr.anim});
+    sceneState.banner=pr.bannerScene;sceneState.popup=pr.popupScene;sceneState.post=pr.postScene;
+  }
+  if(withText){
+    if(pr.bannerText){$('bannerText').value=pr.bannerText;$('bannerOn').checked=true}
+    if(pr.popupTitle){$('popupTitle').value=pr.popupTitle;$('popupText').value=pr.popupText;$('popupOn').checked=true}
+  }
+  syncPickers();renderPresets();renderPreviews();
   $('presetSave').disabled=false;$('presetUndo').disabled=false;
-  $('presetNote').textContent=pr.icon+' '+pr.name+' preview is on. Scroll to see banner/popup/post previews, then tap Save Theme.';
-  ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(s){dirtySections.add(s)});
+  $('presetNote').textContent=pr.icon+' '+pr.name+' preview is on. Will change: main color + design style'+
+    (withAnimScene?' + animations & scenes (ticked)':'')+(withText?' + banner/popup text ON (ticked)':'')+
+    '. Will NOT change: '+(withAnimScene?'':'your animations & scenes, ')+(withText?'':'banner/popup text & ON/OFF, ')+
+    'Animations master switch, maintenance, posts, platforms, APIs. Tap Save Theme to make it live.';
+  THEME_SECTIONS.forEach(function(s){dirtySections.add(s)});
   updateSticky();
   toast(pr.name+' preview applied — tap Save Theme to make it live.',true);
 }
 function savePreset(){
   var merged=JSON.parse(JSON.stringify(S));
-  ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(sec){
+  THEME_SECTIONS.forEach(function(sec){
     var part=collectSection(sec);
     if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
     else merged[sec]=part[sec];
   });
+  /* master switch + maintenance + experience are never part of a theme */
+  merged.animations=JSON.parse(JSON.stringify(S.animations||{on:true,speed:'normal'}));
+  merged.maintenance=JSON.parse(JSON.stringify(S.maintenance));
+  merged.experience=JSON.parse(JSON.stringify(S.experience||{downloadScene:'none',errorScene:'none'}));
   var pr=PRESETS.find(function(x){return x.id===activePreset});
+  var cap=captureForm();
   busy($('presetSave'),true,'Saving theme...');
   api('saveSettings',{settings:merged,note:'Theme applied: '+(pr?pr.name:'custom')}).then(function(d){
-    S=d.settings||merged;presetBackup=null;
-    ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(s){dirtySections.delete(s)});
-    updateSticky();busy($('presetSave'),false);$('presetSave').disabled=true;$('presetUndo').disabled=true;
-    fill();renderPresets();
+    S=d.settings||merged;presetSaved=true;
+    THEME_SECTIONS.forEach(function(s){dirtySections.delete(s)});
+    updateSticky();busy($('presetSave'),false);$('presetSave').disabled=true;
+    $('presetUndo').disabled=false; /* undo still works after saving */
+    fillKeeping(cap,THEME_SECTIONS,false);renderPresets();
+    $('presetNote').textContent='Theme saved ✓ Tap Undo any time to bring your exact previous settings back.';
     toast('Theme saved ✓ It can take up to 1 minute to show on the website.',true);
   }).catch(function(e){busy($('presetSave'),false);toast(e.message,false)});
 }
 function undoPreset(){
   if(!presetBackup)return;
-  S=presetBackup;presetBackup=null;activePreset=null;
-  ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(s){dirtySections.delete(s)});
-  updateSticky();fill();renderPresets();
-  $('presetSave').disabled=true;$('presetUndo').disabled=true;
-  $('presetNote').textContent='Undone. Your previous look is back.';
-  toast('Theme undone ✓',true);
+  var backup=presetBackup, wasSaved=presetSaved;
+  var cap=captureForm();
+  function done(){
+    presetBackup=null;activePreset=null;presetSaved=false;
+    THEME_SECTIONS.forEach(function(s){dirtySections.delete(s)});
+    updateSticky();fillKeeping(cap,THEME_SECTIONS,false);renderPresets();
+    $('presetSave').disabled=true;$('presetUndo').disabled=true;
+    $('presetNote').textContent='Undone. Your exact previous settings are back.';
+    toast('Theme undone ✓ Your previous settings are back.',true);
+  }
+  if(!wasSaved){S=backup;done();return}
+  busy($('presetUndo'),true,'Undoing...');
+  api('saveSettings',{settings:backup,note:'Theme undone'}).then(function(d){
+    S=d.settings||backup;busy($('presetUndo'),false);done();
+  }).catch(function(e){busy($('presetUndo'),false);toast(e.message,false)});
 }
 
 /* ---------- reset design settings ---------- */
@@ -1115,8 +1331,8 @@ var RESET_INFO={
   social:{name:'Social Links',resets:'design, animated scene and animation',stays:'all your social links'},
   ad:{name:'Ad Banner',resets:'design, animated scene and animation',stays:'ad image, link and ON/OFF switch'},
   postDesign:{name:'Posts',resets:'post design, animated scene and animation',stays:'all your posts'},
-  animations:{name:'Animations',resets:'animations ON and speed back to Normal',stays:'the animation style chosen for each thing'},
-  experience:{name:'Download & Error Scenes',resets:'both animated scenes',stays:'everything else'}
+  animations:{name:'Animations master switch',resets:'master switch ON and speed back to Normal (nothing moves by itself — each card is still No Animation / No Scene until you pick)',stays:'the animation and scene chosen in each card'},
+  experience:{name:'Download & Error Scenes',resets:'both scenes to No Scene (plain spinner + plain warning icon)',stays:'everything else'}
 };
 function collectDesignMerged(){
   var merged=JSON.parse(JSON.stringify(S));
@@ -1138,29 +1354,33 @@ function showUndo(snapshot){
 function doReset(mode,section,btn){
   if(!S)return;
   var confirmText,snapshot,payload;
+  /* reset works on SAVED settings only — unsaved typing in any card is
+     never saved as a side effect, and stays typed in the panel */
+  snapshot=JSON.parse(JSON.stringify(S));
   if(mode==='section'){
     var info=RESET_INFO[section];if(!info)return;
-    confirmText='Reset '+info.name+' design to normal?\n\n✅ Will reset: '+info.resets+'.\n💾 Will stay: '+info.stays+'.';
-    snapshot=collectSection(section);
+    confirmText='Reset '+info.name+' design to clean normal?\n\n✅ Will reset: '+info.resets+' (Classic design, No Animation, No Scene).\n💾 Will stay: '+info.stays+'. Every other card stays exactly as it is.';
     payload={mode:mode,section:section,settings:snapshot};
   }else if(mode==='design'){
-    confirmText='Reset ALL design settings to normal?\n\n✅ Will reset: every design, animation, animated scene, maintenance page design and theme color.\n💾 Will stay: your posts, banner/popup text, site name & logo, social links, ad, platforms, APIs, blocked words and password.';
-    snapshot=collectDesignMerged();
+    confirmText='Reset ALL Design & Looks to the original website?\n\n✅ Back to original: GNT color, site name, logo and social links; maintenance OFF with the default message; banner, popup and ad OFF and cleared; Classic design, No Animation and No Scene everywhere (no logo ring, nothing extra). Exactly like the first deployed website.\n💾 Will stay: your posts, platform switches, custom APIs, blocked words, password and stats.';
     payload={mode:mode,settings:snapshot};
   }else{
     confirmText='⚠️ FACTORY RESET — are you sure?\n\n✅ Everything goes back to normal: all settings, designs, posts, platforms, APIs and blocked words will be cleared/reset.\n💾 Will stay: your admin password and visitor/download stats.\n\nTip: download a backup first (Backup & Restore).';
-    snapshot=collectDesignMerged();
     payload={mode:mode};
   }
   if(!confirm(confirmText))return;
   busy(btn,true,'Resetting...');
+  var cap=captureForm();
   api('resetSettings',payload).then(function(d){
     S=d.settings||S;
-    activePreset=null;presetBackup=null;
+    activePreset=null;presetBackup=null;presetSaved=false;
     if(mode==='section')dirtySections.delete(section);
     else if(mode==='design')DESIGN_SECTION_KEYS.forEach(function(s){dirtySections.delete(s)});
     else dirtySections.clear();
-    updateSticky();fill();
+    updateSticky();
+    if(mode==='section')fillKeeping(cap,[section],true);
+    else if(mode==='design')fillKeeping(dropLookInputs(cap),DESIGN_SECTION_KEYS,true);
+    else fill();
     var ps=$('presetSave'),pu=$('presetUndo');
     if(ps)ps.disabled=true;if(pu)pu.disabled=true;
     busy(btn,false);
@@ -1193,7 +1413,7 @@ var SEARCH_INDEX=[
  ['Website Health','dashboard','health score check'],
  ['Recent Activity','dashboard','activity log history changes'],
  ['Visitors & Top Downloads','dashboard','visitors downloads top platform stats'],
- ['Reset Design Settings','look','reset normal default design animation scene color undo'],
+ ['Reset All Design & Looks','look','reset normal default design animation scene color undo'],
  ['Reset & Factory Reset','more','reset factory everything normal default clear']
 ];
 function renderSearch(q){
@@ -1211,13 +1431,19 @@ function renderSearch(q){
 /* ---------- events ---------- */
 buildViews();
 $('presetSave').addEventListener('click',savePreset);
+['presetAnimScene','presetText'].forEach(function(id){
+  var el=$(id);if(el)el.addEventListener('change',function(){
+    if(activePreset){var pr=PRESETS.find(function(x){return x.id===activePreset});if(pr)applyPreset(pr)}
+  });
+});
 $('undoCloseBtn').addEventListener('click',hideUndo);
 $('undoResetBtn').addEventListener('click',function(){
   if(!undoSnapshot)return;
   var snap=undoSnapshot;hideUndo();
   busy($('undoResetBtn'),true,'Undoing...');
+  var cap=captureForm();
   api('saveSettings',{settings:snap,note:'Reset undone'}).then(function(d){
-    S=d.settings||snap;fill();busy($('undoResetBtn'),false);
+    S=d.settings||snap;fillKeeping(dropLookInputs(cap),DESIGN_SECTION_KEYS,true);busy($('undoResetBtn'),false);
     toast('Undone ✓ Your previous settings are back.',true);loadStats();
   }).catch(function(e){busy($('undoResetBtn'),false);toast(e.message,false)});
 });
@@ -1358,9 +1584,10 @@ $('addApiBtn').addEventListener('click',function(){
   next.customApis=next.customApis||[];
   next.customApis.push({id:'a'+Date.now().toString(36),name:$('apiName').value.trim()||'Custom API',platform:$('apiPlatform').value,url:url,enabled:true});
   busy($('addApiBtn'),true,'Adding...');
+  var capApi=captureForm();
   api('saveSettings',{settings:next}).then(function(d){
     S=d.settings||next;busy($('addApiBtn'),false);
-    $('apiName').value='';$('apiUrl').value='';fill();
+    fillKeeping(capApi,[],false);$('apiName').value='';$('apiUrl').value='';
     toast('API added ✓',true);
   }).catch(function(e){busy($('addApiBtn'),false);toast(e.message,false)});
 });
@@ -1370,7 +1597,7 @@ $('apiList').addEventListener('click',function(e){
   if(d){if(!confirm('Delete this API?'))return;
     var next=JSON.parse(JSON.stringify(S));next.customApis.splice(+d.dataset.apiDel,1);
     busy(d,true,'Deleting...');
-    api('saveSettings',{settings:next}).then(function(r){S=r.settings||next;fill();toast('API deleted ✓',true)})
+    var capDel=captureForm();api('saveSettings',{settings:next}).then(function(r){S=r.settings||next;fillKeeping(capDel,[],false);toast('API deleted ✓',true)})
       .catch(function(err){busy(d,false);toast(err.message,false)})}
 });
 $('healthBtn').addEventListener('click',function(){runHealth($('healthBtn'))});

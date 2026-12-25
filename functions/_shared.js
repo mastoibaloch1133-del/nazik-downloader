@@ -1,21 +1,26 @@
 // Shared helpers for GNT Downloader Pages Functions.
 export const PLATFORMS = ['youtube','tiktok','instagram','facebook','twitter','pinterest','threads','snapchat','reddit','dailymotion','vimeo','spotify','soundcloud','other'];
 
+// NORMAL / DEFAULT = clean original website: classic design, NO animated
+// scene decorations and NO per-feature animation anywhere. Decorations only
+// appear when the owner picks them himself in that feature's own card.
+// (animations.on stays true as the master switch, but with every feature's
+// animation/scene = 'none' nothing moves and nothing extra is shown.)
 export function defaultSettings(){
   return {
-    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'fade', template:'classic-center', scene:'gears', schedule:{ on:false, start:'', end:'' } },
-    banner:{ on:false, text:'', link:'', design:'classic', animation:'slide-down', scene:'megaphone', schedule:{ on:false, start:'', end:'' } },
-    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'zoom', scene:'gift', schedule:{ on:false, start:'', end:'' } },
+    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'none', template:'classic-center', scene:'none', schedule:{ on:false, start:'', end:'' } },
+    banner:{ on:false, text:'', link:'', design:'classic', animation:'none', scene:'none', schedule:{ on:false, start:'', end:'' } },
+    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'none', scene:'none', schedule:{ on:false, start:'', end:'' } },
     posts:[],
     postDesign:'classic',
-    postAnimation:'slide-up',
-    postScene:'badge-star',
-    site:{ name:'GNT Downloader', logo:'', design:'classic', animation:'fade', scene:'orbit' },
-    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animation:'slide-up', scene:'chat-bubbles' },
+    postAnimation:'none',
+    postScene:'none',
+    site:{ name:'GNT Downloader', logo:'', design:'classic', animation:'none', scene:'none' },
+    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animation:'none', scene:'none' },
     theme:{ accent:'#10a37f' },
-    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animation:'zoom', scene:'shine' },
+    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animation:'none', scene:'none' },
     animations:{ on:true, speed:'normal' },
-    experience:{ downloadScene:'gears', errorScene:'robot-sad' },
+    experience:{ downloadScene:'none', errorScene:'none' },
     platforms:Object.fromEntries(PLATFORMS.map(p=>[p,true])),
     blockedWords:[],
     customApis:[]
@@ -54,8 +59,8 @@ export async function saveSettings(env, settings){
 export function publicSettings(s){
   return {
     maintenance:s.maintenance, banner:s.banner, popup:s.popup,
-    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimation:s.postAnimation||'slide-up', postScene:s.postScene||'badge-star',
-    experience:s.experience||{ downloadScene:'gears', errorScene:'robot-sad' },
+    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimation:s.postAnimation||'none', postScene:s.postScene||'none',
+    experience:s.experience||{ downloadScene:'none', errorScene:'none' },
     animations:s.animations||{ on:true, speed:'normal' },
     site:s.site, social:s.social, theme:s.theme, ad:s.ad,
     platforms:s.platforms
@@ -251,27 +256,27 @@ export function sanitizeSettings(input){
   const o = (k)=> (s[k] && typeof s[k]==='object' && !Array.isArray(s[k])) ? s[k] : {};
   let m=o('maintenance'), b=o('banner'), pp=o('popup'), site=o('site'), soc=o('social'), th=o('theme'), ad=o('ad'), anim=o('animations'), exp=o('experience');
   d.maintenance={ on:bool(m.on), message:str(m.message,500)||d.maintenance.message,
-    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animation:animation(m.animation,'fade'),
-    template:maintTemplate(m.template,m.design), scene:scene('maintenance',m.scene,'gears'), schedule:schedule(m.schedule) };
-  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'slide-down'), scene:scene('banner',b.scene,'megaphone'), schedule:schedule(b.schedule) };
+    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animation:animation(m.animation,'none'),
+    template:maintTemplate(m.template,m.design), scene:scene('maintenance',m.scene,'none'), schedule:schedule(m.schedule) };
+  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'none'), scene:scene('banner',b.scene,'none'), schedule:schedule(b.schedule) };
   d.popup={ on:bool(pp.on), title:str(pp.title,200), text:str(pp.text,1000), link:safeUrl(pp.link),
-    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'zoom'), scene:scene('popup',pp.scene,'gift'), schedule:schedule(pp.schedule) };
+    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'none'), scene:scene('popup',pp.scene,'none'), schedule:schedule(pp.schedule) };
   d.posts=(Array.isArray(s.posts)?s.posts:[]).slice(0,100).map(p=>({
     id:str(p&&p.id,60)||('p'+Math.random().toString(36).slice(2,10)),
     title:str(p&&p.title,200), text:str(p&&p.text,2000), link:safeUrl(p&&p.link),
     visible:!(p&&p.visible===false), createdAt:str(p&&p.createdAt,40)
   })).filter(p=>p.title||p.text);
   d.postDesign=design(s.postDesign);
-  d.postAnimation=animation(s.postAnimation,'slide-up');
-  d.postScene=scene('post',s.postScene,'badge-star');
-  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design), animation:animation(site.animation,'fade'), scene:scene('site',site.scene,'orbit') };
+  d.postAnimation=animation(s.postAnimation,'none');
+  d.postScene=scene('post',s.postScene,'none');
+  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design), animation:animation(site.animation,'none'), scene:scene('site',site.scene,'none') };
   d.social={ whatsapp:safeUrl(soc.whatsapp), telegram:safeUrl(soc.telegram), youtube:safeUrl(soc.youtube),
-    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design), animation:animation(soc.animation,'slide-up'), scene:scene('social',soc.scene,'chat-bubbles') };
+    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design), animation:animation(soc.animation,'none'), scene:scene('social',soc.scene,'none') };
   d.theme={ accent:/^#[0-9a-fA-F]{6}$/.test(str(th.accent,10))?str(th.accent,10):'#10a37f' };
   d.ad={ on:bool(ad.on), image:safeUrl(ad.image), link:safeUrl(ad.link),
-    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animation:animation(ad.animation,'zoom'), scene:scene('ad',ad.scene,'shine') };
+    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animation:animation(ad.animation,'none'), scene:scene('ad',ad.scene,'none') };
   d.animations={ on:anim.on!==false, speed:ANIMATION_SPEEDS.includes(anim.speed)?anim.speed:'normal' };
-  d.experience={ downloadScene:scene('download',exp.downloadScene,'gears'), errorScene:scene('error',exp.errorScene,'robot-sad') };
+  d.experience={ downloadScene:scene('download',exp.downloadScene,'none'), errorScene:scene('error',exp.errorScene,'none') };
   const plats=o('platforms');
   for(const p of PLATFORMS) d.platforms[p]=plats[p]!==false;
   d.blockedWords=(Array.isArray(s.blockedWords)?s.blockedWords:[]).map(w=>str(w,200)).filter(Boolean).slice(0,200);
@@ -285,14 +290,34 @@ export function sanitizeSettings(input){
 }
 
 // ---- reset design settings back to normal ----
-// Design reset only touches look: design, animation, scene, template, color.
-// Text/content, ON/OFF switches, schedules, posts, platforms, APIs and
-// blocked words always stay. section=null resets every design section.
+// Per-section reset only touches that card's look: design, animation, scene,
+// template, color. Its text/content and ON/OFF switch stay, and every other
+// card stays. section=null (Reset All Design & Looks) returns the whole
+// website look to the exact original deployed state (see below).
 export const DESIGN_SECTIONS = ['maintenance','banner','popup','site','theme','social','ad','postDesign','animations','experience'];
 export function applyDesignReset(input, section){
   const s = sanitizeSettings(input);
   const d = defaultSettings();
-  const sections = section ? [section] : DESIGN_SECTIONS;
+  if(!section){
+    // RESET ALL DESIGN & LOOKS = exact original deployed GNT website:
+    // original color/name/logo/social, maintenance OFF with the default
+    // message, banner/popup/ad OFF and cleared, Classic design everywhere,
+    // No Animation and No Scene anywhere. Only non-look things stay:
+    // posts content, platform switches, custom APIs and blocked words.
+    // (Password + stats live in separate KV keys and always stay.)
+    s.maintenance=JSON.parse(JSON.stringify(d.maintenance));
+    s.banner=JSON.parse(JSON.stringify(d.banner));
+    s.popup=JSON.parse(JSON.stringify(d.popup));
+    s.site=JSON.parse(JSON.stringify(d.site));
+    s.social=JSON.parse(JSON.stringify(d.social));
+    s.theme=JSON.parse(JSON.stringify(d.theme));
+    s.ad=JSON.parse(JSON.stringify(d.ad));
+    s.postDesign=d.postDesign; s.postAnimation=d.postAnimation; s.postScene=d.postScene;
+    s.animations=JSON.parse(JSON.stringify(d.animations));
+    s.experience=JSON.parse(JSON.stringify(d.experience));
+    return s;
+  }
+  const sections = [section];
   for(const sec of sections){
     switch(sec){
       case 'maintenance':
