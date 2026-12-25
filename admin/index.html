@@ -7,266 +7,202 @@
 <title>Admin Panel — GNT Downloader</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f5;--surface:#fff;--surface2:#fafaf8;--border:#e5e4df;--text:#0f0f0e;--text2:#575652;--accent:#4f46e5;--danger:#e5484d;--success:#16a34a;--radius:16px}
-@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--surface:#161616;--surface2:#1c1c1c;--border:#2a2a2a;--text:#f5f5f3;--text2:#a8a8a3;--accent:#818cf8}}
+:root{--bg:#f4f6f5;--surface:#fff;--surface2:#f8faf9;--border:#e2e8e5;--text:#0f1512;--text2:#5b6b62;--accent:#10a37f;--accent-dark:#0b6e57;--danger:#e5484d;--success:#16a34a;--warn:#d97706;--radius:18px;--shadow:0 8px 30px rgba(15,40,30,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0d0c;--surface:#151a18;--surface2:#1b211e;--border:#28312c;--text:#f2f6f3;--text2:#a7b5ab;--shadow:0 8px 30px rgba(0,0,0,.4)}}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding:16px}
-.wrap{max-width:760px;margin:0 auto}
-h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;margin:8px 0 4px}
-.sub{color:var(--text2);margin-bottom:18px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
-.card h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;margin-bottom:4px}
-.card .explain{color:var(--text2);font-size:14px;margin-bottom:14px}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
-input[type=text],input[type=url],input[type=password],input[type=datetime-local],input[type=color],textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);color:var(--text);font:inherit}
-textarea{min-height:80px;resize:vertical}
-.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
-.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-.btn.danger{background:var(--danger)}
-.btn:active{transform:scale(.98)}
-.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--border)}
-.switch-row:first-of-type{border-top:0}
-.switch-row .name{font-weight:600}
-.switch-row .hint{color:var(--text2);font-size:13px}
-.switch{position:relative;width:62px;height:36px;flex:0 0 auto}
-.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
-.switch .track{position:absolute;inset:0;background:#c9c8c2;border-radius:99px;transition:.2s}
-.switch .track:after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.switch input:checked + .track{background:var(--success)}
-.switch input:checked + .track:after{left:30px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:16px;text-align:center}
-.stat .num{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800}
-.stat .lbl{color:var(--text2);font-size:13px}
-.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
-.bar{height:16px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
-.msg{padding:13px 16px;border-radius:12px;margin-bottom:16px;font-weight:600;display:none}
-.msg.ok{display:block;background:rgba(22,163,74,.12);color:var(--success)}
-.msg.err{display:block;background:rgba(229,72,77,.12);color:var(--danger)}
-.item{border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px;background:var(--surface2)}
-.item .row{display:flex;gap:8px;flex-wrap:wrap}
-.item .btn{margin-top:10px;padding:10px 14px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+button,input,textarea,select{font:inherit}
 .hidden{display:none!important}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.stat .num{font-size:24px}body{padding:10px}.card{padding:16px}}
+/* layout */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:0 0 248px;background:#0c1712;color:#e8f5ee;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px 20px}
+.brand-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#0ea5e9);display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800;color:#fff}
+.brand b{font-family:'Plus Jakarta Sans';font-size:17px;display:block;line-height:1.2}
+.brand span{font-size:12px;color:#8fb8a4;letter-spacing:.08em;text-transform:uppercase}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;color:#cfe6d8;padding:14px 14px;border-radius:13px;font-weight:600;cursor:pointer;font-size:15.5px}
+.nav-btn .ic{width:24px;text-align:center;font-size:18px}
+.nav-btn:hover{background:rgba(255,255,255,.07)}
+.nav-btn.active{background:var(--accent);color:#fff}
+.side-foot{margin-top:auto;font-size:13px;color:#8fb8a4;padding:10px 8px}
+.main{flex:1;min-width:0;padding:26px 26px 90px;max-width:1080px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.topbar h1{font-family:'Plus Jakarta Sans';font-size:28px}
+.sub{color:var(--text2);margin-bottom:20px}
+.mobile-nav{display:none}
+/* cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:18px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:6px}
+.num{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:rgba(16,163,127,.13);color:var(--accent-dark);display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800}
+@media(prefers-color-scheme:dark){.num{color:#4ade80}}
+.card h2{font-family:'Plus Jakarta Sans';font-size:20px;line-height:1.25}
+.explain{color:var(--text2);font-size:14.5px;margin:2px 0 14px}
+.badge{margin-left:auto;flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.05em;padding:6px 11px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);color:var(--text2)}
+.badge.on{background:rgba(22,163,74,.14);color:var(--success);border-color:transparent}
+.badge.off{background:rgba(229,72,77,.12);color:var(--danger);border-color:transparent}
+.editor{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input[type=text],input[type=url],input[type=password],input[type=datetime-local],textarea,select{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:13px;background:var(--surface2);color:var(--text)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:0;border-radius:13px;padding:14px 22px;font-weight:800;cursor:pointer;margin-top:16px;min-height:52px}
+.btn:hover{background:var(--accent-dark)}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1.5px solid var(--border)}
+.btn.danger{background:var(--danger)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn:active{transform:scale(.98)}
+.btn.big{width:100%;font-size:16.5px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--border)}
+.switch-row .name{font-weight:700;font-size:16px}
+.switch-row .hint{color:var(--text2);font-size:13.5px}
+.switch{position:relative;width:66px;height:38px;flex:0 0 auto}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch .track{position:absolute;inset:0;background:#c4cdc7;border-radius:99px;transition:.2s}
+.switch .track:after{content:'';position:absolute;top:4px;left:4px;width:30px;height:30px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.switch input:checked + .track{background:var(--success)}
+.switch input:checked + .track:after{left:32px}
+/* dashboard */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 14px;text-align:center;box-shadow:var(--shadow)}
+.stat .ic{font-size:24px}
+.stat .num2{font-family:'Plus Jakarta Sans';font-size:32px;font-weight:800;line-height:1.15;word-break:break-word}
+.stat .lbl{color:var(--text2);font-size:13.5px;font-weight:600}
+.bar-row{display:grid;grid-template-columns:104px 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:14.5px}
+.bar{height:16px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#0ea5e9);border-radius:99px}
+/* preview phone */
+.preview-wrap{position:sticky;top:18px}
+.preview-label{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--text2);margin-bottom:8px;text-align:center}
+.phone{border:2.5px solid var(--border);border-radius:28px;overflow:hidden;background:var(--surface2);box-shadow:var(--shadow);min-height:210px}
+.phone-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--surface);border-bottom:1px solid var(--border);font-weight:800;font-size:14px}
+.phone-bar .dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.phone-body{padding:14px}
+.pv-banner{text-align:center;padding:10px 12px;font-weight:700;font-size:13.5px;background:var(--accent);color:#fff;border-radius:10px;word-break:break-word}
+.pv-banner.dark{background:#111}.pv-banner.gradient{background:linear-gradient(90deg,var(--accent),#0ea5e9)}
+.pv-banner.minimal{background:var(--surface);color:var(--text);border-bottom:3px solid var(--accent)}
+.pv-banner.card{box-shadow:var(--shadow);border-radius:14px}.pv-banner.neon{background:#0a0a0a;color:#22ff9a;border:1.5px solid #22ff9a}
+.pv-maint{text-align:center;padding:26px 16px;border-radius:16px;background:var(--surface)}
+.pv-maint .ic{font-size:38px}.pv-maint h3{font-family:'Plus Jakarta Sans';margin:8px 0 5px}.pv-maint p{color:var(--text2);font-size:14px}
+.pv-maint.dark{background:#0a0a0a;color:#fff}.pv-maint.dark p{color:#aaa}
+.pv-maint.gradient{background:linear-gradient(160deg,var(--accent),#0ea5e9);color:#fff}.pv-maint.gradient p{color:rgba(255,255,255,.92)}
+.pv-maint.minimal .ic{display:none}.pv-maint.card{box-shadow:var(--shadow);border:1px solid var(--border)}
+.pv-maint.neon{background:#050505;color:#22ff9a;border:1.5px solid #22ff9a}.pv-maint.neon p{color:#9ff5c8}
+.pv-popup{background:rgba(0,0,0,.45);border-radius:16px;padding:22px 14px;display:flex;justify-content:center}
+.pv-popup .box{background:var(--surface);border-radius:18px;padding:20px;text-align:center;width:100%;box-shadow:var(--shadow)}
+.pv-popup h3{font-family:'Plus Jakarta Sans';margin-bottom:5px}.pv-popup p{color:var(--text2);font-size:14px}
+.pv-popup .go{display:inline-block;background:var(--accent);color:#fff;padding:10px 18px;border-radius:11px;font-weight:800;margin-top:13px}
+.pv-popup .close{display:inline-block;background:var(--surface2);border:1px solid var(--border);padding:10px 18px;border-radius:11px;font-weight:700;margin-top:13px;margin-left:7px}
+.pv-popup.dark .box{background:#161616;color:#fff}.pv-popup.dark p{color:#aaa}
+.pv-popup.gradient .box{background:linear-gradient(160deg,var(--accent),#0ea5e9);color:#fff}.pv-popup.gradient p{color:rgba(255,255,255,.92)}.pv-popup.gradient .go{background:#fff;color:#0b6e57}
+.pv-popup.minimal .box{border-radius:6px;border:2px solid var(--text);box-shadow:none}
+.pv-popup.card{align-items:flex-end;padding:0}.pv-popup.card .box{border-radius:20px 20px 0 0}
+.pv-popup.neon .box{background:#0a0a0a;color:#22ff9a;border:1.5px solid #22ff9a}.pv-popup.neon p{color:#9ff5c8}
+.pv-post{padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.pv-post h3{font-family:'Plus Jakarta Sans';margin-bottom:4px}.pv-post p{color:var(--text2);font-size:14px;white-space:pre-wrap;word-break:break-word}
+.pv-post a{color:var(--accent);font-weight:800}
+.pv-post.dark{background:#161616;color:#fff}.pv-post.dark p{color:#aaa}
+.pv-post.gradient{background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#fff;border:0}.pv-post.gradient p{color:rgba(255,255,255,.92)}.pv-post.gradient a{color:#fff}
+.pv-post.minimal{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0}
+.pv-post.card{box-shadow:var(--shadow);border-left:6px solid var(--accent)}
+.pv-post.neon{background:#0a0a0a;color:#22ff9a;border-color:#22ff9a}.pv-post.neon p{color:#9ff5c8}
+.pv-ad img{width:100%;border-radius:14px;display:block}
+.pv-ad.dark img{border:3px solid #111}.pv-ad.gradient img{border:3px solid var(--accent)}
+.pv-ad.minimal img{border-radius:0}.pv-ad.card img{border-radius:22px;box-shadow:var(--shadow)}
+.pv-ad.neon img{border:2px solid #22ff9a}
+.pv-empty{color:var(--text2);text-align:center;padding:26px 12px;font-size:14px}
+.pv-brand{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.pv-brand .mark{width:46px;height:46px;border-radius:13px;background:#111;color:#fff;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:0 0 auto}
+.pv-brand .mark img{width:100%;height:100%;object-fit:cover}
+.pv-brand .mark.dark{background:#111}.pv-brand .mark.gradient{background:linear-gradient(135deg,var(--accent),#0ea5e9)}
+.pv-brand .mark.minimal{background:transparent;color:var(--text);border:2px solid var(--text)}
+.pv-brand .mark.card{border-radius:50%}.pv-brand .mark.neon{background:#0a0a0a;color:#22ff9a;border:2px solid #22ff9a}
+.pv-brand b{font-family:'Plus Jakarta Sans';font-size:17px}
+.pv-social{display:flex;flex-direction:column;gap:9px}
+.pv-social span{font-weight:600}
+.pv-social.card span,.pv-social.dark span,.pv-social.gradient span,.pv-social.neon span{display:inline-block;align-self:flex-start;padding:7px 15px;border-radius:99px;border:1px solid var(--border);background:var(--surface)}
+.pv-social.dark span{background:#161616;color:#fff}.pv-social.gradient span{background:linear-gradient(90deg,var(--accent),#0ea5e9);color:#fff;border:0}
+.pv-social.minimal span{text-decoration:underline}.pv-social.neon span{background:#0a0a0a;color:#22ff9a;border-color:#22ff9a}
+/* design picker */
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.design-opt{border:2px solid var(--border);background:var(--surface2);border-radius:14px;padding:10px 6px 8px;cursor:pointer;text-align:center;font-weight:700;font-size:13px;color:var(--text)}
+.design-opt .thumb{height:34px;border-radius:9px;margin-bottom:7px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:15px}
+.design-opt[data-design=dark] .thumb{background:#111;color:#fff}
+.design-opt[data-design=gradient] .thumb{background:linear-gradient(120deg,var(--accent),#0ea5e9);color:#fff;border:0}
+.design-opt[data-design=minimal] .thumb{background:var(--surface);border-bottom:3px solid var(--text)}
+.design-opt[data-design=card] .thumb{box-shadow:var(--shadow);border-left:5px solid var(--accent)}
+.design-opt[data-design=neon] .thumb{background:#050505;color:#22ff9a;border:1.5px solid #22ff9a}
+.design-opt.selected{border-color:var(--accent);background:rgba(16,163,127,.1)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.swatch{width:46px;height:46px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--border);cursor:pointer}
+.swatch.selected{box-shadow:0 0 0 3px var(--accent)}
+input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--border);border-radius:13px;background:var(--surface2)}
+/* lists */
+.item{border:1px solid var(--border);border-radius:15px;padding:16px;margin-top:12px;background:var(--surface2);word-break:break-word}
+.item .row{display:flex;gap:8px;flex-wrap:wrap}
+.item .btn{margin-top:10px;padding:11px 16px;min-height:46px}
+.item .meta{color:var(--text2);font-size:13.5px;margin-top:4px}
+.health-item{display:flex;gap:12px;align-items:center}
+.dot-ok,.dot-bad{width:15px;height:15px;border-radius:50%;flex:0 0 auto}
+.dot-ok{background:var(--success)}.dot-bad{background:var(--danger)}
+/* toast */
+.toast{position:fixed;left:16px;right:16px;bottom:18px;z-index:999;max-width:560px;margin:0 auto;padding:15px 18px;border-radius:15px;font-weight:700;text-align:center;box-shadow:var(--shadow);display:none}
+.toast.ok{display:block;background:#14532d;color:#dcfce7}
+.toast.err{display:block;background:#7f1d1d;color:#fee2e2}
+/* login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:34px 28px;box-shadow:var(--shadow);text-align:center}
+.login-card .brand-mark{margin:0 auto 14px;width:58px;height:58px;font-size:19px;border-radius:17px}
+.login-card h1{font-family:'Plus Jakarta Sans';font-size:25px}
+.login-card p{color:var(--text2);margin:6px 0 10px}
+.login-card label{text-align:left}
+@media(max-width:860px){
+  .sidebar{display:none}
+  .main{padding:16px 14px 90px}
+  .mobile-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav .nav-btn{flex:0 0 auto;width:auto;background:var(--surface);color:var(--text);border:1.5px solid var(--border);padding:11px 16px;border-radius:99px}
+  .mobile-nav .nav-btn.active{background:var(--accent);color:#fff;border-color:transparent}
+  .editor{grid-template-columns:1fr}
+  .preview-wrap{position:static;order:-1}
+  .stats{grid-template-columns:1fr 1fr}
+  .card{padding:18px 16px}
+  .topbar h1{font-size:24px}
+  .designs{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar"><h1>Admin Panel</h1><button class="btn secondary hidden" id="logoutBtn" type="button">Log out</button></div>
-  <p class="sub">GNT Downloader — control your whole site from here. Every section explains itself in one line.</p>
-  <div class="msg" id="msg"></div>
 
-  <!-- LOGIN -->
-  <section class="card" id="loginCard">
-    <h2>Log in</h2>
-    <p class="explain">Enter your admin password to open the panel.</p>
+<!-- LOGIN -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-card">
+    <div class="brand-mark">GNT</div>
+    <h1>Admin Panel</h1>
+    <p>GNT Downloader — enter your password to control your website.</p>
     <label for="loginPass">Admin password</label>
     <input type="password" id="loginPass" autocomplete="current-password" placeholder="Your password">
-    <button class="btn" id="loginBtn" type="button">Open Panel</button>
-  </section>
-
-  <div id="panel" class="hidden">
-
-  <!-- 1 OVERVIEW -->
-  <section class="card">
-    <h2>1. Overview</h2>
-    <p class="explain">Your site at a glance: visitors, downloads, maintenance and API status.</p>
-    <div class="stats">
-      <div class="stat"><div class="num" id="ovVisitors">–</div><div class="lbl">Visitors today</div></div>
-      <div class="stat"><div class="num" id="ovDownloads">–</div><div class="lbl">Downloads today</div></div>
-      <div class="stat"><div class="num" id="ovTop" style="font-size:20px;padding-top:6px">–</div><div class="lbl">Top platform</div></div>
-      <div class="stat"><div class="num" id="ovMaint" style="font-size:20px;padding-top:6px">–</div><div class="lbl">Maintenance mode</div></div>
-    </div>
-    <p class="explain" id="ovApi" style="margin-top:12px">API status: not checked yet.</p>
-    <button class="btn secondary" id="refreshBtn" type="button">Refresh numbers</button>
-  </section>
-
-  <!-- 2 MAINTENANCE -->
-  <section class="card">
-    <h2>2. Maintenance Mode</h2>
-    <p class="explain">Turn ON to close the site and show visitors a maintenance page instead of the downloader.</p>
-    <div class="switch-row"><div><div class="name">Maintenance mode</div><div class="hint">ON = site closed for visitors. You can still open this panel.</div></div>
-      <label class="switch"><input type="checkbox" id="maintOn"><span class="track"></span></label></div>
-    <label for="maintMsg">Message visitors will see</label>
-    <textarea id="maintMsg"></textarea>
-    <label for="maintUntil">Expected back time (optional)</label>
-    <input type="datetime-local" id="maintUntil">
-    <button class="btn" data-save type="button">Save Maintenance Settings</button>
-  </section>
-
-  <!-- 3 BANNER -->
-  <section class="card">
-    <h2>3. Announcement Banner</h2>
-    <p class="explain">A thin strip at the top of the site with your message.</p>
-    <div class="switch-row"><div><div class="name">Show banner</div><div class="hint">ON = banner visible on the site.</div></div>
-      <label class="switch"><input type="checkbox" id="bannerOn"><span class="track"></span></label></div>
-    <label for="bannerText">Banner text</label>
-    <input type="text" id="bannerText" placeholder="Example: New platforms added!">
-    <label for="bannerLink">Link when clicked (optional)</label>
-    <input type="url" id="bannerLink" placeholder="https://...">
-    <button class="btn" data-save type="button">Save Banner</button>
-  </section>
-
-  <!-- 4 POPUP -->
-  <section class="card">
-    <h2>4. Popup Message</h2>
-    <p class="explain">A box that pops up when a visitor opens the site. It shows once per visit.</p>
-    <div class="switch-row"><div><div class="name">Show popup</div><div class="hint">ON = popup visible. OFF = no popup at all.</div></div>
-      <label class="switch"><input type="checkbox" id="popupOn"><span class="track"></span></label></div>
-    <label for="popupTitle">Popup title</label>
-    <input type="text" id="popupTitle" placeholder="Example: Welcome!">
-    <label for="popupText">Popup text</label>
-    <textarea id="popupText"></textarea>
-    <label for="popupLink">Button link (optional)</label>
-    <input type="url" id="popupLink" placeholder="https://...">
-    <label for="popupLinkText">Button text</label>
-    <input type="text" id="popupLinkText" placeholder="Open">
-    <button class="btn" data-save type="button">Save Popup</button>
-  </section>
-
-  <!-- 5 POSTS -->
-  <section class="card">
-    <h2>5. Posts / Updates</h2>
-    <p class="explain">Write updates here. They appear on the site for your visitors.</p>
-    <label for="postTitle">Post title</label>
-    <input type="text" id="postTitle" placeholder="Example: Instagram downloads fixed">
-    <label for="postText">Post text</label>
-    <textarea id="postText"></textarea>
-    <label for="postLink">Link (optional)</label>
-    <input type="url" id="postLink" placeholder="https://...">
-    <button class="btn" id="addPostBtn" type="button">Publish Post</button>
-    <div id="postList"></div>
-  </section>
-
-  <!-- 6 PLATFORMS -->
-  <section class="card">
-    <h2>6. Platforms On / Off</h2>
-    <p class="explain">If a platform is broken, turn it OFF here. Visitors will see a clear message for that platform.</p>
-    <div id="platformList"></div>
-    <button class="btn" data-save type="button">Save Platforms</button>
-  </section>
-
-  <!-- 7 API -->
-  <section class="card">
-    <h2>7. API Routes</h2>
-    <p class="explain">Your own API runs first. Add another API link here as a backup, test it, then save. A bad API never breaks the site.</p>
-    <label for="apiName">API name</label>
-    <input type="text" id="apiName" placeholder="Example: My backup API">
-    <label for="apiPlatform">For which platform?</label>
-    <select id="apiPlatform"></select>
-    <label for="apiUrl">API link (the video link is added at the end, or write {url} where it should go)</label>
-    <input type="url" id="apiUrl" placeholder="https://example.com/dl/?url=">
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn secondary" id="testApiBtn" type="button">Test This API</button>
-      <button class="btn" id="addApiBtn" type="button">Add API</button>
-    </div>
-    <p class="explain" id="apiTestResult" style="margin-top:10px"></p>
-    <div id="apiList"></div>
-    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
-    <p class="explain"><strong>API health check:</strong> tests every API route right now and tells you which ones are working.</p>
-    <button class="btn secondary" id="healthBtn" type="button">Check All APIs</button>
-    <div id="healthList"></div>
-  </section>
-
-  <!-- 8 BLOCKED -->
-  <section class="card">
-    <h2>8. Blocked Links / Words</h2>
-    <p class="explain">Write one word or link part per line. Any download link containing it will be refused.</p>
-    <textarea id="blockedWords" placeholder="example-bad-site.com"></textarea>
-    <button class="btn" data-save type="button">Save Blocked List</button>
-  </section>
-
-  <!-- 9 SITE NAME -->
-  <section class="card">
-    <h2>9. Site Name &amp; Logo</h2>
-    <p class="explain">Change the name shown in the header. Paste a logo image link to replace the ND box.</p>
-    <label for="siteName">Site name</label>
-    <input type="text" id="siteName">
-    <label for="siteLogo">Logo image link (leave empty for the ND box)</label>
-    <input type="url" id="siteLogo" placeholder="https://.../logo.png">
-    <button class="btn" data-save type="button">Save Name &amp; Logo</button>
-  </section>
-
-  <!-- 10 SOCIAL -->
-  <section class="card">
-    <h2>10. Social Links</h2>
-    <p class="explain">These links show in the site footer. Leave a box empty to hide that link.</p>
-    <label for="socialWhatsapp">WhatsApp channel link</label>
-    <input type="url" id="socialWhatsapp">
-    <label for="socialTelegram">Telegram link</label>
-    <input type="url" id="socialTelegram">
-    <label for="socialYoutube">YouTube link</label>
-    <input type="url" id="socialYoutube">
-    <label for="socialTiktok">TikTok link</label>
-    <input type="url" id="socialTiktok">
-    <label for="socialInstagram">Instagram link</label>
-    <input type="url" id="socialInstagram">
-    <button class="btn" data-save type="button">Save Social Links</button>
-  </section>
-
-  <!-- 11 AD -->
-  <section class="card">
-    <h2>11. Ad Banner</h2>
-    <p class="explain">Show your own ad image on the site. Turn OFF to hide it.</p>
-    <div class="switch-row"><div><div class="name">Show ad banner</div><div class="hint">ON = ad visible on the site.</div></div>
-      <label class="switch"><input type="checkbox" id="adOn"><span class="track"></span></label></div>
-    <label for="adImage">Ad image link</label>
-    <input type="url" id="adImage" placeholder="https://.../ad.jpg">
-    <label for="adLink">Link when ad is clicked</label>
-    <input type="url" id="adLink" placeholder="https://...">
-    <button class="btn" data-save type="button">Save Ad Banner</button>
-  </section>
-
-  <!-- 12 THEME -->
-  <section class="card">
-    <h2>12. Theme Color</h2>
-    <p class="explain">Pick the main color of buttons and highlights on the site.</p>
-    <label for="themeColor">Main color</label>
-    <input type="color" id="themeColor" value="#4f46e5" style="height:54px;padding:6px">
-    <button class="btn" data-save type="button">Save Color</button>
-  </section>
-
-  <!-- 13 STATS -->
-  <section class="card">
-    <h2>13. Visitors &amp; Top Downloads</h2>
-    <p class="explain">How many people visited and which platforms they download from most.</p>
-    <div class="stats">
-      <div class="stat"><div class="num" id="stVisitorsToday">–</div><div class="lbl">Visitors today</div></div>
-      <div class="stat"><div class="num" id="stVisitorsTotal">–</div><div class="lbl">Visitors total</div></div>
-      <div class="stat"><div class="num" id="stDownloadsToday">–</div><div class="lbl">Downloads today</div></div>
-      <div class="stat"><div class="num" id="stDownloadsTotal">–</div><div class="lbl">Downloads total</div></div>
-    </div>
-    <label>Top downloads by platform</label>
-    <div id="topList"><p class="explain">No downloads counted yet.</p></div>
-  </section>
-
-  <!-- 14 BACKUP -->
-  <section class="card">
-    <h2>14. Backup &amp; Restore</h2>
-    <p class="explain">Download all your panel settings as one file. If anything goes wrong, restore from that file.</p>
-    <button class="btn secondary" id="backupBtn" type="button">Download Backup</button>
-    <label for="restoreFile">Restore from backup file</label>
-    <input type="file" id="restoreFile" accept=".json,application/json">
-    <button class="btn" id="restoreBtn" type="button">Restore Backup</button>
-  </section>
-
-  <!-- 15 PASSWORD -->
-  <section class="card">
-    <h2>15. Change Admin Password</h2>
-    <p class="explain">Set a new password for this panel. Keep it secret.</p>
-    <label for="newPass">New password (at least 6 characters)</label>
-    <input type="password" id="newPass" autocomplete="new-password">
-    <label for="newPass2">Write it again</label>
-    <input type="password" id="newPass2" autocomplete="new-password">
-    <button class="btn" id="changePassBtn" type="button">Change Password</button>
-  </section>
-
+    <button class="btn big" id="loginBtn" type="button">Open Panel</button>
   </div>
 </div>
+
+<!-- PANEL -->
+<div class="layout hidden" id="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">GNT</div><div><b>GNT Downloader</b><span>Admin Panel</span></div></div>
+    <nav id="sideNav"></nav>
+    <div class="side-foot">Changes can take up to 1 minute to show on the website.</div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><h1 id="viewTitle">Dashboard</h1><button class="btn secondary" id="logoutBtn" type="button" style="margin-top:0">Log out</button></div>
+    <p class="sub" id="viewSub">Your website at a glance.</p>
+    <nav class="mobile-nav" id="mobileNav"></nav>
+    <div id="views"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 (function(){
@@ -274,197 +210,498 @@ textarea{min-height:80px;resize:vertical}
 var $=function(id){return document.getElementById(id)};
 var PLATFORMS=['youtube','tiktok','instagram','facebook','twitter','pinterest','threads','snapchat','reddit','dailymotion','vimeo','spotify','soundcloud','other'];
 var NAMES={youtube:'YouTube',tiktok:'TikTok',instagram:'Instagram',facebook:'Facebook',twitter:'Twitter / X',pinterest:'Pinterest',threads:'Threads',snapchat:'Snapchat',reddit:'Reddit',dailymotion:'Dailymotion',vimeo:'Vimeo',spotify:'Spotify',soundcloud:'SoundCloud',other:'Other sites'};
-var password=sessionStorage.getItem('nzk_admin_pass')||'';
-var S=null;
+var DESIGNS=[['classic','Classic'],['dark','Dark'],['gradient','Gradient'],['minimal','Minimal'],['card','Card'],['neon','Neon']];
+var VIEWS=[
+ {id:'dashboard',icon:'🏠',title:'Dashboard',sub:'Your website at a glance.'},
+ {id:'look',icon:'🎨',title:'Website Look',sub:'Maintenance, banner, popup, name, color and more — with live preview.'},
+ {id:'content',icon:'📝',title:'Posts',sub:'Write updates for your visitors.'},
+ {id:'downloads',icon:'⬇️',title:'Downloads',sub:'Platforms, download API and blocked links.'},
+ {id:'more',icon:'⚙️',title:'Backup & Password',sub:'Save a copy of your settings and change your password.'}
+];
+var password=sessionStorage.getItem('gnt_admin_pass')||'';
+var S=null, currentView='dashboard';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
-function showMsg(text,ok){var m=$('msg');m.textContent=text;m.className='msg '+(ok?'ok':'err');window.scrollTo({top:0,behavior:'smooth'});clearTimeout(showMsg.t);showMsg.t=setTimeout(function(){m.className='msg'},5000)}
+function safeUrl(u){u=String(u||'').trim();return /^https?:\/\/[^\s]+$/i.test(u)?u:''}
+var toastTimer=null;
+function toast(text,ok){var t=$('toast');t.textContent=text;t.className='toast '+(ok?'ok':'err');
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className='toast'},4500)}
+function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.old=btn.textContent;btn.disabled=true;btn.textContent=label||'Please wait...'}
+  else{btn.disabled=false;if(btn.dataset.old)btn.textContent=btn.dataset.old}}
 
 function api(action,extra){
-  var body=Object.assign({action:action},extra||{});
-  return fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin-password':password},body:JSON.stringify(body)})
-    .then(function(res){return res.text().then(function(t){
-      var data;try{data=JSON.parse(t)}catch(e){throw new Error('Server did not answer correctly.')}
-      if(!res.ok||data.ok===false)throw new Error(data.message||'Something went wrong.');
-      return data;
-    })});
+  return fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json','x-admin-password':password},
+    body:JSON.stringify(Object.assign({action:action},extra||{}))})
+  .then(function(res){return res.text().then(function(t){
+    var data;try{data=JSON.parse(t)}catch(e){throw new Error('Server did not answer correctly. Check your internet and try again.')}
+    if(!res.ok||data.ok===false)throw new Error(data.message||'Something went wrong.');
+    return data;
+  })});
 }
 
-function collect(){
-  S.maintenance={on:$('maintOn').checked,message:$('maintMsg').value,until:$('maintUntil').value};
-  S.banner={on:$('bannerOn').checked,text:$('bannerText').value,link:$('bannerLink').value};
-  S.popup={on:$('popupOn').checked,title:$('popupTitle').value,text:$('popupText').value,link:$('popupLink').value,linkText:$('popupLinkText').value||'Open'};
-  PLATFORMS.forEach(function(p){var el=$('plat-'+p);if(el)S.platforms[p]=el.checked});
-  S.blockedWords=$('blockedWords').value.split('\n').map(function(w){return w.trim()}).filter(Boolean);
-  S.site={name:$('siteName').value,logo:$('siteLogo').value};
-  S.social={whatsapp:$('socialWhatsapp').value,telegram:$('socialTelegram').value,youtube:$('socialYoutube').value,tiktok:$('socialTiktok').value,instagram:$('socialInstagram').value};
-  S.ad={on:$('adOn').checked,image:$('adImage').value,link:$('adLink').value,alt:'Advertisement'};
-  S.theme={accent:$('themeColor').value};
-  return S;
+function designPicker(key){
+  return '<label>Choose a design</label><div class="designs" data-design-picker="'+key+'">'+
+    DESIGNS.map(function(d){return '<button type="button" class="design-opt" data-design="'+d[0]+'"><span class="thumb">Aa</span>'+d[1]+'</button>'}).join('')+'</div>';
+}
+function card(num,title,explain,badgeId,inner){
+  return '<section class="card"><div class="card-head"><div class="num">'+num+'</div><div><h2>'+title+'</h2></div>'+
+    (badgeId?'<span class="badge" id="'+badgeId+'">—</span>':'')+'</div><p class="explain">'+explain+'</p>'+inner+'</section>';
+}
+function preview(id){
+  return '<div class="preview-wrap"><div class="preview-label">👀 Live preview — how it looks on your website</div>'+
+    '<div class="phone"><div class="phone-bar"><span class="dot"></span><span data-pv-sitename>GNT Downloader</span></div>'+
+    '<div class="phone-body" id="'+id+'"></div></div></div>';
+}
+function switchRow(id,name,hint){
+  return '<div class="switch-row"><div><div class="name">'+name+'</div><div class="hint">'+hint+'</div></div>'+
+    '<label class="switch"><input type="checkbox" id="'+id+'"><span class="track"></span></label></div>';
+}
+function saveBtn(section,label){return '<button class="btn big" type="button" data-save="'+section+'">'+label+'</button>'}
+
+function buildViews(){
+  var nav=VIEWS.map(function(v){return '<button type="button" class="nav-btn" data-view="'+v.id+'"><span class="ic">'+v.icon+'</span>'+v.title+'</button>'}).join('');
+  $('sideNav').innerHTML=nav; $('mobileNav').innerHTML=nav;
+
+  var dashboard =
+    '<div class="stats">'+
+      '<div class="stat"><div class="ic">👥</div><div class="num2" id="ovVisitors">–</div><div class="lbl">Visitors today</div></div>'+
+      '<div class="stat"><div class="ic">⬇️</div><div class="num2" id="ovDownloads">–</div><div class="lbl">Downloads today</div></div>'+
+      '<div class="stat"><div class="ic">🏆</div><div class="num2" id="ovTop" style="font-size:21px;padding-top:7px">–</div><div class="lbl">Top platform</div></div>'+
+      '<div class="stat"><div class="ic">🌐</div><div class="num2" id="ovSite" style="font-size:21px;padding-top:7px">–</div><div class="lbl">Website status</div></div>'+
+    '</div>'+
+    card(1,'Overview','Visitors, downloads and website status. Tap refresh for fresh numbers.','',
+      '<p class="explain" id="ovApi">Download API status: tap “Check” in Downloads → Download API.</p>'+
+      '<button class="btn secondary" id="refreshBtn" type="button">↻ Refresh numbers</button>')+
+    card(13,'Visitors & Top Downloads','How many people visited, and which platforms they download from most.','',
+      '<div class="stats" style="grid-template-columns:1fr 1fr">'+
+      '<div class="stat"><div class="num2" id="stVisitorsTotal">–</div><div class="lbl">Visitors total</div></div>'+
+      '<div class="stat"><div class="num2" id="stDownloadsTotal">–</div><div class="lbl">Downloads total</div></div></div>'+
+      '<label>Top downloads by platform</label><div id="topList"><p class="explain">No downloads counted yet.</p></div>');
+
+  var look =
+    card(2,'Maintenance Mode','Turn ON to close the website. Visitors see a maintenance page instead of the downloader.','badgeMaint',
+      '<div class="editor"><div>'+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
+      '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
+      '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
+      designPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
+    card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
+      '<div class="editor"><div>'+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
+      '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
+      '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
+      designPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
+    card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
+      '<div class="editor"><div>'+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
+      '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
+      '<label for="popupText">Popup text</label><textarea id="popupText"></textarea>'+
+      '<label for="popupLink">Button link (optional)</label><input type="url" id="popupLink" placeholder="https://...">'+
+      '<label for="popupLinkText">Button text</label><input type="text" id="popupLinkText" placeholder="Open">'+
+      designPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
+    card(9,'Site Name & Logo','The name and logo shown at the top of your website.','',
+      '<div class="editor"><div>'+
+      '<label for="siteName">Site name</label><input type="text" id="siteName">'+
+      '<label for="siteLogo">Logo image link (leave empty for the GNT box)</label><input type="url" id="siteLogo" placeholder="https://.../logo.png">'+
+      designPicker('site')+saveBtn('site','Save Name & Logo')+'</div>'+preview('pvSite')+'</div>')+
+    card(12,'Theme Color','The main color of buttons and highlights on the website. Pick a ready color or your own.','',
+      '<div class="editor"><div><label>Ready colors</label><div class="swatches" id="swatches"></div>'+
+      '<label for="themeColor">Or pick any color</label><input type="color" id="themeColor" value="#10a37f">'+
+      saveBtn('theme','Save Color')+'</div>'+preview('pvTheme')+'</div>')+
+    card(10,'Social Links','These links show at the bottom of the website. Leave a box empty to hide that link.','',
+      '<div class="editor"><div>'+
+      '<label for="socialWhatsapp">WhatsApp channel link</label><input type="url" id="socialWhatsapp">'+
+      '<label for="socialTelegram">Telegram link</label><input type="url" id="socialTelegram">'+
+      '<label for="socialYoutube">YouTube link</label><input type="url" id="socialYoutube">'+
+      '<label for="socialTiktok">TikTok link</label><input type="url" id="socialTiktok">'+
+      '<label for="socialInstagram">Instagram link</label><input type="url" id="socialInstagram">'+
+      designPicker('social')+saveBtn('social','Save Social Links')+'</div>'+preview('pvSocial')+'</div>')+
+    card(11,'Ad Banner','Show your own ad image on the website. Turn OFF to hide it.','badgeAd',
+      '<div class="editor"><div>'+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
+      '<label for="adImage">Ad image link</label><input type="url" id="adImage" placeholder="https://.../ad.jpg">'+
+      '<label for="adLink">Link when ad is clicked</label><input type="url" id="adLink" placeholder="https://...">'+
+      designPicker('ad')+saveBtn('ad','Save Ad Banner')+'</div>'+preview('pvAd')+'</div>');
+
+  var content =
+    card(5,'Posts / Updates','Write updates here. They appear on the website for your visitors.','',
+      '<div class="editor"><div>'+
+      '<label for="postTitle">Post title</label><input type="text" id="postTitle" placeholder="Example: Instagram downloads fixed">'+
+      '<label for="postText">Post text</label><textarea id="postText"></textarea>'+
+      '<label for="postLink">Link (optional)</label><input type="url" id="postLink" placeholder="https://...">'+
+      designPicker('postDesign')+
+      '<button class="btn big" id="addPostBtn" type="button">Publish Post</button>'+
+      '<button class="btn secondary big" type="button" data-save="postDesign">Save Post Design Only</button>'+
+      '</div>'+preview('pvPost')+'</div><div id="postList"></div>');
+
+  var downloads =
+    card(6,'Platforms On / Off','If a platform is broken, turn it OFF. Visitors see a clear message for that platform.','',
+      '<div id="platformList"></div>'+saveBtn('platforms','Save Platforms'))+
+    card(7,'Download API','Your own download API already works. You can add a backup API link here and test it. A bad API never breaks the website.','',
+      '<label for="apiName">API name</label><input type="text" id="apiName" placeholder="Example: My backup API">'+
+      '<label for="apiPlatform">For which platform?</label><select id="apiPlatform"></select>'+
+      '<label for="apiUrl">API link (video link is added at the end, or write {url} where it should go)</label>'+
+      '<input type="url" id="apiUrl" placeholder="https://example.com/dl/?url=">'+
+      '<div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn secondary" id="testApiBtn" type="button">Test This API</button>'+
+      '<button class="btn" id="addApiBtn" type="button">Add API</button></div>'+
+      '<p class="explain" id="apiTestResult" style="margin-top:12px"></p><div id="apiList"></div>'+
+      '<hr style="border:0;border-top:1px solid var(--border);margin:20px 0">'+
+      '<label>Check all download routes</label><p class="explain">Tests every route right now and shows which ones are working.</p>'+
+      '<button class="btn secondary" id="healthBtn" type="button">✓ Check All</button><div id="healthList"></div>')+
+    card(8,'Blocked Links / Words','Write one word or link part per line. Any download link containing it will be refused.','',
+      '<textarea id="blockedWords" placeholder="example-bad-site.com"></textarea>'+saveBtn('blockedWords','Save Blocked List'));
+
+  var more =
+    card(14,'Backup & Restore','Download all your panel settings as one file. If anything goes wrong, restore from that file.','',
+      '<button class="btn secondary big" id="backupBtn" type="button">⬇ Download Backup</button>'+
+      '<label for="restoreFile">Restore from backup file</label><input type="file" id="restoreFile" accept=".json,application/json">'+
+      '<button class="btn big" id="restoreBtn" type="button">Restore Backup</button>')+
+    card(15,'Change Admin Password','Set a new password for this panel. After changing, only the new password will work — keep it secret and do not forget it.','',
+      '<label for="newPass">New password (at least 6 characters)</label><input type="password" id="newPass" autocomplete="new-password">'+
+      '<label for="newPass2">Write it again</label><input type="password" id="newPass2" autocomplete="new-password">'+
+      '<button class="btn big" id="changePassBtn" type="button">Change Password</button>');
+
+  $('views').innerHTML =
+    '<div data-view-panel="dashboard">'+dashboard+'</div>'+
+    '<div data-view-panel="look" class="hidden">'+look+'</div>'+
+    '<div data-view-panel="content" class="hidden">'+content+'</div>'+
+    '<div data-view-panel="downloads" class="hidden">'+downloads+'</div>'+
+    '<div data-view-panel="more" class="hidden">'+more+'</div>';
 }
 
-function save(){
-  return api('saveSettings',{settings:collect()}).then(function(d){showMsg(d.message||'Saved.',true);renderOverviewMaint()})
-    .catch(function(e){showMsg(e.message,false)});
+function showView(id){
+  currentView=id;
+  document.querySelectorAll('[data-view-panel]').forEach(function(el){el.classList.toggle('hidden',el.dataset.viewPanel!==id)});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.toggle('active',b.dataset.view===id)});
+  var v=VIEWS.find(function(x){return x.id===id});
+  if(v){$('viewTitle').textContent=v.title;$('viewSub').textContent=v.sub}
+  window.scrollTo({top:0});
 }
 
-function renderOverviewMaint(){$('ovMaint').textContent=S.maintenance.on?'ON (closed)':'OFF (open)'}
+/* ---------- state <-> form ---------- */
+var designState={maintenance:'classic',banner:'classic',popup:'classic',site:'classic',social:'classic',ad:'classic',postDesign:'classic'};
+var PRESET_COLORS=['#10a37f','#2563eb','#7c3aed','#e11d48','#ea580c','#0891b2','#16a34a','#111111'];
 
 function fill(){
   $('maintOn').checked=!!S.maintenance.on;$('maintMsg').value=S.maintenance.message||'';$('maintUntil').value=S.maintenance.until||'';
   $('bannerOn').checked=!!S.banner.on;$('bannerText').value=S.banner.text||'';$('bannerLink').value=S.banner.link||'';
-  $('popupOn').checked=!!S.popup.on;$('popupTitle').value=S.popup.title||'';$('popupText').value=S.popup.text||'';$('popupLink').value=S.popup.link||'';$('popupLinkText').value=S.popup.linkText||'Open';
+  $('popupOn').checked=!!S.popup.on;$('popupTitle').value=S.popup.title||'';$('popupText').value=S.popup.text||'';
+  $('popupLink').value=S.popup.link||'';$('popupLinkText').value=S.popup.linkText||'Open';
   $('blockedWords').value=(S.blockedWords||[]).join('\n');
   $('siteName').value=S.site.name||'';$('siteLogo').value=S.site.logo||'';
-  $('socialWhatsapp').value=S.social.whatsapp||'';$('socialTelegram').value=S.social.telegram||'';$('socialYoutube').value=S.social.youtube||'';$('socialTiktok').value=S.social.tiktok||'';$('socialInstagram').value=S.social.instagram||'';
+  $('socialWhatsapp').value=S.social.whatsapp||'';$('socialTelegram').value=S.social.telegram||'';
+  $('socialYoutube').value=S.social.youtube||'';$('socialTiktok').value=S.social.tiktok||'';$('socialInstagram').value=S.social.instagram||'';
   $('adOn').checked=!!S.ad.on;$('adImage').value=S.ad.image||'';$('adLink').value=S.ad.link||'';
   if(/^#[0-9a-fA-F]{6}$/.test(S.theme.accent||''))$('themeColor').value=S.theme.accent;
+  designState={maintenance:S.maintenance.design||'classic',banner:S.banner.design||'classic',popup:S.popup.design||'classic',
+    site:S.site.design||'classic',social:S.social.design||'classic',ad:S.ad.design||'classic',postDesign:S.postDesign||'classic'};
+  document.querySelectorAll('[data-design-picker]').forEach(function(p){
+    var key=p.dataset.designPicker;
+    p.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[key])});
+  });
   $('platformList').innerHTML=PLATFORMS.map(function(p){
-    return '<div class="switch-row"><div><div class="name">'+NAMES[p]+'</div><div class="hint">ON = downloads allowed</div></div>'+
-      '<label class="switch"><input type="checkbox" id="plat-'+p+'" '+(S.platforms[p]!==false?'checked':'')+'><span class="track"></span></label></div>';
+    return switchRow('plat-'+p,NAMES[p],'ON = downloads allowed');
   }).join('');
-  $('apiPlatform').innerHTML='<option value="all">All platforms</option>'+PLATFORMS.map(function(p){return '<option value="'+p+'">'+NAMES[p]+'</option>'}).join('');
-  renderPosts();renderApis();renderOverviewMaint();
+  PLATFORMS.forEach(function(p){$('plat-'+p).checked=S.platforms[p]!==false});
+  var sel=$('apiPlatform'), oldSel=sel.value;
+  sel.innerHTML='<option value="all">All platforms</option>'+PLATFORMS.map(function(p){return '<option value="'+p+'">'+NAMES[p]+'</option>'}).join('');
+  if(oldSel)sel.value=oldSel;
+  $('swatches').innerHTML=PRESET_COLORS.map(function(c){
+    return '<button type="button" class="swatch'+(c.toLowerCase()===(S.theme.accent||'').toLowerCase()?' selected':'')+'" data-color="'+c+'" style="background:'+c+'" aria-label="Color '+c+'"></button>';
+  }).join('');
+  renderPosts();renderApis();renderPreviews();renderBadges();
 }
 
+function renderBadges(){
+  function set(id,on,onText,offText){var el=$(id);if(!el)return;el.textContent=on?onText:offText;el.className='badge '+(on?'on':'off')}
+  set('badgeMaint',S.maintenance.on,'● CLOSED','● OPEN');
+  set('badgeBanner',S.banner.on,'● ON','● OFF');
+  set('badgePopup',S.popup.on,'● ON','● OFF');
+  set('badgeAd',S.ad.on,'● ON','● OFF');
+  var site=$('ovSite');if(site)site.textContent=S.maintenance.on?'Closed 🔴':'Open 🟢';
+}
+
+function collectSection(section){
+  var out=JSON.parse(JSON.stringify(S));
+  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance};
+  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner};
+  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup};
+  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site};
+  if(section==='theme')out.theme={accent:$('themeColor').value};
+  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social};
+  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad};
+  if(section==='platforms')PLATFORMS.forEach(function(p){out.platforms[p]=$('plat-'+p).checked});
+  if(section==='blockedWords')out.blockedWords=$('blockedWords').value.split('\n').map(function(w){return w.trim()}).filter(Boolean);
+  if(section==='postDesign')out.postDesign=designState.postDesign;
+  return out;
+}
+
+function validate(section){
+  function badLink(v){return v && !safeUrl(v)}
+  if(section==='maintenance'&&$('maintOn').checked&&!$('maintMsg').value.trim())return 'Write the maintenance message first.';
+  if(section==='banner'&&$('bannerOn').checked&&!$('bannerText').value.trim())return 'Banner is ON but text is empty. Write banner text first.';
+  if(section==='banner'&&badLink($('bannerLink').value.trim()))return 'Banner link must start with https://';
+  if(section==='popup'&&$('popupOn').checked&&!$('popupTitle').value.trim()&&!$('popupText').value.trim())return 'Popup is ON but empty. Write a title or text first.';
+  if(section==='popup'&&badLink($('popupLink').value.trim()))return 'Popup button link must start with https://';
+  if(section==='site'&&!$('siteName').value.trim())return 'Site name cannot be empty.';
+  if(section==='site'&&badLink($('siteLogo').value.trim()))return 'Logo link must start with https://';
+  if(section==='ad'&&$('adOn').checked&&!safeUrl($('adImage').value.trim()))return 'Ad is ON. Paste a correct ad image link starting with https://';
+  if(section==='social'){
+    var ids=['socialWhatsapp','socialTelegram','socialYoutube','socialTiktok','socialInstagram'];
+    for(var i=0;i<ids.length;i++)if(badLink($(ids[i]).value.trim()))return 'Every social link must start with https://';
+  }
+  return '';
+}
+
+function saveSection(section,btn){
+  var err=validate(section);
+  if(err){toast(err,false);return Promise.resolve()}
+  busy(btn,true,'Saving...');
+  return api('saveSettings',{settings:collectSection(section)}).then(function(d){
+    S=d.settings||collectSection(section);
+    fill();
+    if(btn){btn.disabled=false;var old=btn.dataset.old||btn.textContent;btn.textContent='Saved ✓';setTimeout(function(){btn.textContent=old},2200)}
+    toast(d.message||'Saved ✓',true);
+  }).catch(function(e){busy(btn,false);toast(e.message,false)});
+}
+
+/* ---------- live previews ---------- */
+function renderPreviews(){
+  if(!S)return;
+  var accent=$('themeColor')?$('themeColor').value:'#10a37f';
+  document.documentElement.style.setProperty('--accent',accent);
+  document.querySelectorAll('[data-pv-sitename]').forEach(function(el){el.textContent=$('siteName').value.trim()||'GNT Downloader'});
+  var until='';
+  if($('maintUntil').value){var d=new Date($('maintUntil').value);if(!isNaN(d))until='<p style="font-weight:700;margin-top:8px">Expected back: '+esc(d.toLocaleString())+'</p>'}
+  $('pvMaintenance').innerHTML=$('maintOn').checked
+    ? '<div class="pv-maint '+designState.maintenance+'"><div class="ic">🛠️</div><h3>Under Maintenance</h3><p>'+esc($('maintMsg').value||'We are doing some work on the site.')+'</p>'+until+'</div>'
+    : '<div class="pv-empty">Maintenance is OFF.<br>Your website is open normally. Turn it ON to see the maintenance page preview.</div>';
+  $('pvBanner').innerHTML=($('bannerOn').checked&&$('bannerText').value.trim())
+    ? '<div class="pv-banner '+designState.banner+'">'+esc($('bannerText').value)+'</div><div class="pv-empty">⬇️ Downloader starts here</div>'
+    : '<div class="pv-empty">Banner is OFF or text is empty.</div>';
+  $('pvPopup').innerHTML=($('popupOn').checked&&($('popupTitle').value.trim()||$('popupText').value.trim()))
+    ? '<div class="pv-popup '+designState.popup+'"><div class="box"><h3>'+esc($('popupTitle').value)+'</h3><p>'+esc($('popupText').value)+'</p>'+
+      (safeUrl($('popupLink').value)?'<span class="go">'+esc($('popupLinkText').value||'Open')+'</span>':'')+'<span class="close">Close</span></div></div>'
+    : '<div class="pv-empty">Popup is OFF or empty.</div>';
+  var logo=safeUrl($('siteLogo').value);
+  $('pvSite').innerHTML='<div class="pv-brand"><div class="mark '+designState.site+'">'+
+    (logo?'<img src="'+esc(logo)+'" alt="" onerror="this.parentNode.textContent=\'GNT\'">':'GNT')+'</div><b>'+esc($('siteName').value.trim()||'GNT Downloader')+'</b></div>';
+  $('pvTheme').innerHTML='<div style="text-align:center;padding:8px 0"><div style="background:'+esc(accent)+';color:#fff;font-weight:800;padding:14px;border-radius:13px">Download Button</div>'+
+    '<p style="margin-top:12px;color:var(--text2)">Links and highlights will use this color: <b style="color:'+esc(accent)+'">'+esc(accent)+'</b></p></div>';
+  var soc=[['WhatsApp Channel','socialWhatsapp'],['Telegram','socialTelegram'],['YouTube','socialYoutube'],['TikTok','socialTiktok'],['Instagram','socialInstagram']]
+    .filter(function(x){return safeUrl($(x[1]).value)});
+  $('pvSocial').innerHTML=soc.length
+    ? '<div class="pv-social '+designState.social+'">'+soc.map(function(x){return '<span>'+x[0]+'</span>'}).join('')+'<span>Email Support</span></div>'
+    : '<div class="pv-empty">No social links yet.</div>';
+  var adImg=safeUrl($('adImage').value);
+  $('pvAd').innerHTML=($('adOn').checked&&adImg)
+    ? '<div class="pv-ad '+designState.ad+'"><img src="'+esc(adImg)+'" alt="Ad preview" onerror="this.parentNode.innerHTML=\'<div class=pv-empty>Ad image could not load. Check the image link.</div>\'"></div>'
+    : '<div class="pv-empty">Ad is OFF or image link is empty.</div>';
+  var pt=$('postTitle').value.trim(),px=$('postText').value.trim();
+  $('pvPost').innerHTML=(pt||px)
+    ? '<div class="pv-post '+designState.postDesign+'"><h3>'+esc(pt)+'</h3><p>'+esc(px)+'</p>'+
+      (safeUrl($('postLink').value)?'<p style="margin-top:7px"><a>Open link</a></p>':'')+'</div>'
+    : '<div class="pv-empty">Write a post title or text to see its preview here.</div>';
+}
+
+/* ---------- posts / apis / stats ---------- */
 function renderPosts(){
   var list=S.posts||[];
-  $('postList').innerHTML=list.length?list.map(function(p){
+  $('postList').innerHTML=list.length?'<label>Your posts ('+list.length+')</label>'+list.map(function(p){
     return '<div class="item"><strong>'+esc(p.title||'Untitled')+'</strong><p>'+esc(p.text||'')+'</p>'+
-      '<p class="hint" style="color:var(--text2);font-size:13px">'+(p.visible===false?'Hidden from site':'Visible on site')+'</p>'+
+      (p.link?'<p class="meta">'+esc(p.link)+'</p>':'')+
+      '<p class="meta">'+(p.visible===false?'🔴 Hidden from website':'🟢 Visible on website')+'</p>'+
       '<div class="row"><button class="btn secondary" data-post-toggle="'+esc(p.id)+'" type="button">'+(p.visible===false?'Show':'Hide')+'</button>'+
       '<button class="btn danger" data-post-del="'+esc(p.id)+'" type="button">Delete</button></div></div>';
-  }).join(''):'<p class="explain" style="margin-top:12px">No posts yet.</p>';
+  }).join(''):'<p class="explain" style="margin-top:14px">No posts yet.</p>';
 }
-
 function renderApis(){
   var list=S.customApis||[];
-  $('apiList').innerHTML=list.length?list.map(function(a,i){
-    return '<div class="item"><strong>'+esc(a.name||'Custom API')+'</strong> <span style="color:var(--text2)">('+(a.platform==='all'?'All platforms':NAMES[a.platform]||a.platform)+')</span>'+
-      '<p style="word-break:break-all;font-size:13px">'+esc(a.url)+'</p>'+
-      '<div class="switch-row"><div><div class="name">Use this API</div></div>'+
-      '<label class="switch"><input type="checkbox" data-api-toggle="'+i+'" '+(a.enabled!==false?'checked':'')+'><span class="track"></span></label></div>'+
+  $('apiList').innerHTML=list.length?'<label>Your added APIs ('+list.length+')</label>'+list.map(function(a,i){
+    return '<div class="item"><strong>'+esc(a.name||'Custom API')+'</strong> <span class="meta">('+(a.platform==='all'?'All platforms':NAMES[a.platform]||a.platform)+')</span>'+
+      '<p class="meta">'+esc(a.url)+'</p>'+
+      switchRow('api-on-'+i,'Use this API','ON = this API is tried first')+
       '<div class="row"><button class="btn secondary" data-api-test="'+i+'" type="button">Test</button>'+
       '<button class="btn danger" data-api-del="'+i+'" type="button">Delete</button></div></div>';
-  }).join(''):'<p class="explain" style="margin-top:12px">No extra APIs added. Your own built-in API is already working.</p>';
+  }).join(''):'<p class="explain" style="margin-top:14px">No extra APIs added. Your own built-in download API is already working.</p>';
+  (S.customApis||[]).forEach(function(a,i){var el=$('api-on-'+i);if(el){el.checked=a.enabled!==false;el.dataset.apiToggle=i}});
 }
-
 function loadStats(){
   return api('stats').then(function(d){
     var s=d.stats;
     $('ovVisitors').textContent=s.visitorsToday;$('ovDownloads').textContent=s.downloadsToday;
     $('ovTop').textContent=s.topPlatforms.length?(NAMES[s.topPlatforms[0].platform]||s.topPlatforms[0].platform):'None yet';
-    $('stVisitorsToday').textContent=s.visitorsToday;$('stVisitorsTotal').textContent=s.visitorsTotal;
-    $('stDownloadsToday').textContent=s.downloadsToday;$('stDownloadsTotal').textContent=s.downloadsTotal;
+    $('stVisitorsTotal').textContent=s.visitorsTotal;$('stDownloadsTotal').textContent=s.downloadsTotal;
     if(s.topPlatforms.length){
       var max=s.topPlatforms[0].count||1;
       $('topList').innerHTML=s.topPlatforms.map(function(t){
-        return '<div class="bar-row"><span>'+(NAMES[t.platform]||t.platform)+'</span><div class="bar"><i style="width:'+Math.round(t.count/max*100)+'%"></i></div><strong>'+t.count+'</strong></div>';
+        return '<div class="bar-row"><span>'+esc(NAMES[t.platform]||t.platform)+'</span><div class="bar"><i style="width:'+Math.round(t.count/max*100)+'%"></i></div><strong>'+t.count+'</strong></div>';
       }).join('');
-    }
-  }).catch(function(e){showMsg(e.message,false)});
+    }else{$('topList').innerHTML='<p class="explain">No downloads counted yet.</p>'}
+  }).catch(function(e){toast(e.message,false)});
 }
-
 function openPanel(settings){
   S=settings;
-  $('loginCard').classList.add('hidden');
-  $('panel').classList.remove('hidden');
-  $('logoutBtn').classList.remove('hidden');
-  fill();loadStats();
+  $('loginWrap').classList.add('hidden');
+  $('layout').classList.remove('hidden');
+  fill();showView('dashboard');loadStats();
 }
+
+/* ---------- events ---------- */
+buildViews();
+document.addEventListener('click',function(e){
+  var nav=e.target.closest('[data-view]');
+  if(nav){showView(nav.dataset.view);return}
+  var save=e.target.closest('[data-save]');
+  if(save){saveSection(save.dataset.save,save);return}
+  var opt=e.target.closest('.design-opt');
+  if(opt){
+    var picker=opt.closest('[data-design-picker]');
+    designState[picker.dataset.designPicker]=opt.dataset.design;
+    picker.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b===opt)});
+    renderPreviews();return;
+  }
+  var sw=e.target.closest('.swatch');
+  if(sw){$('themeColor').value=sw.dataset.color;
+    document.querySelectorAll('.swatch').forEach(function(b){b.classList.toggle('selected',b===sw)});
+    renderPreviews();return}
+});
+document.addEventListener('input',function(){if(S)renderPreviews()});
+document.addEventListener('change',function(e){
+  if(S)renderPreviews();
+  var t=e.target.closest&&e.target.closest('[data-api-toggle]');
+  if(t){S.customApis[+t.dataset.apiToggle].enabled=t.checked;
+    api('saveSettings',{settings:S}).then(function(d){S=d.settings||S;toast('Saved ✓',true)})
+      .catch(function(err){toast(err.message,false);fill()})}
+});
 
 $('loginBtn').addEventListener('click',function(){
   password=$('loginPass').value;
+  if(!password){toast('Write your password first.',false);return}
+  busy($('loginBtn'),true,'Opening...');
   api('login').then(function(d){
-    sessionStorage.setItem('nzk_admin_pass',password);
+    busy($('loginBtn'),false);
+    sessionStorage.setItem('gnt_admin_pass',password);
     openPanel(d.settings);
-    showMsg(d.kvReady?'Welcome! Panel is ready.':'Welcome! Note: the KV database (SETTINGS) is not connected yet, so changes cannot be saved.',d.kvReady);
-  }).catch(function(e){showMsg(e.message,false)});
+    toast(d.kvReady?'Welcome! Panel is ready.':'Welcome! Note: settings database is not connected yet, so changes cannot be saved.',d.kvReady);
+  }).catch(function(e){busy($('loginBtn'),false);toast(e.message,false)});
 });
 $('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('loginBtn').click()});
-$('logoutBtn').addEventListener('click',function(){sessionStorage.removeItem('nzk_admin_pass');location.reload()});
-$('refreshBtn').addEventListener('click',loadStats);
-document.querySelectorAll('[data-save]').forEach(function(b){b.addEventListener('click',save)});
+$('logoutBtn').addEventListener('click',function(){sessionStorage.removeItem('gnt_admin_pass');location.reload()});
+$('refreshBtn').addEventListener('click',function(){busy($('refreshBtn'),true,'Refreshing...');loadStats().then(function(){busy($('refreshBtn'),false);toast('Numbers refreshed ✓',true)})});
 
 $('addPostBtn').addEventListener('click',function(){
-  var post={title:$('postTitle').value,text:$('postText').value,link:$('postLink').value,visible:true};
-  if(!post.title&&!post.text){showMsg('Write a title or some text first.',false);return}
-  api('savePost',{post:post}).then(function(d){S.posts=d.posts;$('postTitle').value='';$('postText').value='';$('postLink').value='';renderPosts();showMsg('Post published.',true)})
-    .catch(function(e){showMsg(e.message,false)});
+  var post={title:$('postTitle').value.trim(),text:$('postText').value.trim(),link:$('postLink').value.trim(),visible:true};
+  if(!post.title&&!post.text){toast('Write a title or some text first.',false);return}
+  if(post.link&&!safeUrl(post.link)){toast('Post link must start with https://',false);return}
+  busy($('addPostBtn'),true,'Publishing...');
+  // save chosen post design together with the post
+  api('saveSettings',{settings:collectSection('postDesign')}).then(function(d){S=d.settings||S;
+    return api('savePost',{post:post});
+  }).then(function(d){
+    S.posts=d.posts;$('postTitle').value='';$('postText').value='';$('postLink').value='';
+    busy($('addPostBtn'),false);renderPosts();renderPreviews();
+    toast('Post published ✓ It can take up to 1 minute to show on the website.',true);
+  }).catch(function(e){busy($('addPostBtn'),false);toast(e.message,false)});
 });
 $('postList').addEventListener('click',function(e){
   var t=e.target.closest('[data-post-toggle]'),d=e.target.closest('[data-post-del]');
-  if(t){var p=(S.posts||[]).find(function(x){return x.id===t.dataset.postToggle});if(!p)return;p.visible=p.visible===false?true:false;
-    api('savePost',{post:p}).then(function(r){S.posts=r.posts;renderPosts();showMsg('Post updated.',true)}).catch(function(err){showMsg(err.message,false)})}
-  if(d){api('deletePost',{id:d.dataset.postDel}).then(function(r){S.posts=r.posts;renderPosts();showMsg('Post deleted.',true)}).catch(function(err){showMsg(err.message,false)})}
+  if(t){var p=(S.posts||[]).find(function(x){return x.id===t.dataset.postToggle});if(!p)return;
+    var copy=Object.assign({},p,{visible:p.visible===false?true:false});busy(t,true,'Saving...');
+    api('savePost',{post:copy}).then(function(r){S.posts=r.posts;renderPosts();toast('Post updated ✓',true)})
+      .catch(function(err){busy(t,false);toast(err.message,false)})}
+  if(d){if(!confirm('Delete this post?'))return;busy(d,true,'Deleting...');
+    api('deletePost',{id:d.dataset.postDel}).then(function(r){S.posts=r.posts;renderPosts();toast('Post deleted ✓',true)})
+      .catch(function(err){busy(d,false);toast(err.message,false)})}
 });
 
+function testApi(url,platform,btn){
+  busy(btn,true,'Testing...');
+  $('apiTestResult').textContent='Testing... please wait.';
+  return api('testApi',{url:url,platform:platform}).then(function(d){
+    busy(btn,false);
+    $('apiTestResult').textContent=(d.working?'✅ Working: ':'❌ Not working: ')+d.message+' ('+d.ms+' ms)';
+    return d;
+  }).catch(function(e){busy(btn,false);$('apiTestResult').textContent='❌ '+e.message});
+}
 $('testApiBtn').addEventListener('click',function(){
   var url=$('apiUrl').value.trim();
-  if(!url){showMsg('Paste the API link first.',false);return}
-  $('apiTestResult').textContent='Testing... please wait.';
-  api('testApi',{url:url,platform:$('apiPlatform').value}).then(function(d){
-    $('apiTestResult').textContent=(d.ok?'✅ ':'❌ ')+d.message+' ('+d.ms+' ms)';
-  }).catch(function(e){$('apiTestResult').textContent='❌ '+e.message});
+  if(!safeUrl(url)){toast('Paste a full API link starting with https://',false);return}
+  testApi(url,$('apiPlatform').value,$('testApiBtn'));
 });
 $('addApiBtn').addEventListener('click',function(){
   var url=$('apiUrl').value.trim();
-  if(!/^https?:\/\//i.test(url)){showMsg('Paste a full API link starting with https://',false);return}
-  S.customApis=S.customApis||[];
-  S.customApis.push({id:'a'+Date.now().toString(36),name:$('apiName').value||'Custom API',platform:$('apiPlatform').value,url:url,enabled:true});
-  collect();renderApis();save();
+  if(!safeUrl(url)){toast('Paste a full API link starting with https://',false);return}
+  if((S.customApis||[]).some(function(a){return a.url===url})){toast('This API is already added.',false);return}
+  var next=JSON.parse(JSON.stringify(S));
+  next.customApis=next.customApis||[];
+  next.customApis.push({id:'a'+Date.now().toString(36),name:$('apiName').value.trim()||'Custom API',platform:$('apiPlatform').value,url:url,enabled:true});
+  busy($('addApiBtn'),true,'Adding...');
+  api('saveSettings',{settings:next}).then(function(d){
+    S=d.settings||next;busy($('addApiBtn'),false);
+    $('apiName').value='';$('apiUrl').value='';fill();
+    toast('API added ✓',true);
+  }).catch(function(e){busy($('addApiBtn'),false);toast(e.message,false)});
 });
 $('apiList').addEventListener('click',function(e){
   var t=e.target.closest('[data-api-test]'),d=e.target.closest('[data-api-del]');
-  if(t){var a=S.customApis[+t.dataset.apiTest];$('apiTestResult').textContent='Testing '+a.name+'...';
-    api('testApi',{url:a.url,platform:a.platform}).then(function(r){$('apiTestResult').textContent=(r.ok?'✅ ':'❌ ')+a.name+': '+r.message+' ('+r.ms+' ms)'})
-      .catch(function(err){$('apiTestResult').textContent='❌ '+err.message})}
-  if(d){S.customApis.splice(+d.dataset.apiDel,1);collect();renderApis();save()}
-});
-$('apiList').addEventListener('change',function(e){
-  var t=e.target.closest('[data-api-toggle]');if(!t)return;
-  S.customApis[+t.dataset.apiToggle].enabled=t.checked;collect();save();
+  if(t){var a=S.customApis[+t.dataset.apiTest];testApi(a.url,a.platform,t)}
+  if(d){if(!confirm('Delete this API?'))return;
+    var next=JSON.parse(JSON.stringify(S));next.customApis.splice(+d.dataset.apiDel,1);
+    busy(d,true,'Deleting...');
+    api('saveSettings',{settings:next}).then(function(r){S=r.settings||next;fill();toast('API deleted ✓',true)})
+      .catch(function(err){busy(d,false);toast(err.message,false)})}
 });
 $('healthBtn').addEventListener('click',function(){
-  $('healthList').innerHTML='<p class="explain" style="margin-top:10px">Checking all APIs... please wait.</p>';
+  busy($('healthBtn'),true,'Checking...');
+  $('healthList').innerHTML='<p class="explain" style="margin-top:12px">Checking all download routes... please wait.</p>';
   api('health').then(function(d){
+    busy($('healthBtn'),false);
     $('healthList').innerHTML=d.checks.map(function(c){
-      return '<div class="item"><strong>'+(c.ok?'✅':'❌')+' '+esc(c.name)+'</strong><p>'+esc(c.message)+' ('+c.ms+' ms)</p></div>';
+      return '<div class="item health-item"><span class="'+(c.ok?'dot-ok':'dot-bad')+'"></span><div><strong>'+esc(c.name)+'</strong>'+
+        '<p class="meta">'+(c.ok?'✅ Working':'❌ Not working')+' — '+esc(c.message)+' ('+c.ms+' ms)</p></div></div>';
     }).join('');
     var okCount=d.checks.filter(function(c){return c.ok}).length;
-    $('ovApi').textContent='API status: '+okCount+' of '+d.checks.length+' routes working.';
-  }).catch(function(e){$('healthList').innerHTML='';showMsg(e.message,false)});
+    $('ovApi').textContent='Download API status: '+okCount+' of '+d.checks.length+' routes working.';
+    toast('Check complete: '+okCount+' of '+d.checks.length+' working.',okCount>0);
+  }).catch(function(e){busy($('healthBtn'),false);$('healthList').innerHTML='';toast(e.message,false)});
 });
 
 $('backupBtn').addEventListener('click',function(){
+  busy($('backupBtn'),true,'Preparing...');
   api('backup').then(function(d){
+    busy($('backupBtn'),false);
     var blob=new Blob([JSON.stringify(d.backup,null,2)],{type:'application/json'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gnt-downloader-backup.json';a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
-    showMsg('Backup downloaded.',true);
-  }).catch(function(e){showMsg(e.message,false)});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gnt-downloader-backup.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},1500);
+    toast('Backup downloaded ✓',true);
+  }).catch(function(e){busy($('backupBtn'),false);toast(e.message,false)});
 });
 $('restoreBtn').addEventListener('click',function(){
   var file=$('restoreFile').files[0];
-  if(!file){showMsg('Choose the backup file first.',false);return}
+  if(!file){toast('Choose the backup file first.',false);return}
+  if(!confirm('Restore this backup? Your current panel settings will be replaced.'))return;
+  busy($('restoreBtn'),true,'Restoring...');
   file.text().then(function(t){
-    var backup;try{backup=JSON.parse(t)}catch(e){showMsg('That file is not a correct backup.',false);return}
-    api('restore',{backup:backup}).then(function(d){S=d.settings;fill();showMsg('Backup restored.',true)})
-      .catch(function(e){showMsg(e.message,false)});
-  });
+    var backup;try{backup=JSON.parse(t)}catch(e){busy($('restoreBtn'),false);toast('That file is not a correct backup.',false);return}
+    api('restore',{backup:backup}).then(function(d){
+      S=d.settings;busy($('restoreBtn'),false);fill();toast(d.message||'Backup restored ✓',true);
+    }).catch(function(e){busy($('restoreBtn'),false);toast(e.message,false)});
+  }).catch(function(){busy($('restoreBtn'),false);toast('Could not read that file.',false)});
 });
 $('changePassBtn').addEventListener('click',function(){
   var a=$('newPass').value,b=$('newPass2').value;
-  if(a.length<6){showMsg('New password must be at least 6 characters.',false);return}
-  if(a!==b){showMsg('Both passwords do not match.',false);return}
+  if(a.length<6){toast('New password must be at least 6 characters.',false);return}
+  if(a!==b){toast('Both passwords do not match.',false);return}
+  if(!confirm('Change password? Only the new password will work after this.'))return;
+  busy($('changePassBtn'),true,'Changing...');
   api('changePassword',{newPassword:a}).then(function(d){
-    password=a;sessionStorage.setItem('nzk_admin_pass',a);
-    $('newPass').value='';$('newPass2').value='';showMsg(d.message,true);
-  }).catch(function(e){showMsg(e.message,false)});
+    password=a;sessionStorage.setItem('gnt_admin_pass',a);
+    $('newPass').value='';$('newPass2').value='';busy($('changePassBtn'),false);
+    toast('Password changed ✓ Use the new password next time. It can take up to 1 minute to work everywhere.',true);
+  }).catch(function(e){busy($('changePassBtn'),false);toast(e.message,false)});
 });
 
 if(password){
-  api('login').then(function(d){openPanel(d.settings)}).catch(function(){sessionStorage.removeItem('nzk_admin_pass');password=''});
+  api('login').then(function(d){openPanel(d.settings)})
+    .catch(function(){sessionStorage.removeItem('gnt_admin_pass');password=''});
 }
 })();
 </script>

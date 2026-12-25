@@ -3,14 +3,15 @@ export const PLATFORMS = ['youtube','tiktok','instagram','facebook','twitter','p
 
 export function defaultSettings(){
   return {
-    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'' },
-    banner:{ on:false, text:'', link:'' },
-    popup:{ on:false, title:'', text:'', link:'', linkText:'Open' },
+    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic' },
+    banner:{ on:false, text:'', link:'', design:'classic' },
+    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic' },
     posts:[],
-    site:{ name:'GNT Downloader', logo:'' },
-    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'' },
+    postDesign:'classic',
+    site:{ name:'GNT Downloader', logo:'', design:'classic' },
+    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic' },
     theme:{ accent:'#10a37f' },
-    ad:{ on:false, image:'', link:'', alt:'Advertisement' },
+    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic' },
     platforms:Object.fromEntries(PLATFORMS.map(p=>[p,true])),
     blockedWords:[],
     customApis:[]
@@ -34,7 +35,7 @@ export async function getSettings(env){
   const defaults = defaultSettings();
   if(!env || !env.SETTINGS) return defaults;
   try{
-    const raw = await env.SETTINGS.get('settings');
+    const raw = await env.SETTINGS.get('settings', { cacheTtl:30 });
     if(!raw) return defaults;
     return merge(defaults, JSON.parse(raw));
   }catch(e){ return defaults; }
@@ -49,7 +50,7 @@ export async function saveSettings(env, settings){
 export function publicSettings(s){
   return {
     maintenance:s.maintenance, banner:s.banner, popup:s.popup,
-    posts:(s.posts||[]).filter(p=>p && p.visible!==false),
+    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic',
     site:s.site, social:s.social, theme:s.theme, ad:s.ad,
     platforms:s.platforms
   };
@@ -70,7 +71,7 @@ export async function getStats(env){
   const empty = { visitors:{}, visitorsTotal:0, downloads:{}, downloadsTotal:0, platforms:{} };
   if(!env || !env.SETTINGS) return empty;
   try{
-    const raw = await env.SETTINGS.get('stats');
+    const raw = await env.SETTINGS.get('stats', { cacheTtl:30 });
     if(!raw) return empty;
     return Object.assign(empty, JSON.parse(raw));
   }catch(e){ return empty; }
@@ -117,7 +118,7 @@ export async function checkAdmin(request, env, bodyPassword){
   if(!given) return false;
   if(env && env.SETTINGS){
     try{
-      const hash = await env.SETTINGS.get('adminPasswordHash');
+      const hash = await env.SETTINGS.get('adminPasswordHash', { cacheTtl:30 });
       if(hash) return safeEqual(await sha256('gnt-admin:'+given), hash);
     }catch(e){}
   }
@@ -144,4 +145,51 @@ export async function fetchJson(url, options={}, ms=8000){
   try{ data = JSON.parse(text); }catch(e){ throw new Error('Non-JSON response from '+new URL(url).hostname); }
   if(!res.ok) throw new Error('HTTP '+res.status+' from '+new URL(url).hostname);
   return data;
+}
+
+
+export const DESIGNS = ['classic','dark','gradient','minimal','card','neon'];
+const str = (v, max=2000) => String(v==null?'':v).trim().slice(0,max);
+const bool = v => v===true;
+export function safeUrl(v){
+  const u = str(v, 2000);
+  if(!u) return '';
+  return /^https?:\/\/[^\s]+$/i.test(u) ? u : '';
+}
+const design = v => DESIGNS.includes(v) ? v : 'classic';
+
+// Clean any settings object coming from the panel / a backup file.
+// Bad types, javascript: links, empty site name etc. can never be saved.
+export function sanitizeSettings(input){
+  const d = defaultSettings();
+  const s = (input && typeof input==='object') ? input : {};
+  const o = (k)=> (s[k] && typeof s[k]==='object' && !Array.isArray(s[k])) ? s[k] : {};
+  let m=o('maintenance'), b=o('banner'), pp=o('popup'), site=o('site'), soc=o('social'), th=o('theme'), ad=o('ad');
+  d.maintenance={ on:bool(m.on), message:str(m.message,500)||d.maintenance.message,
+    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design) };
+  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design) };
+  d.popup={ on:bool(pp.on), title:str(pp.title,200), text:str(pp.text,1000), link:safeUrl(pp.link),
+    linkText:str(pp.linkText,60)||'Open', design:design(pp.design) };
+  d.posts=(Array.isArray(s.posts)?s.posts:[]).slice(0,100).map(p=>({
+    id:str(p&&p.id,60)||('p'+Math.random().toString(36).slice(2,10)),
+    title:str(p&&p.title,200), text:str(p&&p.text,2000), link:safeUrl(p&&p.link),
+    visible:!(p&&p.visible===false), createdAt:str(p&&p.createdAt,40)
+  })).filter(p=>p.title||p.text);
+  d.postDesign=design(s.postDesign);
+  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design) };
+  d.social={ whatsapp:safeUrl(soc.whatsapp), telegram:safeUrl(soc.telegram), youtube:safeUrl(soc.youtube),
+    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design) };
+  d.theme={ accent:/^#[0-9a-fA-F]{6}$/.test(str(th.accent,10))?str(th.accent,10):'#10a37f' };
+  d.ad={ on:bool(ad.on), image:safeUrl(ad.image), link:safeUrl(ad.link),
+    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design) };
+  const plats=o('platforms');
+  for(const p of PLATFORMS) d.platforms[p]=plats[p]!==false;
+  d.blockedWords=(Array.isArray(s.blockedWords)?s.blockedWords:[]).map(w=>str(w,200)).filter(Boolean).slice(0,200);
+  d.customApis=(Array.isArray(s.customApis)?s.customApis:[]).slice(0,30).map(a=>({
+    id:str(a&&a.id,60)||('a'+Math.random().toString(36).slice(2,10)),
+    name:str(a&&a.name,80)||'Custom API',
+    platform:(a&&a.platform==='all')||PLATFORMS.includes(a&&a.platform)?a.platform:'all',
+    url:safeUrl(a&&a.url), enabled:!(a&&a.enabled===false)
+  })).filter(a=>a.url);
+  return d;
 }

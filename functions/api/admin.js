@@ -2,7 +2,7 @@
 // Every action needs the correct admin password. Unauthenticated -> 401 JSON.
 import {
   getSettings, saveSettings, getStats, json, checkAdmin, adminConfigured,
-  sha256, fetchJson, todayKey, defaultSettings
+  sha256, fetchJson, todayKey, defaultSettings, sanitizeSettings, safeUrl
 } from '../_shared.js';
 
 const SAMPLES = {
@@ -18,10 +18,13 @@ async function testApiUrl(apiUrl, sampleUrl){
   try{
     const data = await fetchJson(target, {}, 10000);
     const medias = data && (data.medias || (data.data && data.data.medias));
+    const streams = data && ((data.videoStreams||[]).length + (data.audioStreams||[]).length);
+    const count = Array.isArray(medias) ? medias.length : (streams||0);
     return {
-      ok: Array.isArray(medias) ? medias.length>0 : !!(data && (data.url || data.title)),
+      ok: count>0 || !!(data && data.url),
       ms: Date.now()-started,
-      message: Array.isArray(medias) ? ('Working. Found '+medias.length+' format(s).') : 'Answered, but no formats list was found.'
+      message: count>0 ? ('Working. Found '+count+' format(s).')
+        : (data && data.title ? 'Answered, but no download formats were found.' : 'Answered, but no download formats were found.')
     };
   }catch(e){
     return { ok:false, ms:Date.now()-started, message:'Not working: '+(e.message||'no answer') };
@@ -54,16 +57,15 @@ export async function onRequestPost(context){
       if(!body.settings || typeof body.settings!=='object'){
         return json({ ok:false, message:'No settings were sent.' }, 400);
       }
-      const clean = Object.assign(defaultSettings(), body.settings);
-      // never store secrets inside settings
-      delete clean.adminPassword; delete clean.password;
+      const clean = sanitizeSettings(body.settings);
       const saved = await saveSettings(env, clean);
-      return json({ ok:true, saved, kvReady,
-        message: saved ? 'Settings saved.' : 'Settings could not be saved because the KV database (SETTINGS) is not connected yet.' });
+      return json({ ok:true, saved, kvReady, settings:clean,
+        message: saved ? 'Saved \u2713 It can take up to 1 minute to show on the website.' : 'Could not save: the settings database is not connected yet.' });
     }
 
     case 'savePost': {
-      const post = body.post || {};
+      const rawPost = body.post || {};
+      const post = { id:String(rawPost.id||'').slice(0,60), title:String(rawPost.title||'').trim().slice(0,200), text:String(rawPost.text||'').trim().slice(0,2000), link:safeUrl(rawPost.link), visible:rawPost.visible!==false };
       if(!post.title && !post.text) return json({ ok:false, message:'Write a title or some text first.' }, 400);
       settings.posts = settings.posts || [];
       if(post.id){
@@ -76,7 +78,7 @@ export async function onRequestPost(context){
         settings.posts.unshift(post);
       }
       const saved = await saveSettings(env, settings);
-      return json({ ok:true, saved, posts:settings.posts, message:'Post saved.' });
+      return json({ ok:true, saved, posts:settings.posts, message:'Post saved \u2713 It can take up to 1 minute to show on the website.' });
     }
 
     case 'deletePost': {
@@ -103,19 +105,19 @@ export async function onRequestPost(context){
       if(!/^https?:\/\//i.test(apiUrl)) return json({ ok:false, message:'Paste a full API link starting with https://' }, 400);
       const sample = body.sampleUrl || SAMPLES[body.platform] || SAMPLES.youtube;
       const result = await testApiUrl(apiUrl, sample);
-      return json(Object.assign({ ok:result.ok }, result));
+      return json({ ok:true, working:result.ok, ms:result.ms, message:result.message });
     }
 
     case 'health': {
-      const checks = [];
-      checks.push(Object.assign({ name:'Built-in backup API' },
-        await testApiUrl('https://fak-media-downloaders.jokerkeep057.workers.dev/dl/?url=', SAMPLES.tiktok)));
-      checks.push(Object.assign({ name:'YouTube route (Piped)' },
-        await testApiUrl('https://api.piped.private.coffee/streams/dQw4w9WgXcQ?x=', '')));
+      const jobs = [
+        { name:'Built-in download API', url:'https://fak-media-downloaders.jokerkeep057.workers.dev/dl/?url=', sample:SAMPLES.tiktok },
+        { name:'YouTube route', url:'https://api.piped.private.coffee/streams/dQw4w9WgXcQ?x=', sample:'' }
+      ];
       for(const api of (settings.customApis||[])){
-        if(api && api.url) checks.push(Object.assign({ name: api.name || 'Custom API' },
-          await testApiUrl(api.url, SAMPLES[api.platform] || SAMPLES.youtube)));
+        if(api && api.url) jobs.push({ name: api.name || 'My added API', url:api.url, sample:SAMPLES[api.platform] || SAMPLES.youtube });
       }
+      const checks = await Promise.all(jobs.map(async j =>
+        Object.assign({ name:j.name }, await testApiUrl(j.url, j.sample))));
       return json({ ok:true, checks });
     }
 
@@ -127,10 +129,9 @@ export async function onRequestPost(context){
       if(!incoming || typeof incoming!=='object' || !incoming.maintenance){
         return json({ ok:false, message:'That backup file does not look correct.' }, 400);
       }
-      const clean = Object.assign(defaultSettings(), incoming);
-      delete clean.adminPassword; delete clean.password;
+      const clean = sanitizeSettings(incoming);
       const saved = await saveSettings(env, clean);
-      return json({ ok:true, saved, settings:clean, message:'Backup restored.' });
+      return json({ ok:true, saved, settings:clean, message:'Backup restored \u2713 It can take up to 1 minute to show on the website.' });
     }
 
     case 'changePassword': {
