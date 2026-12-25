@@ -486,14 +486,9 @@ hr{border:0;border-top:1px solid var(--border)}
   .editor{grid-template-columns:minmax(0,1fr);gap:20px}
   .preview-wrap{position:static;max-width:360px;width:100%;margin:0 auto}
   .pv-maint-page{min-height:238px}
-  /* pickers become one swipeable row — cards stay short */
-  .designs,.anims,.scenes,.templates{display:flex;overflow-x:auto;gap:8px;
-    padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x proximity;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .designs::-webkit-scrollbar,.anims::-webkit-scrollbar,
-  .scenes::-webkit-scrollbar,.templates::-webkit-scrollbar{display:none}
-  .design-opt,.anim-opt,.scene-opt{flex:0 0 94px;scroll-snap-align:start}
-  .template-opt{flex:0 0 132px;scroll-snap-align:start}
+  /* pickers: ALL options visible in a full grid — nothing hidden */
+  .designs,.anims,.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .templates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .stats{gap:10px}
   .stat{padding:14px}
   .stat .num2{font-size:23px}
@@ -618,11 +613,11 @@ function api(action,extra){
 }
 
 function animationPicker(key){
-  return '<label>Choose an animation (tap one to replay the preview)</label><div class="anims" data-anim-picker="'+key+'">'+
+  return '<label>Choose an animation — '+ANIMATIONS.length+' options (tap one to replay the preview)</label><div class="anims" data-anim-picker="'+key+'">'+
     ANIMATIONS.map(function(a){return '<button type="button" class="anim-opt" data-anim="'+a[0]+'"><span class="ic">'+a[1]+'</span>'+a[2]+'</button>'}).join('')+'</div>';
 }
 function designPicker(key){
-  return '<label>Choose a design</label><div class="designs" data-design-picker="'+key+'">'+
+  return '<label>Choose a design — '+DESIGNS.length+' designs</label><div class="designs" data-design-picker="'+key+'">'+
     DESIGNS.map(function(d){return '<button type="button" class="design-opt" data-design="'+d[0]+'"><span class="thumb">Aa</span>'+d[1]+'</button>'}).join('')+'</div>';
 }
 var SCENE_CATALOG=(window.GNTScenes&&window.GNTScenes.scenes)||{};
@@ -632,14 +627,14 @@ function sceneHtml(feature,scene,size){
 }
 function scenePicker(feature,label){
   var list=SCENE_CATALOG[feature]||[];
-  return '<label>'+(label||'Choose an animated scene')+'</label><div class="scenes" data-scene-picker="'+feature+'">'+
+  return '<label>'+(label||'Choose an animated scene')+' — '+list.length+' scenes</label><div class="scenes" data-scene-picker="'+feature+'">'+
     list.map(function(x){
       return '<button type="button" class="scene-opt" data-scene-feature="'+feature+'" data-scene="'+x[0]+'">'+
         '<span class="scene-thumb">'+(x[0]==='none'?'<span style="font-size:25px">🚫</span>':sceneHtml(feature,x[0],'size-sm'))+'</span>'+x[2]+'</button>';
     }).join('')+'</div>';
 }
 function templatePicker(){
-  return '<label>Maintenance page design (Default Plain = original, no decoration)</label><div class="templates" data-template-picker="maintenance">'+
+  return '<label>Maintenance page design — '+TEMPLATE_CATALOG.length+' page designs (Default Plain = original, no decoration)</label><div class="templates" data-template-picker="maintenance">'+
     TEMPLATE_CATALOG.map(function(t){
       return '<button type="button" class="template-opt" data-template="'+t[0]+'"><span class="template-thumb"><span>'+t[2]+'</span></span>'+t[1]+'</button>';
     }).join('')+'</div>';
@@ -724,7 +719,7 @@ function buildViews(){
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
       switchRow('maintSchedOn','⏰ Schedule (auto on/off)','ON = maintenance turns on and off by itself at the times below.')+
       '<label for="maintSchedStart">Start date & time</label><input type="datetime-local" id="maintSchedStart">'+
-      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+resetBtn('maintenance','Reset Maintenance Design to Normal')+'</div>'+preview('pvMaintenance')+'</div>')+
+      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+designPicker('maintenance')+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+resetBtn('maintenance','Reset Maintenance Design to Normal')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
       '<div class="editor"><div>'+stateLine('banner')+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
