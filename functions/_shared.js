@@ -283,3 +283,46 @@ export function sanitizeSettings(input){
   })).filter(a=>a.url);
   return d;
 }
+
+// ---- reset design settings back to normal ----
+// Design reset only touches look: design, animation, scene, template, color.
+// Text/content, ON/OFF switches, schedules, posts, platforms, APIs and
+// blocked words always stay. section=null resets every design section.
+export const DESIGN_SECTIONS = ['maintenance','banner','popup','site','theme','social','ad','postDesign','animations','experience'];
+export function applyDesignReset(input, section){
+  const s = sanitizeSettings(input);
+  const d = defaultSettings();
+  const sections = section ? [section] : DESIGN_SECTIONS;
+  for(const sec of sections){
+    switch(sec){
+      case 'maintenance':
+        s.maintenance.design=d.maintenance.design;
+        s.maintenance.animation=d.maintenance.animation;
+        s.maintenance.template=d.maintenance.template;
+        s.maintenance.scene=d.maintenance.scene;
+        break;
+      case 'banner': case 'popup': case 'site': case 'social': case 'ad':
+        s[sec].design=d[sec].design;
+        s[sec].animation=d[sec].animation;
+        s[sec].scene=d[sec].scene;
+        break;
+      case 'theme':
+        s.theme.accent=d.theme.accent;
+        break;
+      case 'animations':
+        s.animations={ on:d.animations.on, speed:d.animations.speed };
+        break;
+      case 'postDesign':
+        s.postDesign=d.postDesign;
+        s.postAnimation=d.postAnimation;
+        s.postScene=d.postScene;
+        break;
+      case 'experience':
+        s.experience={ downloadScene:d.experience.downloadScene, errorScene:d.experience.errorScene };
+        break;
+      default:
+        return null;
+    }
+  }
+  return s;
+}

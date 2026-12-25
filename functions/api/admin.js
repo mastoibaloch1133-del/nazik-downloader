@@ -3,6 +3,7 @@
 import {
   getSettings, saveSettings, getStats, json, checkAdmin, adminConfigured,
   sha256, fetchJson, todayKey, defaultSettings, sanitizeSettings, safeUrl,
+  applyDesignReset, DESIGN_SECTIONS,
   logActivity, getActivity, getHealthHistory, saveHealthHistory
 } from '../_shared.js';
 
@@ -143,6 +144,40 @@ export async function onRequestPost(context){
         Object.assign({ name:j.name }, await testApiUrl(j.url, j.sample))));
       await saveHealthHistory(env, checks);
       return json({ ok:true, checks, healthHistory: await getHealthHistory(env) });
+    }
+
+    case 'resetSettings': {
+      // mode: 'section' (one card's design), 'design' (all design settings),
+      // 'all' (factory reset). Password + stats live in separate KV keys,
+      // so they always stay. Client may send current settings so unsaved
+      // text/content is kept; design values are reset server-side.
+      const mode = body.mode || 'design';
+      if(!['section','design','all'].includes(mode)){
+        return json({ ok:false, message:'Unknown reset type.' }, 400);
+      }
+      if(mode==='section' && !DESIGN_SECTIONS.includes(body.section)){
+        return json({ ok:false, message:'Unknown section.' }, 400);
+      }
+      const base = (body.settings && typeof body.settings==='object') ? body.settings : settings;
+      let clean, label, done;
+      if(mode==='all'){
+        clean = defaultSettings();
+        label = 'Factory reset: all settings back to normal';
+        done = 'Factory reset done \u2713 Everything is back to normal. Your password and stats stayed.';
+      } else if(mode==='section'){
+        clean = applyDesignReset(base, body.section);
+        label = 'Design reset: ' + body.section;
+        done = 'Design reset to normal \u2713 Your text and content stayed.';
+      } else {
+        clean = applyDesignReset(base, null);
+        label = 'All design settings reset to normal';
+        done = 'All design settings are back to normal \u2713 Posts, text, links, platforms and APIs stayed.';
+      }
+      const saved = await saveSettings(env, clean);
+      if(saved) await logActivity(env, label);
+      return json({ ok:true, saved, kvReady, settings:clean,
+        message: saved ? done + ' It can take up to 1 minute to show on the website.'
+                       : 'Could not save: the settings database is not connected yet.' });
     }
 
     case 'backup':

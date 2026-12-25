@@ -281,6 +281,13 @@ input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--bo
 .sticky-save.show{display:flex}
 .sticky-save b{flex:1;font-size:14.5px}
 .sticky-save .btn{margin-top:0;padding:12px 18px;min-height:48px}
+.btn.reset-btn{background:var(--surface2);color:var(--text);border:1.5px dashed var(--border);margin-top:10px}
+.btn.reset-btn:hover{border-color:var(--danger);color:var(--danger);background:var(--surface2)}
+.undo-toast{position:fixed;left:12px;right:12px;bottom:86px;z-index:1000;max-width:560px;margin:0 auto;background:#0c1712;color:#e8f5ee;border-radius:17px;padding:13px 15px;display:none;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.undo-toast.show{display:flex}
+.undo-toast span{flex:1;font-weight:700;font-size:14.5px}
+.undo-toast .btn{margin-top:0;padding:11px 16px;min-height:46px}
+.undo-toast .undo-close{background:transparent;border:0;color:#8fb8a4;font-size:18px;cursor:pointer;padding:8px}
 .flash{outline:3px solid var(--accent);outline-offset:3px}
 .hist-row{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;flex-wrap:wrap}
 .hist-row:last-child{border-bottom:0}
@@ -331,6 +338,7 @@ input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--bo
   </main>
 </div>
 <div class="sticky-save" id="stickySave"><b>⚠️ You have unsaved changes</b><button class="btn" id="stickySaveBtn" type="button">Save now</button></div>
+<div class="undo-toast" id="undoToast"><span id="undoText">Reset done.</span><button class="btn" id="undoResetBtn" type="button">↩ Undo</button><button class="undo-close" id="undoCloseBtn" type="button" aria-label="Close">✕</button></div>
 <div class="toast" id="toast"></div>
 
 <script src="/gnt-scenes.js"></script>
@@ -414,6 +422,7 @@ function switchRow(id,name,hint){
     '<label class="switch"><input type="checkbox" id="'+id+'"><span class="track"></span></label></div>';
 }
 function saveBtn(section,label){return '<button class="btn big" type="button" data-save="'+section+'">'+label+'</button>'}
+function resetBtn(section,label){return '<button class="btn reset-btn big" type="button" data-reset="'+section+'">↩️ '+(label||'Reset Design to Normal')+'</button>'}
 
 function buildViews(){
   var nav=VIEWS.map(function(v){return '<button type="button" class="nav-btn" data-view="'+v.id+'"><span class="ic">'+v.icon+'</span>'+v.title+'</button>'}).join('');
@@ -459,21 +468,21 @@ function buildViews(){
       switchRow('animOn','Animations','ON = animations play on the website. OFF = everything stays still.')+
       '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
       '<option value="slow">🐢 Slow</option><option value="normal">🚶 Normal</option><option value="fast">⚡ Fast</option></select>'+
-      saveBtn('animations','Save Animation Settings'))+
+      saveBtn('animations','Save Animation Settings')+resetBtn('animations','Reset Animations to Normal'))+
     card(2,'Maintenance Mode','Turn ON to close the website. Visitors see a maintenance page instead of the downloader.','badgeMaint',
       '<div class="editor"><div>'+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
       '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
       switchRow('maintSchedOn','⏰ Schedule (auto on/off)','ON = maintenance turns on and off by itself at the times below.')+
       '<label for="maintSchedStart">Start date & time</label><input type="datetime-local" id="maintSchedStart">'+
-      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
+      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+resetBtn('maintenance','Reset Maintenance Design to Normal')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
       '<div class="editor"><div>'+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
       '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
       switchRow('bannerSchedOn','⏰ Schedule (auto on/off)','ON = the banner turns on and off by itself at the times below.')+
       '<label for="bannerSchedStart">Start date & time</label><input type="datetime-local" id="bannerSchedStart">'+
-      '<label for="bannerSchedEnd">End date & time</label><input type="datetime-local" id="bannerSchedEnd">'+designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
+      '<label for="bannerSchedEnd">End date & time</label><input type="datetime-local" id="bannerSchedEnd">'+designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+resetBtn('banner','Reset Banner Design to Normal')+'</div>'+preview('pvBanner')+'</div>')+
     card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
       '<div class="editor"><div>'+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
       '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
@@ -482,16 +491,16 @@ function buildViews(){
       '<label for="popupLinkText">Button text</label><input type="text" id="popupLinkText" placeholder="Open">'+
       switchRow('popupSchedOn','⏰ Schedule (auto on/off)','ON = the popup turns on and off by itself at the times below.')+
       '<label for="popupSchedStart">Start date & time</label><input type="datetime-local" id="popupSchedStart">'+
-      '<label for="popupSchedEnd">End date & time</label><input type="datetime-local" id="popupSchedEnd">'+designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
+      '<label for="popupSchedEnd">End date & time</label><input type="datetime-local" id="popupSchedEnd">'+designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+resetBtn('popup','Reset Popup Design to Normal')+'</div>'+preview('pvPopup')+'</div>')+
     card(9,'Site Name & Logo','The name and logo shown at the top of your website.','',
       '<div class="editor"><div>'+
       '<label for="siteName">Site name</label><input type="text" id="siteName">'+
       '<label for="siteLogo">Logo image link (leave empty for the GNT box)</label><input type="url" id="siteLogo" placeholder="https://.../logo.png">'+
-      designPicker('site')+scenePicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+'</div>'+preview('pvSite')+'</div>')+
+      designPicker('site')+scenePicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+resetBtn('site','Reset Design to Normal')+'</div>'+preview('pvSite')+'</div>')+
     card(12,'Theme Color','The main color of buttons and highlights on the website. Pick a ready color or your own.','',
       '<div class="editor"><div><label>Ready colors</label><div class="swatches" id="swatches"></div>'+
       '<label for="themeColor">Or pick any color</label><input type="color" id="themeColor" value="#10a37f">'+
-      saveBtn('theme','Save Color')+'</div>'+preview('pvTheme')+'</div>')+
+      saveBtn('theme','Save Color')+resetBtn('theme','Reset Color to Normal')+'</div>'+preview('pvTheme')+'</div>')+
     card(10,'Social Links','These links show at the bottom of the website. Leave a box empty to hide that link.','',
       '<div class="editor"><div>'+
       '<label for="socialWhatsapp">WhatsApp channel link</label><input type="url" id="socialWhatsapp">'+
@@ -499,12 +508,16 @@ function buildViews(){
       '<label for="socialYoutube">YouTube link</label><input type="url" id="socialYoutube">'+
       '<label for="socialTiktok">TikTok link</label><input type="url" id="socialTiktok">'+
       '<label for="socialInstagram">Instagram link</label><input type="url" id="socialInstagram">'+
-      designPicker('social')+scenePicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+'</div>'+preview('pvSocial')+'</div>')+
+      designPicker('social')+scenePicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+resetBtn('social','Reset Design to Normal')+'</div>'+preview('pvSocial')+'</div>')+
     card(11,'Ad Banner','Show your own ad image on the website. Turn OFF to hide it.','badgeAd',
       '<div class="editor"><div>'+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
       '<label for="adImage">Ad image link</label><input type="url" id="adImage" placeholder="https://.../ad.jpg">'+
       '<label for="adLink">Link when ad is clicked</label><input type="url" id="adLink" placeholder="https://...">'+
-      designPicker('ad')+scenePicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+'</div>'+preview('pvAd')+'</div>');
+      designPicker('ad')+scenePicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+resetBtn('ad','Reset Ad Design to Normal')+'</div>'+preview('pvAd')+'</div>')+
+    card('↩️','Reset Design Settings','Made a mess with designs, animations and scenes? One tap brings every design back to normal.','',
+      '<p class="explain">✅ <b>Will reset:</b> every design, animation, animated scene, maintenance page design and theme color.</p>'+
+      '<p class="explain">💾 <b>Will stay:</b> your posts, banner/popup text, site name & logo, social links, ad, platforms, APIs, blocked words and password.</p>'+
+      '<button class="btn danger big" type="button" data-reset-all>↩️ Reset All Design Settings to Normal</button>');
 
   var content =
     card(5,'Posts / Updates','Write updates here. They appear on the website for your visitors.','',
@@ -515,6 +528,7 @@ function buildViews(){
       designPicker('postDesign')+scenePicker('post','Choose an animated scene for posts')+animationPicker('postDesign')+
       '<button class="btn big" id="addPostBtn" type="button">Publish Post</button>'+
       '<button class="btn secondary big" type="button" data-save="postDesign">Save Post Design & Animation</button>'+
+      resetBtn('postDesign','Reset Post Design to Normal')+
       '</div>'+preview('pvPost')+'</div><div id="postList"></div>');
 
   var downloads =
@@ -522,7 +536,7 @@ function buildViews(){
       '<div class="editor"><div>'+
       scenePicker('download','Scene while downloading')+
       scenePicker('error','Scene when a link fails')+
-      saveBtn('experience','Save Download & Error Scenes')+'</div>'+preview('pvExperience')+'</div>')+
+      saveBtn('experience','Save Download & Error Scenes')+resetBtn('experience','Reset Scenes to Normal')+'</div>'+preview('pvExperience')+'</div>')+
     card(6,'Platforms On / Off','If a platform is broken, turn it OFF. Visitors see a clear message for that platform.','',
       '<div id="platformList"></div>'+saveBtn('platforms','Save Platforms'))+
     card(7,'Download API','Your own download API already works. You can add a backup API link here and test it. A bad API never breaks the website.','',
@@ -541,6 +555,12 @@ function buildViews(){
       '<textarea id="blockedWords" placeholder="example-bad-site.com"></textarea>'+saveBtn('blockedWords','Save Blocked List'));
 
   var more =
+    card('↩️','Reset & Factory Reset','Bring design settings back to normal, or reset everything like a new website.','',
+      '<p class="explain">✅ <b>Reset All Design Settings:</b> every design, animation, scene and color back to normal. Posts, text, links, platforms, APIs and password stay.</p>'+
+      '<button class="btn danger big" type="button" data-reset-all>↩️ Reset All Design Settings to Normal</button>'+
+      '<hr style="border:0;border-top:1px solid var(--border);margin:22px 0">'+
+      '<p class="explain">⚠️ <b>Factory Reset Everything:</b> ALL settings back to normal — posts, platforms, APIs and blocked words are cleared too. Only your admin password and visitor/download stats stay. Download a backup first if unsure.</p>'+
+      '<button class="btn danger big" type="button" data-reset-factory>⚠️ Factory Reset Everything</button>')+
     card(14,'Backup & Restore','Download all your panel settings as one file. If anything goes wrong, restore from that file.','',
       '<button class="btn secondary big" id="backupBtn" type="button">⬇ Download Backup</button>'+
       '<label for="restoreFile">Restore from backup file</label><input type="file" id="restoreFile" accept=".json,application/json">'+
@@ -1083,6 +1103,72 @@ function undoPreset(){
   toast('Theme undone ✓',true);
 }
 
+/* ---------- reset design settings ---------- */
+var DESIGN_SECTION_KEYS=['maintenance','banner','popup','site','theme','social','ad','postDesign','animations','experience'];
+var RESET_INFO={
+  maintenance:{name:'Maintenance',resets:'page design, animated scene and animation',stays:'your message, ON/OFF switch and schedule'},
+  banner:{name:'Banner',resets:'design, animated scene and animation',stays:'banner text, link, ON/OFF switch and schedule'},
+  popup:{name:'Popup',resets:'design, animated scene and animation',stays:'popup title, text, button, ON/OFF switch and schedule'},
+  site:{name:'Site Name & Logo',resets:'design, animated scene and animation',stays:'your site name and logo'},
+  theme:{name:'Theme Color',resets:'main color (back to GNT green)',stays:'everything else'},
+  social:{name:'Social Links',resets:'design, animated scene and animation',stays:'all your social links'},
+  ad:{name:'Ad Banner',resets:'design, animated scene and animation',stays:'ad image, link and ON/OFF switch'},
+  postDesign:{name:'Posts',resets:'post design, animated scene and animation',stays:'all your posts'},
+  animations:{name:'Animations',resets:'animations ON and speed back to Normal',stays:'the animation style chosen for each thing'},
+  experience:{name:'Download & Error Scenes',resets:'both animated scenes',stays:'everything else'}
+};
+function collectDesignMerged(){
+  var merged=JSON.parse(JSON.stringify(S));
+  DESIGN_SECTION_KEYS.forEach(function(sec){
+    var part=collectSection(sec);
+    if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
+    else merged[sec]=part[sec];
+  });
+  return merged;
+}
+var undoSnapshot=null,undoTimer=null;
+function hideUndo(){var el=$('undoToast');if(el)el.classList.remove('show');undoSnapshot=null;clearTimeout(undoTimer)}
+function showUndo(snapshot){
+  undoSnapshot=snapshot;
+  $('undoText').textContent='↩️ Reset done. Changed your mind?';
+  $('undoToast').classList.add('show');
+  clearTimeout(undoTimer);undoTimer=setTimeout(hideUndo,15000);
+}
+function doReset(mode,section,btn){
+  if(!S)return;
+  var confirmText,snapshot,payload;
+  if(mode==='section'){
+    var info=RESET_INFO[section];if(!info)return;
+    confirmText='Reset '+info.name+' design to normal?\n\n✅ Will reset: '+info.resets+'.\n💾 Will stay: '+info.stays+'.';
+    snapshot=collectSection(section);
+    payload={mode:mode,section:section,settings:snapshot};
+  }else if(mode==='design'){
+    confirmText='Reset ALL design settings to normal?\n\n✅ Will reset: every design, animation, animated scene, maintenance page design and theme color.\n💾 Will stay: your posts, banner/popup text, site name & logo, social links, ad, platforms, APIs, blocked words and password.';
+    snapshot=collectDesignMerged();
+    payload={mode:mode,settings:snapshot};
+  }else{
+    confirmText='⚠️ FACTORY RESET — are you sure?\n\n✅ Everything goes back to normal: all settings, designs, posts, platforms, APIs and blocked words will be cleared/reset.\n💾 Will stay: your admin password and visitor/download stats.\n\nTip: download a backup first (Backup & Restore).';
+    snapshot=collectDesignMerged();
+    payload={mode:mode};
+  }
+  if(!confirm(confirmText))return;
+  busy(btn,true,'Resetting...');
+  api('resetSettings',payload).then(function(d){
+    S=d.settings||S;
+    activePreset=null;presetBackup=null;
+    if(mode==='section')dirtySections.delete(section);
+    else if(mode==='design')DESIGN_SECTION_KEYS.forEach(function(s){dirtySections.delete(s)});
+    else dirtySections.clear();
+    updateSticky();fill();
+    var ps=$('presetSave'),pu=$('presetUndo');
+    if(ps)ps.disabled=true;if(pu)pu.disabled=true;
+    busy(btn,false);
+    toast(d.message||'Reset done ✓',true);
+    showUndo(snapshot);
+    loadStats();
+  }).catch(function(e){busy(btn,false);toast(e.message,false)});
+}
+
 /* panel search */
 var SEARCH_INDEX=[
  ['Maintenance Mode','look','close website maintenance timer schedule gear worker'],
@@ -1105,7 +1191,9 @@ var SEARCH_INDEX=[
  ['Smart Suggestions','dashboard','tips suggestions problems'],
  ['Website Health','dashboard','health score check'],
  ['Recent Activity','dashboard','activity log history changes'],
- ['Visitors & Top Downloads','dashboard','visitors downloads top platform stats']
+ ['Visitors & Top Downloads','dashboard','visitors downloads top platform stats'],
+ ['Reset Design Settings','look','reset normal default design animation scene color undo'],
+ ['Reset & Factory Reset','more','reset factory everything normal default clear']
 ];
 function renderSearch(q){
   var box=$('searchResults');if(!box)return;
@@ -1122,6 +1210,16 @@ function renderSearch(q){
 /* ---------- events ---------- */
 buildViews();
 $('presetSave').addEventListener('click',savePreset);
+$('undoCloseBtn').addEventListener('click',hideUndo);
+$('undoResetBtn').addEventListener('click',function(){
+  if(!undoSnapshot)return;
+  var snap=undoSnapshot;hideUndo();
+  busy($('undoResetBtn'),true,'Undoing...');
+  api('saveSettings',{settings:snap,note:'Reset undone'}).then(function(d){
+    S=d.settings||snap;fill();busy($('undoResetBtn'),false);
+    toast('Undone ✓ Your previous settings are back.',true);loadStats();
+  }).catch(function(e){busy($('undoResetBtn'),false);toast(e.message,false)});
+});
 $('presetUndo').addEventListener('click',undoPreset);
 $('quickHealth').addEventListener('click',function(){runHealth($('quickHealth'))});
 $('quickApis').addEventListener('click',function(){goTo('downloads','Download API');runHealth($('healthBtn'))});
@@ -1137,6 +1235,12 @@ $('stickySaveBtn').addEventListener('click',function(){
 document.addEventListener('click',function(e){
   var go=e.target.closest('[data-goto-view]');
   if(go){var sr=$('searchResults');if(sr)sr.classList.add('hidden');goTo(go.dataset.gotoView,go.dataset.gotoCard);return}
+  var resetSec=e.target.closest('[data-reset]');
+  if(resetSec){doReset('section',resetSec.dataset.reset,resetSec);return}
+  var resetAll=e.target.closest('[data-reset-all]');
+  if(resetAll){doReset('design',null,resetAll);return}
+  var resetFactory=e.target.closest('[data-reset-factory]');
+  if(resetFactory){doReset('all',null,resetFactory);return}
   var presetBtn=e.target.closest('[data-preset]');
   if(presetBtn){var pr=PRESETS.find(function(x){return x.id===presetBtn.dataset.preset});if(pr)applyPreset(pr);return}
   var nav=e.target.closest('[data-view]');
