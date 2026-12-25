@@ -465,7 +465,7 @@ function buildViews(){
       '<button class="btn secondary" id="presetUndo" type="button" disabled>↩ Undo</button></div>'+
       '<p class="explain" id="presetNote" style="margin-top:10px">Tap a theme to preview it in the cards below. Nothing changes on the website until you tap Save Theme.</p>')+
     card('✨','Animations On / Off','One switch for every animation on the website. Each thing below also has its own animation choice.','badgeAnim',
-      switchRow('animOn','Animations','ON = animations play on the website. OFF = everything stays still.')+
+      switchRow('animOn','Animations','ON = animations and scene decorations show on the website. OFF = clean normal look, no animations and no scene decorations (your scene choices stay saved).')+
       '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
       '<option value="slow">🐢 Slow</option><option value="normal">🚶 Normal</option><option value="fast">⚡ Fast</option></select>'+
       saveBtn('animations','Save Animation Settings')+resetBtn('animations','Reset Animations to Normal'))+
@@ -810,13 +810,14 @@ function renderPreviews(){
 
   var pvExp=$('pvExperience');
   if(pvExp){
+    var animsOn=!$('animOn')||$('animOn').checked; // OFF preview = plain icon/spinner, like the website
     pvExp.innerHTML='<div class="pv-experience">'+
       '<div class="pv-loading"><div class="fake-btn">'+
-        (sceneState.download!=='none'?sceneHtml('download',sceneState.download,'size-icon'):'<span>⏳</span>')+
+        (animsOn&&sceneState.download!=='none'?sceneHtml('download',sceneState.download,'size-icon'):'<span>⏳</span>')+
         '<span>Working... 68%</span></div><div class="pv-progress"><i></i></div>'+
         '<p class="pv-note">While downloading</p></div>'+
       '<div class="pv-error">'+
-        (sceneState.error!=='none'?sceneHtml('error',sceneState.error,'size-sm'):'<span style="font-size:34px">⚠️</span>')+
+        (animsOn&&sceneState.error!=='none'?sceneHtml('error',sceneState.error,'size-sm'):'<span style="font-size:34px">⚠️</span>')+
         '<div><strong>Couldn\'t process this link</strong><p>Please check the link and try again.</p></div></div>'+
       '<p class="pv-note">When a link fails</p></div>';
   }

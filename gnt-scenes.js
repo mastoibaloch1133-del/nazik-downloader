@@ -140,7 +140,16 @@ var CSS = `
 @keyframes gnt-scene-spark{0%{transform:scale(.4);opacity:0}35%{opacity:1}100%{transform:scale(1.25);opacity:0}}
 @keyframes gnt-scene-zzz{0%{transform:translate(0,7px);opacity:0}35%{opacity:1}100%{transform:translate(10px,-14px);opacity:0}}
 @keyframes gnt-scene-code{0%,100%{transform:scaleX(.35)}55%{transform:scaleX(1)}}
-.gnt-scenes-off .gnt-scene *, .gnt-scenes-off.gnt-scene *{animation:none!important}
+/* Animations OFF (explicit admin switch): scene decorations disappear
+   entirely for a clean normal look — they do not just freeze.
+   Scene choices stay saved; turning animations ON brings them back.
+   Admin scene-picker thumbnails stay visible (static) so choices can
+   still be seen and picked. prefers-reduced-motion only freezes. */
+.gnt-scenes-off .gnt-scene{display:none!important}
+.gnt-scenes-off .gnt-popup-scene,.gnt-scenes-off .gnt-post-scene,
+.gnt-scenes-off .gnt-ad-scene,.gnt-scenes-off .gnt-logo-scene{display:none!important}
+.gnt-scenes-off .scene-opt .gnt-scene{display:inline-grid!important}
+.gnt-scenes-off .scene-opt .gnt-scene *{animation:none!important}
 .scene-opt:not(.selected):not(:hover):not(:focus-visible) .gnt-scene *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.gnt-scene *{animation:none!important}}
 

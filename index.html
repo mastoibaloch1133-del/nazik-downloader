@@ -506,7 +506,9 @@ img{max-width:100%;display:block}
 .dl-btn:active{transform:translateY(0) scale(.98)}
 .dl-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
 
+.btn-text{display:inline-flex;align-items:center;gap:8px}
 .btn-spinner{
+  display:inline-block;flex:0 0 auto;
   width:16px;height:16px;
   border:2px solid rgba(255,255,255,.3);
   border-top-color:currentColor;
@@ -1791,7 +1793,13 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
     const a = ANIMATIONS.includes(v) ? v : fallback;
     return (!a || a === 'none') ? '' : ' gnt-anim-' + a;
   }
+  function animationsOff(){
+    return !!(currentSettings && currentSettings.animations && currentSettings.animations.on === false);
+  }
   function sceneHtml(feature, scene, size){
+    /* Animations OFF: no scene decoration at all (clean normal look).
+       The saved scene choice is untouched and returns when ON. */
+    if(animationsOff()) return '';
     return (window.GNTScenes && scene && scene !== 'none') ? window.GNTScenes.html(feature, scene, size || 'size-md') : '';
   }
   function maintTemplateOf(m){
@@ -1898,7 +1906,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
         const link = safeUrl(s.ad.link);
         const ad = document.createElement(link ? 'a' : 'div');
         if(link){ ad.href = link; ad.target = '_blank'; ad.rel = 'noopener'; }
-        ad.className = 'gnt-ad ' + designOf(s.ad.design) + animClass(s, s.ad.animation, 'zoom') + ((s.ad.scene || 'shine') === 'shine' ? ' gnt-ad-shine' : '');
+        ad.className = 'gnt-ad ' + designOf(s.ad.design) + animClass(s, s.ad.animation, 'zoom') + (!animationsOff() && (s.ad.scene || 'shine') === 'shine' ? ' gnt-ad-shine' : '');
         ad.innerHTML = '<img src="' + escapeHtml(safeUrl(s.ad.image)) + '" alt="' + escapeHtml(s.ad.alt || 'Advertisement') + '">' +
           ((s.ad.scene || 'shine') !== 'none' ? '<span class="gnt-ad-scene">' + sceneHtml('ad', s.ad.scene || 'shine', 'size-sm') + '</span>' : '');
         const img = ad.querySelector('img');
@@ -2020,9 +2028,9 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
     const span = mainBtn.querySelector('.btn-text');
     if(on){
       const dlScene = currentSettings && currentSettings.experience ? currentSettings.experience.downloadScene : 'gears';
-      span.innerHTML = (dlScene && dlScene !== 'none' && window.GNTScenes)
+      span.innerHTML = (!animationsOff() && dlScene && dlScene !== 'none' && window.GNTScenes)
         ? window.GNTScenes.html('download', dlScene, 'size-icon') + '<span>Working...</span>'
-        : '<span class="btn-spinner"></span>';
+        : '<span class="btn-spinner"></span><span>Working...</span>';
     }else{
       span.textContent = 'Download';
     }
@@ -2114,7 +2122,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
 
   function renderError(msg){
     const errScene = currentSettings && currentSettings.experience ? currentSettings.experience.errorScene : 'robot-sad';
-    const errSceneHtml = (errScene && errScene !== 'none' && window.GNTScenes)
+    const errSceneHtml = (!animationsOff() && errScene && errScene !== 'none' && window.GNTScenes)
       ? window.GNTScenes.html('error', errScene, 'size-sm') : '';
     resultsSection.innerHTML = `
       <div class="container">
@@ -2152,7 +2160,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
 
   function progressHtml(label, pct){
     const dlScene = currentSettings && currentSettings.experience ? currentSettings.experience.downloadScene : 'gears';
-    const scene = (dlScene && dlScene !== 'none' && window.GNTScenes)
+    const scene = (!animationsOff() && dlScene && dlScene !== 'none' && window.GNTScenes)
       ? window.GNTScenes.html('download', dlScene, 'size-xs') : '';
     const bar = (typeof pct === 'number')
       ? `<div class="progress-bar"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>` : '';
