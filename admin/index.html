@@ -240,6 +240,51 @@ input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--bo
 .login-card h1{font-family:'Plus Jakarta Sans';font-size:25px}
 .login-card p{color:var(--text2);margin:6px 0 10px}
 .login-card label{text-align:left}
+/* smart panel */
+.search-wrap{position:relative;margin:0 0 16px}
+.search-wrap input{width:100%;padding:15px 16px 15px 46px;border:1.5px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);font-size:16px;box-shadow:var(--shadow)}
+.search-wrap .sic{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px}
+.search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow);z-index:60;overflow:hidden}
+.search-results button{display:flex;width:100%;gap:10px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:14px 16px;cursor:pointer;color:var(--text);font-weight:700}
+.search-results button:last-child{border-bottom:0}
+.search-results small{display:block;color:var(--text2);font-weight:500}
+.delta{font-size:12.5px;font-weight:800;margin-top:2px}
+.delta.up{color:var(--success)}.delta.down{color:var(--danger)}.delta.flat{color:var(--text2)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:132px;margin-top:14px}
+.week .day{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.week .bars{display:flex;gap:3px;align-items:flex-end;height:92px}
+.week .barv{width:13px;border-radius:6px 6px 0 0;background:var(--accent);min-height:3px}
+.week .bard{width:13px;border-radius:6px 6px 0 0;background:#0ea5e9;min-height:3px}
+.week .dlbl{font-size:11.5px;color:var(--text2);font-weight:700;text-align:center}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--text2);font-weight:600;margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px}
+.health-score{display:flex;align-items:center;gap:16px}
+.score-ring{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:24px;color:#fff;flex:0 0 auto}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick .btn{margin-top:0}
+.alert-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-left:6px solid var(--warn);background:var(--surface2);border-radius:15px;padding:15px;margin-top:12px}
+.alert-card.good{border-left-color:var(--success)}
+.alert-card.bad{border-left-color:var(--danger)}
+.alert-card .aic{font-size:23px}
+.alert-card b{display:block}
+.alert-card p{color:var(--text2);font-size:14px}
+.alert-card .btn{margin-top:9px;padding:10px 16px;min-height:44px}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.preset{border:2px solid var(--border);border-radius:17px;padding:16px 12px;cursor:pointer;text-align:center;color:#fff;font-weight:800;min-height:104px}
+.preset .pic{font-size:30px;display:block;margin-bottom:5px}
+.preset small{display:block;font-weight:600;opacity:.92;font-size:12.5px}
+.preset.selected{outline:3px solid var(--accent);outline-offset:2px}
+.activity-item{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:0}
+.activity-item .when{color:var(--text2);font-size:12.5px;white-space:nowrap;padding-top:2px}
+.sticky-save{position:fixed;left:12px;right:12px;bottom:14px;z-index:80;max-width:640px;margin:0 auto;background:#0c1712;color:#e8f5ee;border-radius:17px;padding:13px 15px;display:none;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.sticky-save.show{display:flex}
+.sticky-save b{flex:1;font-size:14.5px}
+.sticky-save .btn{margin-top:0;padding:12px 18px;min-height:48px}
+.flash{outline:3px solid var(--accent);outline-offset:3px}
+.hist-row{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;flex-wrap:wrap}
+.hist-row:last-child{border-bottom:0}
+@media(max-width:560px){.quick{grid-template-columns:1fr}.week .barv,.week .bard{width:10px}}
 @media(max-width:860px){
   .sidebar{display:none}
   .main{padding:16px 14px 90px}
@@ -280,10 +325,12 @@ input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--bo
   <main class="main">
     <div class="topbar"><h1 id="viewTitle">Dashboard</h1><button class="btn secondary" id="logoutBtn" type="button" style="margin-top:0">Log out</button></div>
     <p class="sub" id="viewSub">Your website at a glance.</p>
+    <div class="search-wrap"><span class="sic">🔍</span><input type="text" id="panelSearch" placeholder="Search settings… e.g. maintenance, popup, color" autocomplete="off"><div class="search-results hidden" id="searchResults"></div></div>
     <nav class="mobile-nav" id="mobileNav"></nav>
     <div id="views"></div>
   </main>
 </div>
+<div class="sticky-save" id="stickySave"><b>⚠️ You have unsaved changes</b><button class="btn" id="stickySaveBtn" type="button">Save now</button></div>
 <div class="toast" id="toast"></div>
 
 <script src="/gnt-scenes.js"></script>
@@ -354,7 +401,7 @@ function templatePicker(){
     }).join('')+'</div>';
 }
 function card(num,title,explain,badgeId,inner){
-  return '<section class="card"><div class="card-head"><div class="num">'+num+'</div><div><h2>'+title+'</h2></div>'+
+  return '<section class="card" data-card-title="'+title+'"><div class="card-head"><div class="num">'+num+'</div><div><h2>'+title+'</h2></div>'+
     (badgeId?'<span class="badge" id="'+badgeId+'">—</span>':'')+'</div><p class="explain">'+explain+'</p>'+inner+'</section>';
 }
 function preview(id){
@@ -374,8 +421,8 @@ function buildViews(){
 
   var dashboard =
     '<div class="stats">'+
-      '<div class="stat"><div class="ic">👥</div><div class="num2" id="ovVisitors">–</div><div class="lbl">Visitors today</div></div>'+
-      '<div class="stat"><div class="ic">⬇️</div><div class="num2" id="ovDownloads">–</div><div class="lbl">Downloads today</div></div>'+
+      '<div class="stat"><div class="ic">👥</div><div class="num2" id="ovVisitors">–</div><div class="lbl">Visitors today</div><div class="delta flat" id="deltaVisitors"></div></div>'+
+      '<div class="stat"><div class="ic">⬇️</div><div class="num2" id="ovDownloads">–</div><div class="lbl">Downloads today</div><div class="delta flat" id="deltaDownloads"></div></div>'+
       '<div class="stat"><div class="ic">🏆</div><div class="num2" id="ovTop" style="font-size:21px;padding-top:7px">–</div><div class="lbl">Top platform</div></div>'+
       '<div class="stat"><div class="ic">🌐</div><div class="num2" id="ovSite" style="font-size:21px;padding-top:7px">–</div><div class="lbl">Website status</div></div>'+
     '</div>'+
@@ -386,9 +433,28 @@ function buildViews(){
       '<div class="stats" style="grid-template-columns:1fr 1fr">'+
       '<div class="stat"><div class="num2" id="stVisitorsTotal">–</div><div class="lbl">Visitors total</div></div>'+
       '<div class="stat"><div class="num2" id="stDownloadsTotal">–</div><div class="lbl">Downloads total</div></div></div>'+
-      '<label>Top downloads by platform</label><div id="topList"><p class="explain">No downloads counted yet.</p></div>');
+      '<label>Top downloads by platform</label><div id="topList"><p class="explain">No downloads counted yet.</p></div>')+
+    card('📈','Smart Insights','Today compared with yesterday, your last 7 days, and your busiest time.','',
+      '<div id="insights"><p class="explain">Loading insights…</p></div>')+
+    card('💡','Smart Suggestions','Helpful tips from your real website data. Tap a button to fix it in one tap.','',
+      '<div id="suggestions"><p class="explain">Checking your website…</p></div>')+
+    card('❤️','Website Health','One score for your website: download routes, platforms and maintenance.','',
+      '<div id="healthScore"><p class="explain">Tap “Check health” to score your website.</p></div>'+
+      '<div class="quick" style="margin-top:14px">'+
+      '<button class="btn" id="quickHealth" type="button">✓ Check health</button>'+
+      '<button class="btn secondary" id="quickMaint" type="button">🔧 Maintenance on/off</button>'+
+      '<button class="btn secondary" id="quickApis" type="button">🔌 Test download APIs</button>'+
+      '<a class="btn secondary" href="/" target="_blank" rel="noopener" style="text-decoration:none">🌐 View website</a></div>')+
+    card('🕘','Recent Activity','The last changes made in this panel.','',
+      '<div id="activityList"><p class="explain">No activity yet.</p></div>');
 
   var look =
+    card('🪄','One-Tap Themes','Pick a ready theme — design, animation, scene and color change together. Preview below, then save. You can undo.','',
+      '<div class="presets" id="presetList"></div>'+
+      '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
+      '<button class="btn" id="presetSave" type="button" disabled>Save Theme</button>'+
+      '<button class="btn secondary" id="presetUndo" type="button" disabled>↩ Undo</button></div>'+
+      '<p class="explain" id="presetNote" style="margin-top:10px">Tap a theme to preview it in the cards below. Nothing changes on the website until you tap Save Theme.</p>')+
     card('✨','Animations On / Off','One switch for every animation on the website. Each thing below also has its own animation choice.','badgeAnim',
       switchRow('animOn','Animations','ON = animations play on the website. OFF = everything stays still.')+
       '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
@@ -398,19 +464,25 @@ function buildViews(){
       '<div class="editor"><div>'+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
       '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
-      templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
+      switchRow('maintSchedOn','⏰ Schedule (auto on/off)','ON = maintenance turns on and off by itself at the times below.')+
+      '<label for="maintSchedStart">Start date & time</label><input type="datetime-local" id="maintSchedStart">'+
+      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
       '<div class="editor"><div>'+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
       '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
-      designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
+      switchRow('bannerSchedOn','⏰ Schedule (auto on/off)','ON = the banner turns on and off by itself at the times below.')+
+      '<label for="bannerSchedStart">Start date & time</label><input type="datetime-local" id="bannerSchedStart">'+
+      '<label for="bannerSchedEnd">End date & time</label><input type="datetime-local" id="bannerSchedEnd">'+designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
     card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
       '<div class="editor"><div>'+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
       '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
       '<label for="popupText">Popup text</label><textarea id="popupText"></textarea>'+
       '<label for="popupLink">Button link (optional)</label><input type="url" id="popupLink" placeholder="https://...">'+
       '<label for="popupLinkText">Button text</label><input type="text" id="popupLinkText" placeholder="Open">'+
-      designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
+      switchRow('popupSchedOn','⏰ Schedule (auto on/off)','ON = the popup turns on and off by itself at the times below.')+
+      '<label for="popupSchedStart">Start date & time</label><input type="datetime-local" id="popupSchedStart">'+
+      '<label for="popupSchedEnd">End date & time</label><input type="datetime-local" id="popupSchedEnd">'+designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
     card(9,'Site Name & Logo','The name and logo shown at the top of your website.','',
       '<div class="editor"><div>'+
       '<label for="siteName">Site name</label><input type="text" id="siteName">'+
@@ -463,7 +535,8 @@ function buildViews(){
       '<p class="explain" id="apiTestResult" style="margin-top:12px"></p><div id="apiList"></div>'+
       '<hr style="border:0;border-top:1px solid var(--border);margin:20px 0">'+
       '<label>Check all download routes</label><p class="explain">Tests every route right now and shows which ones are working.</p>'+
-      '<button class="btn secondary" id="healthBtn" type="button">✓ Check All</button><div id="healthList"></div>')+
+      '<button class="btn secondary" id="healthBtn" type="button">✓ Check All</button><div id="healthList"></div>'+
+      '<label style="margin-top:18px">API check history</label><div id="healthHistory"><p class="explain">No checks saved yet. Tap Check All.</p></div>')+
     card(8,'Blocked Links / Words','Write one word or link part per line. Any download link containing it will be refused.','',
       '<textarea id="blockedWords" placeholder="example-bad-site.com"></textarea>'+saveBtn('blockedWords','Save Blocked List'));
 
@@ -508,6 +581,8 @@ function pvAnim(key){ // preview animation class, respects global switch
 var PRESET_COLORS=['#10a37f','#2563eb','#7c3aed','#e11d48','#ea580c','#0891b2','#16a34a','#111111'];
 
 function fill(){
+  function fillSched(prefix,item){var s=(item&&item.schedule)||{};$(''+prefix+'SchedOn').checked=!!s.on;$(''+prefix+'SchedStart').value=(s.start||'').slice(0,16);$(''+prefix+'SchedEnd').value=(s.end||'').slice(0,16)}
+  fillSched('maint',S.maintenance);fillSched('banner',S.banner);fillSched('popup',S.popup);
   $('maintOn').checked=!!S.maintenance.on;$('maintMsg').value=S.maintenance.message||'';$('maintUntil').value=S.maintenance.until||'';
   $('bannerOn').checked=!!S.banner.on;$('bannerText').value=S.banner.text||'';$('bannerLink').value=S.banner.link||'';
   $('popupOn').checked=!!S.popup.on;$('popupTitle').value=S.popup.title||'';$('popupText').value=S.popup.text||'';
@@ -561,7 +636,7 @@ function fill(){
   $('swatches').innerHTML=PRESET_COLORS.map(function(c){
     return '<button type="button" class="swatch'+(c.toLowerCase()===(S.theme.accent||'').toLowerCase()?' selected':'')+'" data-color="'+c+'" style="background:'+c+'" aria-label="Color '+c+'"></button>';
   }).join('');
-  renderPosts();renderApis();renderPreviews();renderBadges();
+  renderPosts();renderApis();renderPreviews();renderBadges();renderPresets();renderSuggestions();renderHealthScore();
 }
 
 function renderBadges(){
@@ -574,11 +649,17 @@ function renderBadges(){
   var site=$('ovSite');if(site)site.textContent=S.maintenance.on?'Closed 🔴':'Open 🟢';
 }
 
+function readSched(prefix){
+  function withTz(v){if(!v)return '';var off=-new Date().getTimezoneOffset();
+    var sign=off>=0?'+':'-';off=Math.abs(off);
+    return v+':00'+sign+String(Math.floor(off/60)).padStart(2,'0')+':'+String(off%60).padStart(2,'0')}
+  return {on:$(''+prefix+'SchedOn').checked,start:withTz($(''+prefix+'SchedStart').value),end:withTz($(''+prefix+'SchedEnd').value)}
+}
 function collectSection(section){
   var out=JSON.parse(JSON.stringify(S));
-  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animation:animState.maintenance,template:templateState,scene:sceneState.maintenance};
-  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animation:animState.banner,scene:sceneState.banner};
-  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animation:animState.popup,scene:sceneState.popup};
+  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animation:animState.maintenance,template:templateState,scene:sceneState.maintenance,schedule:readSched('maint')};
+  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animation:animState.banner,scene:sceneState.banner,schedule:readSched('banner')};
+  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animation:animState.popup,scene:sceneState.popup,schedule:readSched('popup')};
   if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site,animation:animState.site,scene:sceneState.site};
   if(section==='theme')out.theme={accent:$('themeColor').value};
   if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social,animation:animState.social,scene:sceneState.social};
@@ -605,15 +686,23 @@ function validate(section){
     var ids=['socialWhatsapp','socialTelegram','socialYoutube','socialTiktok','socialInstagram'];
     for(var i=0;i<ids.length;i++)if(badLink($(ids[i]).value.trim()))return 'Every social link must start with https://';
   }
+  var schedMap={maintenance:'maint',banner:'banner',popup:'popup'};
+  if(schedMap[section]){
+    var sc=readSched(schedMap[section]);
+    if(sc.on&&!sc.start&&!sc.end)return 'Schedule is ON. Pick a start or end time first.';
+    if(sc.start&&sc.end&&sc.end<=sc.start)return 'Schedule end time must be after the start time.';
+  }
   return '';
 }
 
+var saveNote='';
 function saveSection(section,btn){
   var err=validate(section);
   if(err){toast(err,false);return Promise.resolve()}
   busy(btn,true,'Saving...');
-  return api('saveSettings',{settings:collectSection(section)}).then(function(d){
+  return api('saveSettings',{settings:collectSection(section),note:saveNote||''}).then(function(d){
     S=d.settings||collectSection(section);
+    dirtySections.delete(section);updateSticky();
     fill();
     if(btn){btn.disabled=false;var old=btn.dataset.old||btn.textContent;btn.textContent='Saved ✓';setTimeout(function(){btn.textContent=old},2200)}
     toast(d.message||'Saved ✓',true);
@@ -737,7 +826,9 @@ function renderApis(){
 }
 function loadStats(){
   return api('stats').then(function(d){
-    var s=d.stats;
+    var s=d.stats;lastStats=s;
+    if(d.activity)lastActivity=d.activity;
+    if(d.healthHistory)lastHealthHistory=d.healthHistory;
     $('ovVisitors').textContent=s.visitorsToday;$('ovDownloads').textContent=s.downloadsToday;
     $('ovTop').textContent=s.topPlatforms.length?(NAMES[s.topPlatforms[0].platform]||s.topPlatforms[0].platform):'None yet';
     $('stVisitorsTotal').textContent=s.visitorsTotal;$('stDownloadsTotal').textContent=s.downloadsTotal;
@@ -747,6 +838,7 @@ function loadStats(){
         return '<div class="bar-row"><span>'+esc(NAMES[t.platform]||t.platform)+'</span><div class="bar"><i style="width:'+Math.round(t.count/max*100)+'%"></i></div><strong>'+t.count+'</strong></div>';
       }).join('');
     }else{$('topList').innerHTML='<p class="explain">No downloads counted yet.</p>'}
+    renderInsights();renderSuggestions();renderActivity();renderHealthHistory();renderHealthScore();
   }).catch(function(e){toast(e.message,false)});
 }
 function openPanel(settings){
@@ -756,9 +848,297 @@ function openPanel(settings){
   fill();showView('dashboard');loadStats();
 }
 
+/* ---------- smart panel ---------- */
+var lastStats=null,lastActivity=[],lastHealthHistory=[],lastHealthChecks=null;
+var dirtySections=new Set();
+function updateSticky(){var el=$('stickySave');if(el)el.classList.toggle('show',dirtySections.size>0)}
+function markDirtyFrom(el){
+  if(!el||!el.closest)return;
+  var cardEl=el.closest('.card');if(!cardEl)return;
+  var btn=cardEl.querySelector('[data-save]');
+  if(btn){dirtySections.add(btn.dataset.save);updateSticky()}
+}
+window.addEventListener('beforeunload',function(e){
+  if(dirtySections.size>0){e.preventDefault();e.returnValue='You have unsaved changes.'}
+});
+function pctChange(today,yesterday){
+  if(!yesterday)return today>0?{text:'▲ new today',cls:'up'}:{text:'— same as yesterday',cls:'flat'};
+  var pct=Math.round((today-yesterday)/yesterday*100);
+  if(pct>0)return {text:'▲ '+pct+'% vs yesterday',cls:'up'};
+  if(pct<0)return {text:'▼ '+Math.abs(pct)+'% vs yesterday',cls:'down'};
+  return {text:'— same as yesterday',cls:'flat'};
+}
+function goTo(view,cardTitle){
+  showView(view);
+  setTimeout(function(){
+    var el=document.querySelector('[data-card-title="'+cardTitle+'"]');
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');
+      setTimeout(function(){el.classList.remove('flash')},1800)}
+  },60);
+}
+function renderInsights(){
+  var box=$('insights');if(!box||!lastStats)return;
+  var s=lastStats;
+  var dv=pctChange(s.visitorsToday,s.visitorsYesterday||0);
+  var dd=pctChange(s.downloadsToday,s.downloadsYesterday||0);
+  var e1=$('deltaVisitors'),e2=$('deltaDownloads');
+  if(e1){e1.textContent=dv.text;e1.className='delta '+dv.cls}
+  if(e2){e2.textContent=dd.text;e2.className='delta '+dd.cls}
+  var days=s.last7||[];
+  var max=1;days.forEach(function(d){max=Math.max(max,d.visitors,d.downloads)});
+  var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var chart=days.length?'<label>Last 7 days</label><div class="week">'+days.map(function(d){
+    var dt=new Date(d.day+'T12:00:00Z');
+    return '<div class="day"><div class="bars">'+
+      '<div class="barv" title="Visitors '+d.visitors+'" style="height:'+Math.max(3,Math.round(d.visitors/max*92))+'px"></div>'+
+      '<div class="bard" title="Downloads '+d.downloads+'" style="height:'+Math.max(3,Math.round(d.downloads/max*92))+'px"></div></div>'+
+      '<div class="dlbl">'+names[dt.getUTCDay()]+'<br>'+d.visitors+'/'+d.downloads+'</div></div>';
+  }).join('')+'</div><div class="legend"><span><i style="background:var(--accent)"></i>Visitors</span><span><i style="background:#0ea5e9"></i>Downloads</span></div>':'';
+  var best=(s.todayPlatforms&&s.todayPlatforms.length)?(NAMES[s.todayPlatforms[0].platform]||s.todayPlatforms[0].platform)+' ('+s.todayPlatforms[0].count+' today)'
+    :(s.topPlatforms&&s.topPlatforms.length?(NAMES[s.topPlatforms[0].platform]||s.topPlatforms[0].platform)+' (all time)':'None yet');
+  var peak='Not enough data yet';
+  if(s.peakHour){var h=s.peakHour.hour;var ampm=h>=12?'PM':'AM';var h12=h%12||12;
+    peak=h12+':00 '+ampm+' UTC ('+s.peakHour.count+' downloads)'}
+  box.innerHTML=chart+
+    '<div class="item"><strong>🏆 Best platform:</strong> '+esc(best)+'</div>'+
+    '<div class="item"><strong>⏰ Busiest download hour:</strong> '+esc(peak)+'</div>'+
+    '<div class="item"><strong>📊 Today:</strong> '+s.visitorsToday+' visitors ('+dv.text+'), '+s.downloadsToday+' downloads ('+dd.text+')</div>';
+}
+function suggestion(icon,title,text,btnLabel,view,card,cls){
+  return '<div class="alert-card '+(cls||'')+'"><div class="aic">'+icon+'</div><div><b>'+esc(title)+'</b><p>'+esc(text)+'</p>'+
+    (btnLabel?'<button class="btn secondary" type="button" data-goto-view="'+view+'" data-goto-card="'+esc(card)+'">'+esc(btnLabel)+'</button>':'')+
+    '</div></div>';
+}
+function renderSuggestions(){
+  var box=$('suggestions');if(!box||!S)return;
+  var out=[];
+  var failing=(lastHealthChecks||[]).filter(function(c){return !c.ok});
+  if(lastHealthChecks&&failing.length){
+    out.push(suggestion('🔌','Download route failing',
+      failing.map(function(c){return c.name}).join(', ')+' not working in the last check. Add a backup API or check again.',
+      'Open Download API','downloads','Download API','bad'));
+  }
+  if(S.banner.on&&!S.banner.text)out.push(suggestion('📢','Banner is ON but empty','Visitors see nothing. Write banner text or turn it off.','Fix banner','look','Announcement Banner',''));
+  if(S.popup.on&&!S.popup.title&&!S.popup.text)out.push(suggestion('💬','Popup is ON but empty','Write a popup title/text or turn it off.','Fix popup','look','Popup Message',''));
+  if(S.ad.on&&!S.ad.image)out.push(suggestion('🖼️','Ad is ON but no image','Paste an ad image link or turn the ad off.','Fix ad','look','Ad Banner',''));
+  if(S.maintenance.on)out.push(suggestion('🔧','Website is CLOSED','Maintenance mode is ON. Visitors cannot download right now.','Open maintenance','look','Maintenance Mode','bad'));
+  var offPlatforms=PLATFORMS.filter(function(p){return S.platforms[p]===false});
+  if(offPlatforms.length)out.push(suggestion('⏸️',offPlatforms.length+' platform(s) turned OFF',
+    offPlatforms.map(function(p){return NAMES[p]}).join(', ')+' downloads are off.','Check platforms','downloads','Platforms On / Off',''));
+  var posts=S.posts||[];
+  var newest=posts.map(function(p){return Date.parse(p.createdAt||'')||0}).sort(function(a,b){return b-a})[0]||0;
+  if(!posts.length)out.push(suggestion('📝','No posts yet','Write a welcome/update post for your visitors.','Write a post','content','Posts / Updates',''));
+  else if(newest&&Date.now()-newest>7*86400000)out.push(suggestion('📝','No new post in 7+ days','A fresh update keeps visitors coming back.','Write a post','content','Posts / Updates',''));
+  if(lastStats&&lastStats.downloadsYesterday>=5){
+    var drop=Math.round((lastStats.downloadsToday-lastStats.downloadsYesterday)/lastStats.downloadsYesterday*100);
+    if(drop<=-30)out.push(suggestion('📉','Downloads dropped '+Math.abs(drop)+'% vs yesterday',
+      'Check download routes are working.','Check APIs','downloads','Download API','bad'));
+    if(drop>=30)out.push(suggestion('🚀','Downloads up '+drop+'% vs yesterday','Great day! Share your website link to keep it growing.',null,'','good'));
+  }
+  if(!S.social.telegram&&!S.social.youtube&&!S.social.tiktok)
+    out.push(suggestion('🔗','Add more social links','Only WhatsApp is linked. Add Telegram/YouTube/TikTok so visitors can follow you.','Add links','look','Social Links',''));
+  if(!out.length)out.push(suggestion('✅','Everything looks good','No problems found. Your website is ready for visitors.',null,'','good'));
+  box.innerHTML=out.join('');
+}
+function renderActivity(){
+  var box=$('activityList');if(!box)return;
+  if(!lastActivity.length){box.innerHTML='<p class="explain">No activity yet. Your panel changes will show here.</p>';return}
+  box.innerHTML=lastActivity.slice(0,15).map(function(a){
+    var d=new Date(a.at);
+    var when=isNaN(d)?'':d.toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    return '<div class="activity-item"><div class="when">'+esc(when)+'</div><div>'+esc(a.text)+'</div></div>';
+  }).join('');
+}
+function renderHealthHistory(){
+  var box=$('healthHistory');if(!box)return;
+  if(!lastHealthHistory.length){box.innerHTML='<p class="explain">No checks saved yet. Tap Check All.</p>';return}
+  box.innerHTML=lastHealthHistory.slice(0,8).map(function(h){
+    var ok=h.checks.filter(function(c){return c.ok}).length;
+    var d=new Date(h.at);
+    var when=isNaN(d)?'':d.toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+    var bad=h.checks.filter(function(c){return !c.ok}).map(function(c){return c.name}).join(', ');
+    return '<div class="hist-row"><span class="'+(ok===h.checks.length?'dot-ok':'dot-bad')+'"></span>'+
+      '<strong>'+ok+'/'+h.checks.length+' working</strong><span class="meta">'+esc(when)+'</span>'+
+      (bad?'<span style="color:var(--danger);font-weight:700">Failing: '+esc(bad)+'</span>':'')+'</div>';
+  }).join('')+
+  '<p class="explain" style="margin-top:10px">💡 Tip: if a route keeps failing, add a backup API above — it is tried first and a bad API never breaks the website.</p>';
+}
+function renderHealthScore(){
+  var box=$('healthScore');if(!box||!S)return;
+  var score=100,notes=[];
+  if(lastHealthChecks&&lastHealthChecks.length){
+    var ok=lastHealthChecks.filter(function(c){return c.ok}).length;
+    var apiScore=Math.round(ok/lastHealthChecks.length*50);
+    score=50+apiScore-(S.maintenance.on?30:0);
+    notes.push('Download routes: '+ok+' of '+lastHealthChecks.length+' working');
+  }else{
+    score=S.maintenance.on?60:85;
+    notes.push('Download routes: not checked yet — tap Check health');
+  }
+  var off=PLATFORMS.filter(function(p){return S.platforms[p]===false}).length;
+  score-=Math.min(15,off*3);
+  notes.push('Platforms ON: '+(PLATFORMS.length-off)+' of '+PLATFORMS.length);
+  notes.push(S.maintenance.on?'Maintenance: ON (website closed)':'Maintenance: OFF (website open)');
+  score=Math.max(0,Math.min(100,score));
+  var color=score>=80?'#16a34a':score>=55?'#d97706':'#e5484d';
+  var label=score>=80?'Healthy ✅':score>=55?'Needs attention ⚠️':'Problem ❌';
+  box.innerHTML='<div class="health-score"><div class="score-ring" style="background:'+color+'">'+score+'</div>'+
+    '<div><b style="font-size:18px">'+label+'</b>'+notes.map(function(n){return '<p class="explain" style="margin:2px 0">'+esc(n)+'</p>'}).join('')+'</div></div>';
+}
+function runHealth(btn){
+  busy(btn,true,'Checking...');
+  return api('health').then(function(d){
+    busy(btn,false);
+    lastHealthChecks=d.checks;
+    if(d.healthHistory)lastHealthHistory=d.healthHistory;
+    var hl=$('healthList');
+    if(hl)hl.innerHTML=d.checks.map(function(c){
+      return '<div class="item health-item"'+(c.ok?'':' style="border-left:6px solid var(--danger)"')+'><span class="'+(c.ok?'dot-ok':'dot-bad')+'"></span><div><strong>'+esc(c.name)+'</strong>'+
+        '<p class="meta">'+(c.ok?'✅ Working':'❌ Not working')+' — '+esc(c.message)+' ('+c.ms+' ms)</p></div></div>';
+    }).join('');
+    var okCount=d.checks.filter(function(c){return c.ok}).length;
+    var ov=$('ovApi');if(ov)ov.textContent='Download API status: '+okCount+' of '+d.checks.length+' routes working.';
+    renderHealthHistory();renderHealthScore();renderSuggestions();
+    toast('Check complete: '+okCount+' of '+d.checks.length+' working.',okCount>0);
+    return d;
+  }).catch(function(e){busy(btn,false);toast(e.message,false)});
+}
+
+/* one-tap themes */
+var PRESETS=[
+ {id:'eid',icon:'🌙',name:'Eid Theme',desc:'Green + gold, stars & gift',bg:'linear-gradient(135deg,#065f46,#d97706)',
+  theme:'#059669',design:'gradient',anim:'bounce',bannerScene:'stars',popupScene:'gift',postScene:'badge-star',
+  bannerText:'🌙 Eid Mubarak! Download your favourite videos free.',popupTitle:'🌙 Eid Mubarak!',popupText:'Enjoy free downloads. Share with your friends!'},
+ {id:'newyear',icon:'🎉',name:'New Year',desc:'Party, confetti & fireworks feel',bg:'linear-gradient(135deg,#7c3aed,#db2777)',
+  theme:'#7c3aed',design:'neon',anim:'zoom',bannerScene:'stars',popupScene:'party',postScene:'rocket',
+  bannerText:'🎉 Happy New Year! Free downloads for everyone.',popupTitle:'🎉 Happy New Year!',popupText:'Start the year with free video downloads.'},
+ {id:'sale',icon:'🔥',name:'Sale / Offer',desc:'Hot red, fire & offer tag',bg:'linear-gradient(135deg,#dc2626,#ea580c)',
+  theme:'#dc2626',design:'card',anim:'pulse',bannerScene:'fire',popupScene:'gift',postScene:'fire',
+  bannerText:'🔥 Special offer: unlimited free downloads!',popupTitle:'🔥 Limited offer!',popupText:'Download now — fast and free.'},
+ {id:'night',icon:'🌃',name:'Night Mode',desc:'Dark, calm, neon glow',bg:'linear-gradient(135deg,#0f172a,#164e63)',
+  theme:'#0891b2',design:'dark',anim:'fade',bannerScene:'stars',popupScene:'stars',postScene:'badge-star',
+  bannerText:'🌃 Night downloads are open.',popupTitle:'Welcome 🌙',popupText:'Fast downloads, day and night.'},
+ {id:'minimal',icon:'🤍',name:'Minimal Clean',desc:'Simple, light, no fuss',bg:'linear-gradient(135deg,#64748b,#94a3b8)',
+  theme:'#10a37f',design:'minimal',anim:'fade',bannerScene:'none',popupScene:'none',postScene:'check',
+  bannerText:'',popupTitle:'',popupText:''},
+ {id:'ocean',icon:'🌊',name:'Ocean Blue',desc:'Blue waves, smooth slides',bg:'linear-gradient(135deg,#0369a1,#06b6d4)',
+  theme:'#0284c7',design:'gradient',anim:'slide-up',bannerScene:'rocket',popupScene:'chat',postScene:'chat',
+  bannerText:'🌊 Fast downloads from all platforms!',popupTitle:'Welcome! 👋',popupText:'Paste a link and download in seconds.'}
+];
+var presetBackup=null,activePreset=null;
+function renderPresets(){
+  var box=$('presetList');if(!box)return;
+  box.innerHTML=PRESETS.map(function(pr){
+    return '<button type="button" class="preset'+(activePreset===pr.id?' selected':'')+'" data-preset="'+pr.id+'" style="background:'+pr.bg+'">'+
+      '<span class="pic">'+pr.icon+'</span>'+pr.name+'<small>'+pr.desc+'</small></button>';
+  }).join('');
+}
+function applyPreset(pr){
+  if(!presetBackup)presetBackup=JSON.parse(JSON.stringify(S));
+  activePreset=pr.id;
+  ['banner','popup','site','social','ad','postDesign'].forEach(function(k){designState[k]=pr.design});
+  ['banner','popup','site','social','ad','postDesign'].forEach(function(k){animState[k]=pr.anim});
+  sceneState.banner=pr.bannerScene;sceneState.popup=pr.popupScene;sceneState.post=pr.postScene;
+  $('themeColor').value=pr.theme;
+  if(pr.bannerText){$('bannerText').value=pr.bannerText;$('bannerOn').checked=true}
+  if(pr.popupTitle){$('popupTitle').value=pr.popupTitle;$('popupText').value=pr.popupText;$('popupOn').checked=true}
+  document.querySelectorAll('[data-design-picker]').forEach(function(p){
+    p.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[p.dataset.designPicker])})});
+  document.querySelectorAll('[data-anim-picker]').forEach(function(p){
+    p.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.anim===animState[p.dataset.animPicker])})});
+  document.querySelectorAll('[data-scene-picker]').forEach(function(p){
+    p.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.scene===sceneState[p.dataset.scenePicker])})});
+  document.querySelectorAll('.swatch').forEach(function(b){b.classList.toggle('selected',b.dataset.color.toLowerCase()===pr.theme.toLowerCase())});
+  renderPresets();renderPreviews();
+  $('presetSave').disabled=false;$('presetUndo').disabled=false;
+  $('presetNote').textContent=pr.icon+' '+pr.name+' preview is on. Scroll to see banner/popup/post previews, then tap Save Theme.';
+  ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(s){dirtySections.add(s)});
+  updateSticky();
+  toast(pr.name+' preview applied — tap Save Theme to make it live.',true);
+}
+function savePreset(){
+  var merged=JSON.parse(JSON.stringify(S));
+  ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(sec){
+    var part=collectSection(sec);
+    if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
+    else merged[sec]=part[sec];
+  });
+  var pr=PRESETS.find(function(x){return x.id===activePreset});
+  busy($('presetSave'),true,'Saving theme...');
+  api('saveSettings',{settings:merged,note:'Theme applied: '+(pr?pr.name:'custom')}).then(function(d){
+    S=d.settings||merged;presetBackup=null;
+    ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(s){dirtySections.delete(s)});
+    updateSticky();busy($('presetSave'),false);$('presetSave').disabled=true;$('presetUndo').disabled=true;
+    fill();renderPresets();
+    toast('Theme saved ✓ It can take up to 1 minute to show on the website.',true);
+  }).catch(function(e){busy($('presetSave'),false);toast(e.message,false)});
+}
+function undoPreset(){
+  if(!presetBackup)return;
+  S=presetBackup;presetBackup=null;activePreset=null;
+  ['banner','popup','site','social','ad','postDesign','theme'].forEach(function(s){dirtySections.delete(s)});
+  updateSticky();fill();renderPresets();
+  $('presetSave').disabled=true;$('presetUndo').disabled=true;
+  $('presetNote').textContent='Undone. Your previous look is back.';
+  toast('Theme undone ✓',true);
+}
+
+/* panel search */
+var SEARCH_INDEX=[
+ ['Maintenance Mode','look','close website maintenance timer schedule gear worker'],
+ ['Announcement Banner','look','banner strip message schedule'],
+ ['Popup Message','look','popup welcome message schedule'],
+ ['Site Name & Logo','look','name logo brand'],
+ ['Theme Color','look','color theme accent'],
+ ['Social Links','look','whatsapp telegram youtube tiktok instagram links'],
+ ['Ad Banner','look','ad advertisement banner image'],
+ ['Animations On / Off','look','animation speed fade bounce'],
+ ['One-Tap Themes','look','theme preset eid new year sale night minimal'],
+ ['Posts / Updates','content','post update news publish'],
+ ['Platforms On / Off','downloads','platform youtube tiktok instagram facebook on off'],
+ ['Download API','downloads','api backup test health routes'],
+ ['Blocked Links / Words','downloads','block blocked words links'],
+ ['Download & Error Scenes','downloads','loading error scene animation'],
+ ['Backup & Restore','more','backup restore download copy'],
+ ['Change Admin Password','more','password change security'],
+ ['Smart Insights','dashboard','visitors downloads chart 7 days peak'],
+ ['Smart Suggestions','dashboard','tips suggestions problems'],
+ ['Website Health','dashboard','health score check'],
+ ['Recent Activity','dashboard','activity log history changes'],
+ ['Visitors & Top Downloads','dashboard','visitors downloads top platform stats']
+];
+function renderSearch(q){
+  var box=$('searchResults');if(!box)return;
+  q=q.trim().toLowerCase();
+  if(!q){box.classList.add('hidden');box.innerHTML='';return}
+  var hits=SEARCH_INDEX.filter(function(x){return (x[0]+' '+x[2]).toLowerCase().indexOf(q)>=0}).slice(0,8);
+  box.innerHTML=hits.length?hits.map(function(x){
+    return '<button type="button" data-goto-view="'+x[1]+'" data-goto-card="'+esc(x[0])+'">➡️<span>'+esc(x[0])+'<small>'+esc(x[1]==='look'?'Website Look':x[1]==='content'?'Posts':x[1]==='downloads'?'Downloads':x[1]==='more'?'Backup & Password':'Dashboard')+'</small></span></button>';
+  }).join(''):'<button type="button">No setting found for “'+esc(q)+'”</button>';
+  box.classList.remove('hidden');
+}
+
+
 /* ---------- events ---------- */
 buildViews();
+$('presetSave').addEventListener('click',savePreset);
+$('presetUndo').addEventListener('click',undoPreset);
+$('quickHealth').addEventListener('click',function(){runHealth($('quickHealth'))});
+$('quickApis').addEventListener('click',function(){goTo('downloads','Download API');runHealth($('healthBtn'))});
+$('quickMaint').addEventListener('click',function(){goTo('look','Maintenance Mode')});
+$('stickySaveBtn').addEventListener('click',function(){
+  var sections=Array.from(dirtySections);
+  if(!sections.length){updateSticky();return}
+  busy($('stickySaveBtn'),true,'Saving...');
+  var chain=Promise.resolve();
+  sections.forEach(function(sec){chain=chain.then(function(){return saveSection(sec,null)})});
+  chain.then(function(){busy($('stickySaveBtn'),false);updateSticky();loadStats()});
+});
 document.addEventListener('click',function(e){
+  var go=e.target.closest('[data-goto-view]');
+  if(go){var sr=$('searchResults');if(sr)sr.classList.add('hidden');goTo(go.dataset.gotoView,go.dataset.gotoCard);return}
+  var presetBtn=e.target.closest('[data-preset]');
+  if(presetBtn){var pr=PRESETS.find(function(x){return x.id===presetBtn.dataset.preset});if(pr)applyPreset(pr);return}
   var nav=e.target.closest('[data-view]');
   if(nav){showView(nav.dataset.view);return}
   var save=e.target.closest('[data-save]');
@@ -795,9 +1175,16 @@ document.addEventListener('click',function(e){
     document.querySelectorAll('.swatch').forEach(function(b){b.classList.toggle('selected',b===sw)});
     renderPreviews();return}
 });
-document.addEventListener('input',function(){if(S)renderPreviews()});
+document.addEventListener('input',function(e){
+  if(e.target.id==='panelSearch'){renderSearch(e.target.value);return}
+  if(S){renderPreviews();markDirtyFrom(e.target)}
+});
+document.addEventListener('click',function(e){
+  if(e.target.closest('.design-opt,.anim-opt,.scene-opt,.template-opt,.swatch'))markDirtyFrom(e.target);
+  if(!e.target.closest('.search-wrap')){var sr=$('searchResults');if(sr)sr.classList.add('hidden')}
+});
 document.addEventListener('change',function(e){
-  if(S)renderPreviews();
+  if(S){renderPreviews();markDirtyFrom(e.target)}
   var t=e.target.closest&&e.target.closest('[data-api-toggle]');
   if(t){S.customApis[+t.dataset.apiToggle].enabled=t.checked;
     api('saveSettings',{settings:S}).then(function(d){S=d.settings||S;toast('Saved ✓',true)})
@@ -881,20 +1268,7 @@ $('apiList').addEventListener('click',function(e){
     api('saveSettings',{settings:next}).then(function(r){S=r.settings||next;fill();toast('API deleted ✓',true)})
       .catch(function(err){busy(d,false);toast(err.message,false)})}
 });
-$('healthBtn').addEventListener('click',function(){
-  busy($('healthBtn'),true,'Checking...');
-  $('healthList').innerHTML='<p class="explain" style="margin-top:12px">Checking all download routes... please wait.</p>';
-  api('health').then(function(d){
-    busy($('healthBtn'),false);
-    $('healthList').innerHTML=d.checks.map(function(c){
-      return '<div class="item health-item"><span class="'+(c.ok?'dot-ok':'dot-bad')+'"></span><div><strong>'+esc(c.name)+'</strong>'+
-        '<p class="meta">'+(c.ok?'✅ Working':'❌ Not working')+' — '+esc(c.message)+' ('+c.ms+' ms)</p></div></div>';
-    }).join('');
-    var okCount=d.checks.filter(function(c){return c.ok}).length;
-    $('ovApi').textContent='Download API status: '+okCount+' of '+d.checks.length+' routes working.';
-    toast('Check complete: '+okCount+' of '+d.checks.length+' working.',okCount>0);
-  }).catch(function(e){busy($('healthBtn'),false);$('healthList').innerHTML='';toast(e.message,false)});
-});
+$('healthBtn').addEventListener('click',function(){runHealth($('healthBtn'))});
 
 $('backupBtn').addEventListener('click',function(){
   busy($('backupBtn'),true,'Preparing...');

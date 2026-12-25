@@ -2,7 +2,7 @@
 // Our own download API. Tries several public routes per platform and
 // always answers with JSON: {statusCode,title,thumbnail,duration,medias:[...]}
 // or a clean JSON error. Never redirects, never returns HTML.
-import { getSettings, json, bumpStats, fetchJson, fetchWithTimeout } from '../_shared.js';
+import { getSettings, json, bumpStats, fetchJson, fetchWithTimeout, isActiveNow } from '../_shared.js';
 
 const THIRD_PARTY = 'https://fak-media-downloaders.jokerkeep057.workers.dev/dl/?url=';
 const PIPED = ['https://api.piped.private.coffee', 'https://pipedapi.ducks.party'];
@@ -208,7 +208,7 @@ export async function onRequestGet(context){
   }
   let settings;
   try{ settings = await getSettings(env); }catch(e){ settings = null; }
-  if(settings && settings.maintenance && settings.maintenance.on){
+  if(settings && isActiveNow(settings.maintenance)){
     return json({ statusCode:503, message: settings.maintenance.message || 'The site is under maintenance. Please come back soon.', maintenance:true }, 503);
   }
   const platform = detectPlatform(url);

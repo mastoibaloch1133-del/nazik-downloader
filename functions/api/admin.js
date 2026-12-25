@@ -2,7 +2,8 @@
 // Every action needs the correct admin password. Unauthenticated -> 401 JSON.
 import {
   getSettings, saveSettings, getStats, json, checkAdmin, adminConfigured,
-  sha256, fetchJson, todayKey, defaultSettings, sanitizeSettings, safeUrl
+  sha256, fetchJson, todayKey, defaultSettings, sanitizeSettings, safeUrl,
+  logActivity, getActivity, getHealthHistory, saveHealthHistory
 } from '../_shared.js';
 
 const SAMPLES = {
@@ -59,6 +60,11 @@ export async function onRequestPost(context){
       }
       const clean = sanitizeSettings(body.settings);
       const saved = await saveSettings(env, clean);
+      if(saved){
+        const changed = Object.keys(clean).filter(k=>JSON.stringify(clean[k])!==JSON.stringify(settings[k]));
+        await logActivity(env, String(body.note||'').slice(0,120) ||
+          ('Settings saved' + (changed.length ? ': ' + changed.join(', ') : '')));
+      }
       return json({ ok:true, saved, kvReady, settings:clean,
         message: saved ? 'Saved \u2713 It can take up to 1 minute to show on the website.' : 'Could not save: the settings database is not connected yet.' });
     }
@@ -78,12 +84,14 @@ export async function onRequestPost(context){
         settings.posts.unshift(post);
       }
       const saved = await saveSettings(env, settings);
+      if(saved) await logActivity(env, 'Post saved: ' + (post.title || post.text.slice(0,60)));
       return json({ ok:true, saved, posts:settings.posts, message:'Post saved \u2713 It can take up to 1 minute to show on the website.' });
     }
 
     case 'deletePost': {
       settings.posts = (settings.posts||[]).filter(p=>p.id!==body.id);
       const saved = await saveSettings(env, settings);
+      if(saved) await logActivity(env, 'Post deleted');
       return json({ ok:true, saved, posts:settings.posts, message:'Post deleted.' });
     }
 
@@ -93,11 +101,26 @@ export async function onRequestPost(context){
       const top = Object.entries(stats.platforms||{})
         .sort((a,b)=>b[1]-a[1])
         .map(([platform,count])=>({ platform, count }));
+      const dayKey = (offset)=>{ const d=new Date(); d.setUTCDate(d.getUTCDate()-offset); return d.toISOString().slice(0,10); };
+      const last7 = [];
+      for(let i=6;i>=0;i--){ const k=dayKey(i);
+        last7.push({ day:k, visitors:stats.visitors[k]||0, downloads:stats.downloads[k]||0 }); }
+      const hourTotals = {};
+      for(const [k,v] of Object.entries(stats.hours||{})){
+        const h = k.slice(11,13); hourTotals[h]=(hourTotals[h]||0)+v;
+      }
+      let peakHour = null;
+      for(const [h,v] of Object.entries(hourTotals)) if(!peakHour || v>peakHour.count) peakHour={ hour:+h, count:v };
+      const todayPlats = Object.entries((stats.platformsDaily||{})[day]||{})
+        .sort((a,b)=>b[1]-a[1]).map(([platform,count])=>({ platform, count }));
       return json({ ok:true, kvReady, stats:{
         visitorsToday: stats.visitors[day]||0, visitorsTotal: stats.visitorsTotal||0,
         downloadsToday: stats.downloads[day]||0, downloadsTotal: stats.downloadsTotal||0,
+        visitorsYesterday: stats.visitors[dayKey(1)]||0,
+        downloadsYesterday: stats.downloads[dayKey(1)]||0,
+        last7, peakHour, todayPlatforms: todayPlats,
         topPlatforms: top, dailyVisitors: stats.visitors, dailyDownloads: stats.downloads
-      }});
+      }, activity: await getActivity(env), healthHistory: await getHealthHistory(env) });
     }
 
     case 'testApi': {
@@ -118,7 +141,8 @@ export async function onRequestPost(context){
       }
       const checks = await Promise.all(jobs.map(async j =>
         Object.assign({ name:j.name }, await testApiUrl(j.url, j.sample))));
-      return json({ ok:true, checks });
+      await saveHealthHistory(env, checks);
+      return json({ ok:true, checks, healthHistory: await getHealthHistory(env) });
     }
 
     case 'backup':
@@ -131,6 +155,7 @@ export async function onRequestPost(context){
       }
       const clean = sanitizeSettings(incoming);
       const saved = await saveSettings(env, clean);
+      if(saved) await logActivity(env, 'Backup restored');
       return json({ ok:true, saved, settings:clean, message:'Backup restored \u2713 It can take up to 1 minute to show on the website.' });
     }
 
@@ -139,6 +164,7 @@ export async function onRequestPost(context){
       const next = String(body.newPassword||'');
       if(next.length < 6) return json({ ok:false, message:'New password must be at least 6 characters.' }, 400);
       await env.SETTINGS.put('adminPasswordHash', await sha256('gnt-admin:'+next));
+      await logActivity(env, 'Admin password changed');
       return json({ ok:true, message:'Password changed. Use the new password next time you log in.' });
     }
 

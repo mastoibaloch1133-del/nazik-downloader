@@ -3,9 +3,9 @@ export const PLATFORMS = ['youtube','tiktok','instagram','facebook','twitter','p
 
 export function defaultSettings(){
   return {
-    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'fade', template:'classic-center', scene:'gears' },
-    banner:{ on:false, text:'', link:'', design:'classic', animation:'slide-down', scene:'megaphone' },
-    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'zoom', scene:'gift' },
+    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'fade', template:'classic-center', scene:'gears', schedule:{ on:false, start:'', end:'' } },
+    banner:{ on:false, text:'', link:'', design:'classic', animation:'slide-down', scene:'megaphone', schedule:{ on:false, start:'', end:'' } },
+    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'zoom', scene:'gift', schedule:{ on:false, start:'', end:'' } },
     posts:[],
     postDesign:'classic',
     postAnimation:'slide-up',
@@ -73,8 +73,23 @@ export function todayKey(){
   return new Date().toISOString().slice(0,10);
 }
 
+// Is a feature (maintenance/banner/popup) active right now?
+// Schedule ON = auto: active only between start and end (empty end = no end).
+export function isActiveNow(item, now){
+  if(!item) return false;
+  const sch = item.schedule;
+  if(sch && sch.on){
+    const t = (now || new Date()).getTime();
+    const start = sch.start ? new Date(sch.start).getTime() : 0;
+    const end = sch.end ? new Date(sch.end).getTime() : Infinity;
+    if(isNaN(start) || isNaN(end)) return !!item.on;
+    return t >= start && t <= end;
+  }
+  return !!item.on;
+}
+
 export async function getStats(env){
-  const empty = { visitors:{}, visitorsTotal:0, downloads:{}, downloadsTotal:0, platforms:{} };
+  const empty = { visitors:{}, visitorsTotal:0, downloads:{}, downloadsTotal:0, platforms:{}, hours:{}, platformsDaily:{} };
   if(!env || !env.SETTINGS) return empty;
   try{
     const raw = await env.SETTINGS.get('stats', { cacheTtl:30 });
@@ -88,18 +103,58 @@ export async function bumpStats(env, kind, platform){
   try{
     const stats = await getStats(env);
     const day = todayKey();
+    stats.hours = stats.hours || {}; stats.platformsDaily = stats.platformsDaily || {};
+    const hourKey = new Date().toISOString().slice(0,13); // YYYY-MM-DDTHH (UTC)
     if(kind==='visit'){ stats.visitors[day]=(stats.visitors[day]||0)+1; stats.visitorsTotal++; }
     if(kind==='download'){
       stats.downloads[day]=(stats.downloads[day]||0)+1; stats.downloadsTotal++;
-      if(platform) stats.platforms[platform]=(stats.platforms[platform]||0)+1;
+      stats.hours[hourKey]=(stats.hours[hourKey]||0)+1;
+      if(platform){
+        stats.platforms[platform]=(stats.platforms[platform]||0)+1;
+        stats.platformsDaily[day]=stats.platformsDaily[day]||{};
+        stats.platformsDaily[day][platform]=(stats.platformsDaily[day][platform]||0)+1;
+      }
     }
-    // keep only last 60 days of daily counters
-    for(const map of [stats.visitors, stats.downloads]){
+    // keep only last 60 days of daily counters, 14 days of hours
+    for(const map of [stats.visitors, stats.downloads, stats.platformsDaily]){
       const keys = Object.keys(map).sort();
       while(keys.length>60) delete map[keys.shift()];
     }
+    const hkeys = Object.keys(stats.hours).sort();
+    while(hkeys.length>336) delete stats.hours[hkeys.shift()];
     await env.SETTINGS.put('stats', JSON.stringify(stats));
   }catch(e){ /* stats must never break the site */ }
+}
+
+// ---- activity log + API health history (KV, capped) ----
+export async function getActivity(env){
+  if(!env || !env.SETTINGS) return [];
+  try{ const raw = await env.SETTINGS.get('activityLog', { cacheTtl:30 });
+    const list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : [];
+  }catch(e){ return []; }
+}
+export async function logActivity(env, text){
+  if(!env || !env.SETTINGS || !text) return;
+  try{
+    const list = await getActivity(env);
+    list.unshift({ at:new Date().toISOString(), text:String(text).slice(0,200) });
+    await env.SETTINGS.put('activityLog', JSON.stringify(list.slice(0,50)));
+  }catch(e){ /* never break admin actions */ }
+}
+export async function getHealthHistory(env){
+  if(!env || !env.SETTINGS) return [];
+  try{ const raw = await env.SETTINGS.get('healthHistory', { cacheTtl:30 });
+    const list = raw ? JSON.parse(raw) : []; return Array.isArray(list) ? list : [];
+  }catch(e){ return []; }
+}
+export async function saveHealthHistory(env, checks){
+  if(!env || !env.SETTINGS) return;
+  try{
+    const list = await getHealthHistory(env);
+    list.unshift({ at:new Date().toISOString(),
+      checks:(checks||[]).map(c=>({ name:String(c.name||'').slice(0,80), ok:!!c.ok, ms:c.ms|0 })) });
+    await env.SETTINGS.put('healthHistory', JSON.stringify(list.slice(0,20)));
+  }catch(e){}
 }
 
 export async function sha256(text){
@@ -179,6 +234,12 @@ export function safeUrl(v){
 const design = v => DESIGNS.includes(v) ? v : 'classic';
 const animation = (v, fallback) => ANIMATIONS.includes(v) ? v : fallback;
 const scene = (feature, v, fallback) => SCENES[feature].includes(v) ? v : fallback;
+const dateTime = v => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(v,30)) ? str(v,30) : '';
+const schedule = v => {
+  const s = (v && typeof v==='object' && !Array.isArray(v)) ? v : {};
+  const start = dateTime(s.start), end = dateTime(s.end);
+  return { on: s.on===true && !!(start || end), start, end };
+};
 const maintTemplate = (v, oldDesign) => MAINTENANCE_TEMPLATES.includes(v) ? v :
   ({classic:'classic-center',dark:'dark-night',gradient:'gradient-sky',minimal:'minimal',card:'classic-center',neon:'neon-city'}[oldDesign] || 'classic-center');
 
@@ -191,10 +252,10 @@ export function sanitizeSettings(input){
   let m=o('maintenance'), b=o('banner'), pp=o('popup'), site=o('site'), soc=o('social'), th=o('theme'), ad=o('ad'), anim=o('animations'), exp=o('experience');
   d.maintenance={ on:bool(m.on), message:str(m.message,500)||d.maintenance.message,
     until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animation:animation(m.animation,'fade'),
-    template:maintTemplate(m.template,m.design), scene:scene('maintenance',m.scene,'gears') };
-  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'slide-down'), scene:scene('banner',b.scene,'megaphone') };
+    template:maintTemplate(m.template,m.design), scene:scene('maintenance',m.scene,'gears'), schedule:schedule(m.schedule) };
+  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'slide-down'), scene:scene('banner',b.scene,'megaphone'), schedule:schedule(b.schedule) };
   d.popup={ on:bool(pp.on), title:str(pp.title,200), text:str(pp.text,1000), link:safeUrl(pp.link),
-    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'zoom'), scene:scene('popup',pp.scene,'gift') };
+    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'zoom'), scene:scene('popup',pp.scene,'gift'), schedule:schedule(pp.schedule) };
   d.posts=(Array.isArray(s.posts)?s.posts:[]).slice(0,100).map(p=>({
     id:str(p&&p.id,60)||('p'+Math.random().toString(36).slice(2,10)),
     title:str(p&&p.title,200), text:str(p&&p.text,2000), link:safeUrl(p&&p.link),
