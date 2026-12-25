@@ -125,6 +125,57 @@ textarea{min-height:84px;resize:vertical}
 .pv-social.card span,.pv-social.dark span,.pv-social.gradient span,.pv-social.neon span{display:inline-block;align-self:flex-start;padding:7px 15px;border-radius:99px;border:1px solid var(--border);background:var(--surface)}
 .pv-social.dark span{background:#161616;color:#fff}.pv-social.gradient span{background:linear-gradient(90deg,var(--accent),#0ea5e9);color:#fff;border:0}
 .pv-social.minimal span{text-decoration:underline}.pv-social.neon span{background:#0a0a0a;color:#22ff9a;border-color:#22ff9a}
+
+/* animated scene + template pickers */
+.scenes,.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.templates{grid-template-columns:repeat(2,1fr)}
+.scene-opt,.template-opt{border:2px solid var(--border);background:var(--surface2);border-radius:14px;padding:9px 5px 8px;cursor:pointer;text-align:center;font-weight:700;font-size:12.5px;color:var(--text);min-height:92px}
+.scene-opt .scene-thumb{height:54px;display:grid;place-items:center;margin-bottom:5px;overflow:hidden}
+.scene-opt .scene-thumb .gnt-scene{width:52px}
+.scene-opt[data-scene-feature=maintenance] .scene-thumb .gnt-scene{width:78px}
+.scene-opt.selected,.template-opt.selected{border-color:var(--accent);background:rgba(16,163,127,.1)}
+.template-opt{min-height:104px}
+.template-opt .template-thumb{height:62px;border-radius:11px;margin-bottom:7px;display:grid;place-items:center;font-size:25px;border:1px solid var(--border);overflow:hidden;position:relative}
+.template-opt[data-template=classic-center] .template-thumb{background:radial-gradient(circle at 50% 0%,rgba(16,163,127,.25),transparent 60%),#fff}
+.template-opt[data-template=dark-night] .template-thumb{background:radial-gradient(circle at 82% 18%,#fef3c7 0 12px,transparent 13px),linear-gradient(180deg,#050816,#172554);color:#fff}
+.template-opt[data-template=gradient-sky] .template-thumb{background:linear-gradient(145deg,#10a37f,#0ea5e9,#6366f1);color:#fff}
+.template-opt[data-template=construction] .template-thumb{background:repeating-linear-gradient(45deg,#111 0 12px,#facc15 12px 24px);color:#111}
+.template-opt[data-template=construction] .template-thumb span{background:#fff;border:2px solid #111;border-radius:9px;padding:3px 8px}
+.template-opt[data-template=minimal] .template-thumb{background:#fff;color:#111}
+.template-opt[data-template=neon-city] .template-thumb{background:linear-gradient(rgba(34,255,154,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(34,255,154,.16) 1px,transparent 1px),#03110a;background-size:16px 16px;color:#22ff9a;border-color:#22ff9a}
+.template-opt[data-template=sunset] .template-thumb{background:radial-gradient(circle at 50% 88%,#fde68a 0 20px,transparent 21px),linear-gradient(180deg,#312e81,#db2777,#f97316);color:#fff}
+.template-opt[data-template=ocean] .template-thumb{background:radial-gradient(ellipse at 20% 112%,rgba(255,255,255,.8) 0 42px,transparent 43px),linear-gradient(180deg,#075985,#06b6d4);color:#fff}
+.pv-maint-page{border-radius:18px;min-height:350px;display:grid;place-items:center}
+.pv-maint-page .maint-inner{padding:26px 16px}
+.pv-maint-page h1{font-family:'Plus Jakarta Sans';font-size:27px}
+.pv-maint-page .gnt-countdown span{min-width:54px;font-size:16px;padding:8px 5px}
+.pv-note{text-align:center;color:var(--text2);font-size:12.5px;font-weight:700;margin-top:9px}
+.pv-banner{display:flex;align-items:center;justify-content:center;gap:8px}
+.pv-banner .gnt-scene{width:32px}
+.pv-popup .gnt-popup-scene{display:flex;justify-content:center;margin-bottom:6px}
+.pv-post{display:flex;gap:12px;align-items:flex-start}
+.pv-post .gnt-post-scene{width:56px;flex:0 0 auto}
+.pv-post .gnt-post-body{flex:1;min-width:0}
+.pv-ad{position:relative}
+.pv-ad .gnt-ad-scene{position:absolute;top:6px;right:8px;width:52px;z-index:2;pointer-events:none}
+.pv-ad.gnt-ad-shine{overflow:hidden;border-radius:14px}
+.pv-ad.gnt-ad-shine:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.48) 50%,transparent 65%);transform:translateX(-120%);animation:gnt-ad-shine 2.8s ease-in-out infinite}
+@keyframes gnt-ad-shine{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+body.gnt-scenes-off .pv-ad.gnt-ad-shine:after{animation:none;opacity:0}
+.pv-brand .mark{position:relative;overflow:visible}
+.pv-brand .mark .gnt-logo-scene{position:absolute;top:-16px;right:-16px;width:34px;pointer-events:none}
+.pv-social span{display:inline-flex;align-items:center;gap:7px}
+.pv-social .gnt-scene{width:27px}
+.pv-experience{display:grid;gap:12px}
+.pv-loading{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
+.pv-loading .fake-btn{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#fff;border-radius:13px;padding:11px;font-weight:800}
+.pv-loading .fake-btn .gnt-scene{width:34px}
+.pv-progress{height:8px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:12px}
+.pv-progress i{display:block;height:100%;width:68%;background:var(--accent);border-radius:99px}
+.pv-error{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--danger);border-radius:16px;padding:14px}
+.pv-error .gnt-scene{width:62px;flex:0 0 auto}
+.pv-error p{color:var(--text2);font-size:13.5px}
+@media(max-width:420px){.scenes{grid-template-columns:repeat(2,1fr)}.scene-opt[data-scene-feature=maintenance] .scene-thumb .gnt-scene{width:86px}}
 /* design picker */
 .designs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
 .design-opt{border:2px solid var(--border);background:var(--surface2);border-radius:14px;padding:10px 6px 8px;cursor:pointer;text-align:center;font-weight:700;font-size:13px;color:var(--text)}
@@ -235,6 +286,7 @@ input[type=color]{width:100%;height:54px;padding:5px;border:1.5px solid var(--bo
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="/gnt-scenes.js"></script>
 <script>
 (function(){
 'use strict';
@@ -282,6 +334,25 @@ function designPicker(key){
   return '<label>Choose a design</label><div class="designs" data-design-picker="'+key+'">'+
     DESIGNS.map(function(d){return '<button type="button" class="design-opt" data-design="'+d[0]+'"><span class="thumb">Aa</span>'+d[1]+'</button>'}).join('')+'</div>';
 }
+var SCENE_CATALOG=(window.GNTScenes&&window.GNTScenes.scenes)||{};
+var TEMPLATE_CATALOG=(window.GNTScenes&&window.GNTScenes.templates)||[];
+function sceneHtml(feature,scene,size){
+  return (window.GNTScenes&&scene&&scene!=='none')?window.GNTScenes.html(feature,scene,size||'size-md'):'';
+}
+function scenePicker(feature,label){
+  var list=SCENE_CATALOG[feature]||[];
+  return '<label>'+(label||'Choose an animated scene')+'</label><div class="scenes" data-scene-picker="'+feature+'">'+
+    list.map(function(x){
+      return '<button type="button" class="scene-opt" data-scene-feature="'+feature+'" data-scene="'+x[0]+'">'+
+        '<span class="scene-thumb">'+(x[0]==='none'?'<span style="font-size:25px">🚫</span>':sceneHtml(feature,x[0],'size-sm'))+'</span>'+x[2]+'</button>';
+    }).join('')+'</div>';
+}
+function templatePicker(){
+  return '<label>Choose a full maintenance page design</label><div class="templates" data-template-picker="maintenance">'+
+    TEMPLATE_CATALOG.map(function(t){
+      return '<button type="button" class="template-opt" data-template="'+t[0]+'"><span class="template-thumb"><span>'+t[2]+'</span></span>'+t[1]+'</button>';
+    }).join('')+'</div>';
+}
 function card(num,title,explain,badgeId,inner){
   return '<section class="card"><div class="card-head"><div class="num">'+num+'</div><div><h2>'+title+'</h2></div>'+
     (badgeId?'<span class="badge" id="'+badgeId+'">—</span>':'')+'</div><p class="explain">'+explain+'</p>'+inner+'</section>';
@@ -327,24 +398,24 @@ function buildViews(){
       '<div class="editor"><div>'+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
       '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
-      designPicker('maintenance')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
+      templatePicker()+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
       '<div class="editor"><div>'+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
       '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
-      designPicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
+      designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
     card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
       '<div class="editor"><div>'+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
       '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
       '<label for="popupText">Popup text</label><textarea id="popupText"></textarea>'+
       '<label for="popupLink">Button link (optional)</label><input type="url" id="popupLink" placeholder="https://...">'+
       '<label for="popupLinkText">Button text</label><input type="text" id="popupLinkText" placeholder="Open">'+
-      designPicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
+      designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
     card(9,'Site Name & Logo','The name and logo shown at the top of your website.','',
       '<div class="editor"><div>'+
       '<label for="siteName">Site name</label><input type="text" id="siteName">'+
       '<label for="siteLogo">Logo image link (leave empty for the GNT box)</label><input type="url" id="siteLogo" placeholder="https://.../logo.png">'+
-      designPicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+'</div>'+preview('pvSite')+'</div>')+
+      designPicker('site')+scenePicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+'</div>'+preview('pvSite')+'</div>')+
     card(12,'Theme Color','The main color of buttons and highlights on the website. Pick a ready color or your own.','',
       '<div class="editor"><div><label>Ready colors</label><div class="swatches" id="swatches"></div>'+
       '<label for="themeColor">Or pick any color</label><input type="color" id="themeColor" value="#10a37f">'+
@@ -356,12 +427,12 @@ function buildViews(){
       '<label for="socialYoutube">YouTube link</label><input type="url" id="socialYoutube">'+
       '<label for="socialTiktok">TikTok link</label><input type="url" id="socialTiktok">'+
       '<label for="socialInstagram">Instagram link</label><input type="url" id="socialInstagram">'+
-      designPicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+'</div>'+preview('pvSocial')+'</div>')+
+      designPicker('social')+scenePicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+'</div>'+preview('pvSocial')+'</div>')+
     card(11,'Ad Banner','Show your own ad image on the website. Turn OFF to hide it.','badgeAd',
       '<div class="editor"><div>'+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
       '<label for="adImage">Ad image link</label><input type="url" id="adImage" placeholder="https://.../ad.jpg">'+
       '<label for="adLink">Link when ad is clicked</label><input type="url" id="adLink" placeholder="https://...">'+
-      designPicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+'</div>'+preview('pvAd')+'</div>');
+      designPicker('ad')+scenePicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+'</div>'+preview('pvAd')+'</div>');
 
   var content =
     card(5,'Posts / Updates','Write updates here. They appear on the website for your visitors.','',
@@ -369,12 +440,17 @@ function buildViews(){
       '<label for="postTitle">Post title</label><input type="text" id="postTitle" placeholder="Example: Instagram downloads fixed">'+
       '<label for="postText">Post text</label><textarea id="postText"></textarea>'+
       '<label for="postLink">Link (optional)</label><input type="url" id="postLink" placeholder="https://...">'+
-      designPicker('postDesign')+animationPicker('postDesign')+
+      designPicker('postDesign')+scenePicker('post','Choose an animated scene for posts')+animationPicker('postDesign')+
       '<button class="btn big" id="addPostBtn" type="button">Publish Post</button>'+
       '<button class="btn secondary big" type="button" data-save="postDesign">Save Post Design & Animation</button>'+
       '</div>'+preview('pvPost')+'</div><div id="postList"></div>');
 
   var downloads =
+    card('🎬','Download & Error Scenes','Choose the animated scene while a download is working, and the scene visitors see if a link fails.','',
+      '<div class="editor"><div>'+
+      scenePicker('download','Scene while downloading')+
+      scenePicker('error','Scene when a link fails')+
+      saveBtn('experience','Save Download & Error Scenes')+'</div>'+preview('pvExperience')+'</div>')+
     card(6,'Platforms On / Off','If a platform is broken, turn it OFF. Visitors see a clear message for that platform.','',
       '<div id="platformList"></div>'+saveBtn('platforms','Save Platforms'))+
     card(7,'Download API','Your own download API already works. You can add a backup API link here and test it. A bad API never breaks the website.','',
@@ -421,6 +497,8 @@ function showView(id){
 /* ---------- state <-> form ---------- */
 var designState={maintenance:'classic',banner:'classic',popup:'classic',site:'classic',social:'classic',ad:'classic',postDesign:'classic'};
 var animState={maintenance:'fade',banner:'slide-down',popup:'zoom',site:'fade',social:'slide-up',ad:'zoom',postDesign:'slide-up'};
+var sceneState={maintenance:'gears',banner:'megaphone',popup:'gift',site:'orbit',social:'chat-bubbles',ad:'shine',post:'badge-star',download:'gears',error:'robot-sad'};
+var templateState='classic-center';
 function animOf(v,fallback){return ANIM_KEYS.indexOf(v)>=0?v:fallback}
 function pvAnim(key){ // preview animation class, respects global switch
   var on=$('animOn')?$('animOn').checked:true;
@@ -456,6 +534,23 @@ function fill(){
     var key=p.dataset.designPicker;
     p.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[key])});
   });
+  sceneState={
+    maintenance:(S.maintenance&&S.maintenance.scene)||'gears',
+    banner:(S.banner&&S.banner.scene)||'megaphone',
+    popup:(S.popup&&S.popup.scene)||'gift',
+    site:(S.site&&S.site.scene)||'orbit',
+    social:(S.social&&S.social.scene)||'chat-bubbles',
+    ad:(S.ad&&S.ad.scene)||'shine',
+    post:S.postScene||'badge-star',
+    download:(S.experience&&S.experience.downloadScene)||'gears',
+    error:(S.experience&&S.experience.errorScene)||'robot-sad'
+  };
+  templateState=(window.GNTScenes?window.GNTScenes.templateValid(S.maintenance&&S.maintenance.template):'classic-center');
+  document.querySelectorAll('[data-scene-picker]').forEach(function(p){
+    var key=p.dataset.scenePicker;
+    p.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.scene===sceneState[key])});
+  });
+  document.querySelectorAll('.template-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.template===templateState)});
   $('platformList').innerHTML=PLATFORMS.map(function(p){
     return switchRow('plat-'+p,NAMES[p],'ON = downloads allowed');
   }).join('');
@@ -481,16 +576,17 @@ function renderBadges(){
 
 function collectSection(section){
   var out=JSON.parse(JSON.stringify(S));
-  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animation:animState.maintenance};
-  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animation:animState.banner};
-  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animation:animState.popup};
-  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site,animation:animState.site};
+  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animation:animState.maintenance,template:templateState,scene:sceneState.maintenance};
+  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animation:animState.banner,scene:sceneState.banner};
+  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animation:animState.popup,scene:sceneState.popup};
+  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site,animation:animState.site,scene:sceneState.site};
   if(section==='theme')out.theme={accent:$('themeColor').value};
-  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social,animation:animState.social};
-  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad,animation:animState.ad};
+  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social,animation:animState.social,scene:sceneState.social};
+  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad,animation:animState.ad,scene:sceneState.ad};
   if(section==='platforms')PLATFORMS.forEach(function(p){out.platforms[p]=$('plat-'+p).checked});
   if(section==='blockedWords')out.blockedWords=$('blockedWords').value.split('\n').map(function(w){return w.trim()}).filter(Boolean);
-  if(section==='postDesign'){out.postDesign=designState.postDesign;out.postAnimation=animState.postDesign}
+  if(section==='postDesign'){out.postDesign=designState.postDesign;out.postAnimation=animState.postDesign;out.postScene=sceneState.post}
+  if(section==='experience')out.experience={downloadScene:sceneState.download,errorScene:sceneState.error};
   if(section==='animations')out.animations={on:$('animOn').checked,speed:$('animSpeed').value};
   return out;
 }
@@ -529,40 +625,92 @@ function renderPreviews(){
   if(!S)return;
   var accent=$('themeColor')?$('themeColor').value:'#10a37f';
   var speeds={slow:'1.4s',normal:'.7s',fast:'.35s'};
-  document.documentElement.style.setProperty('--anim-dur',speeds[$('animSpeed')?$('animSpeed').value:'normal']||'.7s');
+  var speed=$('animSpeed')?$('animSpeed').value:'normal';
+  document.documentElement.style.setProperty('--anim-dur',speeds[speed]||'.7s');
+  document.documentElement.style.setProperty('--gnt-scene-mult',({slow:'1.65',normal:'1',fast:'.58'})[speed]||'1');
   document.documentElement.style.setProperty('--accent',accent);
+  document.body.classList.toggle('gnt-scenes-off',!!($('animOn')&&!$('animOn').checked));
   document.querySelectorAll('[data-pv-sitename]').forEach(function(el){el.textContent=$('siteName').value.trim()||'GNT Downloader'});
-  var until='';
-  if($('maintUntil').value){var d=new Date($('maintUntil').value);if(!isNaN(d))until='<p style="font-weight:700;margin-top:8px">Expected back: '+esc(d.toLocaleString())+'</p>'}
-  $('pvMaintenance').innerHTML=$('maintOn').checked
-    ? '<div class="pv-maint '+designState.maintenance+pvAnim('maintenance')+'"><div class="ic">🛠️</div><h3>Under Maintenance</h3><p>'+esc($('maintMsg').value||'We are doing some work on the site.')+'</p>'+until+'</div>'
-    : '<div class="pv-empty">Maintenance is OFF.<br>Your website is open normally. Turn it ON to see the maintenance page preview.</div>';
-  $('pvBanner').innerHTML=($('bannerOn').checked&&$('bannerText').value.trim())
-    ? '<div class="pv-banner '+designState.banner+pvAnim('banner')+'">'+esc($('bannerText').value)+'</div><div class="pv-empty">⬇️ Downloader starts here</div>'
-    : '<div class="pv-empty">Banner is OFF or text is empty.</div>';
-  $('pvPopup').innerHTML=($('popupOn').checked&&($('popupTitle').value.trim()||$('popupText').value.trim()))
-    ? '<div class="pv-popup '+designState.popup+'"><div class="box'+pvAnim('popup')+'"><h3>'+esc($('popupTitle').value)+'</h3><p>'+esc($('popupText').value)+'</p>'+
-      (safeUrl($('popupLink').value)?'<span class="go">'+esc($('popupLinkText').value||'Open')+'</span>':'')+'<span class="close">Close</span></div></div>'
-    : '<div class="pv-empty">Popup is OFF or empty.</div>';
+
+  var until='', countdown='';
+  if($('maintUntil').value){
+    var d=new Date($('maintUntil').value);
+    if(!isNaN(d)){
+      until='<p class="until">Expected back: '+esc(d.toLocaleString())+'</p>';
+      var left=Math.max(0,d.getTime()-Date.now());
+      var days=Math.floor(left/86400000);left%=86400000;
+      var hours=Math.floor(left/3600000);left%=3600000;
+      var mins=Math.floor(left/60000), secs=Math.floor((left%60000)/1000);
+      function part(n,label){return '<span>'+String(n).padStart(2,'0')+'<small>'+label+'</small></span>'}
+      countdown='<div class="gnt-countdown">'+(days?part(days,'Days'):'')+part(hours,'Hours')+part(mins,'Minutes')+part(secs,'Seconds')+'</div>';
+    }
+  }
+  $('pvMaintenance').innerHTML=
+    '<div class="gnt-maint-page pv-maint-page template-'+templateState+'"><div class="maint-inner'+pvAnim('maintenance')+'">'+
+    '<div class="maint-brand">'+esc($('siteName').value.trim()||'GNT Downloader')+'</div>'+
+    sceneHtml('maintenance',sceneState.maintenance,'size-lg')+
+    '<h1>Under Maintenance</h1><p class="msg">'+esc($('maintMsg').value||'We are doing some work on the site. Please come back soon.')+'</p>'+
+    until+countdown+'</div></div>'+
+    ($('maintOn').checked?'':'<div class="pv-note">Preview only — maintenance is OFF right now.</div>');
+
+  var bannerText=$('bannerText').value.trim()||'Your announcement will show here';
+  $('pvBanner').innerHTML='<div class="pv-banner '+designState.banner+pvAnim('banner')+'">'+
+    sceneHtml('banner',sceneState.banner,'size-icon')+'<span>'+esc(bannerText)+'</span></div>'+
+    '<div class="pv-empty">⬇️ Downloader starts here</div>'+
+    (($('bannerOn').checked&&$('bannerText').value.trim())?'':'<div class="pv-note">Preview only — banner is OFF or text is empty.</div>');
+
+  var popupTitle=$('popupTitle').value.trim()||'Welcome!';
+  var popupText=$('popupText').value.trim()||'Your popup message will show here.';
+  $('pvPopup').innerHTML='<div class="pv-popup '+designState.popup+'"><div class="box'+pvAnim('popup')+'">'+
+    (sceneState.popup!=='none'?'<div class="gnt-popup-scene">'+sceneHtml('popup',sceneState.popup,'size-md')+'</div>':'')+
+    '<h3>'+esc(popupTitle)+'</h3><p>'+esc(popupText)+'</p>'+
+    (safeUrl($('popupLink').value)?'<span class="go">'+esc($('popupLinkText').value||'Open')+'</span>':'')+
+    '<span class="close">Close</span></div></div>'+
+    (($('popupOn').checked&&($('popupTitle').value.trim()||$('popupText').value.trim()))?'':'<div class="pv-note">Preview only — popup is OFF or empty.</div>');
+
   var logo=safeUrl($('siteLogo').value);
   $('pvSite').innerHTML='<div class="pv-brand'+pvAnim('site')+'"><div class="mark '+designState.site+'">'+
-    (logo?'<img src="'+esc(logo)+'" alt="" onerror="this.parentNode.textContent=\'GNT\'">':'GNT')+'</div><b>'+esc($('siteName').value.trim()||'GNT Downloader')+'</b></div>';
+    (logo?'<img src="'+esc(logo)+'" alt="" onerror="this.parentNode.textContent=\'GNT\'">':'GNT')+
+    (sceneState.site!=='none'?'<span class="gnt-logo-scene">'+sceneHtml('site',sceneState.site,'size-xs')+'</span>':'')+
+    '</div><b>'+esc($('siteName').value.trim()||'GNT Downloader')+'</b></div>';
+
   $('pvTheme').innerHTML='<div style="text-align:center;padding:8px 0"><div style="background:'+esc(accent)+';color:#fff;font-weight:800;padding:14px;border-radius:13px">Download Button</div>'+
     '<p style="margin-top:12px;color:var(--text2)">Links and highlights will use this color: <b style="color:'+esc(accent)+'">'+esc(accent)+'</b></p></div>';
+
   var soc=[['WhatsApp Channel','socialWhatsapp'],['Telegram','socialTelegram'],['YouTube','socialYoutube'],['TikTok','socialTiktok'],['Instagram','socialInstagram']]
     .filter(function(x){return safeUrl($(x[1]).value)});
-  $('pvSocial').innerHTML=soc.length
-    ? '<div class="pv-social '+designState.social+pvAnim('social')+'">'+soc.map(function(x){return '<span>'+x[0]+'</span>'}).join('')+'<span>Email Support</span></div>'
-    : '<div class="pv-empty">No social links yet.</div>';
+  if(!soc.length)soc=[['WhatsApp Channel','socialWhatsapp']];
+  $('pvSocial').innerHTML='<div class="pv-social '+designState.social+pvAnim('social')+'">'+
+    soc.map(function(x){return '<span>'+sceneHtml('social',sceneState.social,'size-icon')+x[0]+'</span>'}).join('')+
+    '<span>Email Support</span></div>';
+
   var adImg=safeUrl($('adImage').value);
-  $('pvAd').innerHTML=($('adOn').checked&&adImg)
-    ? '<div class="pv-ad '+designState.ad+pvAnim('ad')+'"><img src="'+esc(adImg)+'" alt="Ad preview" onerror="this.parentNode.innerHTML=\'<div class=pv-empty>Ad image could not load. Check the image link.</div>\'"></div>'
-    : '<div class="pv-empty">Ad is OFF or image link is empty.</div>';
-  var pt=$('postTitle').value.trim(),px=$('postText').value.trim();
-  $('pvPost').innerHTML=(pt||px)
-    ? '<div class="pv-post '+designState.postDesign+pvAnim('postDesign')+'"><h3>'+esc(pt)+'</h3><p>'+esc(px)+'</p>'+
-      (safeUrl($('postLink').value)?'<p style="margin-top:7px"><a>Open link</a></p>':'')+'</div>'
-    : '<div class="pv-empty">Write a post title or text to see its preview here.</div>';
+  var adInner=adImg
+    ? '<img src="'+esc(adImg)+'" alt="Ad preview" onerror="this.outerHTML=\'<div class=pv-empty>Ad image could not load. Check the image link.</div>\'">'
+    : '<div style="min-height:130px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#fff;font-family:\'Plus Jakarta Sans\';font-size:24px;border-radius:14px">YOUR AD HERE</div>';
+  $('pvAd').innerHTML='<div class="pv-ad '+designState.ad+pvAnim('ad')+(sceneState.ad==='shine'?' gnt-ad-shine':'')+'">'+adInner+
+    (sceneState.ad!=='none'?'<span class="gnt-ad-scene">'+sceneHtml('ad',sceneState.ad,'size-sm')+'</span>':'')+'</div>'+
+    (($('adOn').checked&&adImg)?'':'<div class="pv-note">Preview only — ad is OFF or image link is empty.</div>');
+
+  var pt=$('postTitle').value.trim()||'Latest update';
+  var px=$('postText').value.trim()||'Your post text will show here for visitors.';
+  $('pvPost').innerHTML='<div class="pv-post '+designState.postDesign+pvAnim('postDesign')+'">'+
+    (sceneState.post!=='none'?'<div class="gnt-post-scene">'+sceneHtml('post',sceneState.post,'size-sm')+'</div>':'')+
+    '<div class="gnt-post-body"><h3>'+esc(pt)+'</h3><p>'+esc(px)+'</p>'+
+    (safeUrl($('postLink').value)?'<p style="margin-top:7px"><a>Open link</a></p>':'')+'</div></div>';
+
+  var pvExp=$('pvExperience');
+  if(pvExp){
+    pvExp.innerHTML='<div class="pv-experience">'+
+      '<div class="pv-loading"><div class="fake-btn">'+
+        (sceneState.download!=='none'?sceneHtml('download',sceneState.download,'size-icon'):'<span>⏳</span>')+
+        '<span>Working... 68%</span></div><div class="pv-progress"><i></i></div>'+
+        '<p class="pv-note">While downloading</p></div>'+
+      '<div class="pv-error">'+
+        (sceneState.error!=='none'?sceneHtml('error',sceneState.error,'size-sm'):'<span style="font-size:34px">⚠️</span>')+
+        '<div><strong>Couldn\'t process this link</strong><p>Please check the link and try again.</p></div></div>'+
+      '<p class="pv-note">When a link fails</p></div>';
+  }
 }
 
 /* ---------- posts / apis / stats ---------- */
@@ -627,6 +775,19 @@ document.addEventListener('click',function(e){
     var apicker=ao.closest('[data-anim-picker]');
     animState[apicker.dataset.animPicker]=ao.dataset.anim;
     apicker.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b===ao)});
+    renderPreviews();return;
+  }
+  var so=e.target.closest('.scene-opt');
+  if(so){
+    var spicker=so.closest('[data-scene-picker]');
+    sceneState[spicker.dataset.scenePicker]=so.dataset.scene;
+    spicker.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b===so)});
+    renderPreviews();return;
+  }
+  var to=e.target.closest('.template-opt');
+  if(to){
+    templateState=to.dataset.template;
+    document.querySelectorAll('.template-opt').forEach(function(b){b.classList.toggle('selected',b===to)});
     renderPreviews();return;
   }
   var sw=e.target.closest('.swatch');

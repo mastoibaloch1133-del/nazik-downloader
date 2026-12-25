@@ -1278,6 +1278,39 @@ img{max-width:100%;display:block}
 .gnt-social-gradient a{background:linear-gradient(90deg,var(--accent),#0ea5e9);color:#fff;border:0}
 .gnt-social-minimal a{text-decoration:underline}
 .gnt-social-neon a{background:#0a0a0a;color:#22ff9a;border-color:#22ff9a}
+
+/* animated scenes (admin-controlled) */
+.gnt-banner{display:flex;align-items:center;justify-content:center;gap:10px}
+.gnt-banner .gnt-scene{width:34px}
+.gnt-maint{display:grid;place-items:center;padding:24px}
+.gnt-maint .maint-inner{width:100%}
+.gnt-popup .gnt-popup-scene{display:flex;justify-content:center;margin-bottom:8px}
+.gnt-post{display:flex;gap:16px;align-items:flex-start}
+.gnt-post .gnt-post-scene{flex:0 0 auto;width:64px}
+.gnt-post .gnt-post-body{flex:1;min-width:0}
+.gnt-ad{position:relative}
+.gnt-ad img{display:block}
+.gnt-ad .gnt-ad-scene{position:absolute;top:8px;right:24px;width:58px;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.gnt-ad.gnt-ad-shine{overflow:hidden;border-radius:18px}
+.gnt-ad.gnt-ad-shine:after{content:'';position:absolute;top:0;bottom:0;left:16px;right:16px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.48) 50%,transparent 65%);
+  transform:translateX(-120%);animation:gnt-ad-shine 2.8s ease-in-out infinite}
+@keyframes gnt-ad-shine{0%,35%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
+.brand-mark{position:relative;overflow:visible}
+.brand-mark .gnt-logo-scene{position:absolute;top:-17px;right:-17px;width:36px;pointer-events:none;z-index:2}
+.brand-mark .gnt-logo-scene.scene-site-orbit,.brand-mark .gnt-logo-scene.scene-site-pulse-rings{top:-13px;right:-13px;width:40px}
+.gnt-social-scene-link{display:inline-flex!important;align-items:center;gap:8px}
+.gnt-social-scene-link .gnt-scene{width:28px}
+.progress-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:92px}
+.progress-wrap .gnt-scene{width:42px}
+.progress-bar{width:92px;height:7px;border-radius:99px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+.progress-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+.error-icon.has-scene{width:auto;height:auto;background:transparent}
+.error-icon .gnt-scene{width:72px}
+.dl-btn .gnt-scene{width:30px}
+@media(max-width:560px){.gnt-post{gap:11px}.gnt-post .gnt-post-scene{width:50px}.gnt-maint{padding:14px}.gnt-maint-page .maint-inner{padding:30px 18px}}
+@media(prefers-reduced-motion:reduce){.gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}}
 /* animations (admin-controlled) */
 :root{--gnt-anim-dur:.7s}
 @keyframes gnt-fade{from{opacity:0}to{opacity:1}}
@@ -1615,6 +1648,7 @@ img{max-width:100%;display:block}
 <!-- ============ TOAST ============ -->
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="/gnt-scenes.js"></script>
 <script>
 (function(){
   'use strict';
@@ -1626,6 +1660,7 @@ img{max-width:100%;display:block}
   const STORAGE_KEY = 'gnt_recents_v1';
 
   let currentData = null;
+  let currentSettings = null;
   let toastTimer = null;
 
   /* ---------- THEME ---------- */
@@ -1756,10 +1791,21 @@ img{max-width:100%;display:block}
     const a = ANIMATIONS.includes(v) ? v : fallback;
     return (!a || a === 'none') ? '' : ' gnt-anim-' + a;
   }
+  function sceneHtml(feature, scene, size){
+    return (window.GNTScenes && scene && scene !== 'none') ? window.GNTScenes.html(feature, scene, size || 'size-md') : '';
+  }
+  function maintTemplateOf(m){
+    if(window.GNTScenes) return window.GNTScenes.templateValid(m && m.template);
+    return 'classic-center';
+  }
 
   function applySettings(s){
     if(!s) return;
     try{
+      currentSettings = s;
+      document.body.classList.toggle('gnt-scenes-off', !!(s.animations && s.animations.on === false));
+      document.documentElement.style.setProperty('--gnt-scene-mult',
+        ({ slow:'1.65', normal:'1', fast:'.58' })[s.animations && s.animations.speed] || '1');
       const speeds = { slow:'1.4s', normal:'.7s', fast:'.35s' };
       document.documentElement.style.setProperty('--gnt-anim-dur',
         speeds[s.animations && s.animations.speed] || speeds.normal);
@@ -1783,21 +1829,49 @@ img{max-width:100%;display:block}
           const img = el.querySelector('img');
           if(img) img.onerror = () => { el.textContent = old; };
         }
+        const logoScene = sceneHtml('site', s.site && s.site.scene, 'size-xs');
+        if(logoScene){
+          const badge = document.createElement('span');
+          badge.innerHTML = logoScene;
+          const sceneEl = badge.firstChild;
+          if(sceneEl){ sceneEl.classList.add('gnt-logo-scene'); el.appendChild(sceneEl); }
+        }
       });
       if(s.maintenance && s.maintenance.on){
         let until = '';
+        let untilTime = 0;
         if(s.maintenance.until){
           const d = new Date(s.maintenance.until);
-          if(!isNaN(d)) until = '<p class="until">Expected back: ' + escapeHtml(d.toLocaleString()) + '</p>';
+          if(!isNaN(d)){
+            untilTime = d.getTime();
+            until = '<p class="until">Expected back: ' + escapeHtml(d.toLocaleString()) + '</p>' +
+              '<div class="gnt-countdown" id="gntCountdown" aria-label="Time remaining"></div>';
+          }
         }
         const overlay = document.createElement('div');
-        overlay.className = 'gnt-maint ' + designOf(s.maintenance.design);
+        overlay.className = 'gnt-maint gnt-maint-page template-' + maintTemplateOf(s.maintenance) + ' ' + designOf(s.maintenance.design);
         const maintBoxAnim = animClass(s, s.maintenance.animation, 'fade');
-        overlay.innerHTML = '<div class="box' + maintBoxAnim + '"><div class="icon">🛠️</div>' +
+        overlay.innerHTML = '<div class="maint-inner' + maintBoxAnim + '">' +
+          '<div class="maint-brand">' + escapeHtml((s.site && s.site.name) || 'GNT Downloader') + '</div>' +
+          sceneHtml('maintenance', s.maintenance.scene || 'gears', 'size-xl') +
           '<h1>Under Maintenance</h1>' +
           '<p class="msg">' + escapeHtml(s.maintenance.message || 'We are doing some work on the site. Please come back soon.') + '</p>' + until + '</div>';
         document.body.appendChild(overlay);
         document.body.style.overflow = 'hidden';
+        if(untilTime){
+          const cd = overlay.querySelector('#gntCountdown');
+          const tick = () => {
+            let left = Math.max(0, untilTime - Date.now());
+            const days = Math.floor(left / 86400000); left %= 86400000;
+            const hours = Math.floor(left / 3600000); left %= 3600000;
+            const mins = Math.floor(left / 60000);
+            const secs = Math.floor((left % 60000) / 1000);
+            const part = (n,label) => '<span>' + String(n).padStart(2,'0') + '<small>' + label + '</small></span>';
+            if(cd) cd.innerHTML = (days ? part(days,'Days') : '') + part(hours,'Hours') + part(mins,'Minutes') + part(secs,'Seconds');
+          };
+          tick();
+          setInterval(tick, 1000);
+        }
         return;
       }
       if(s.banner && s.banner.on && s.banner.text){
@@ -1805,15 +1879,16 @@ img{max-width:100%;display:block}
         const bar = document.createElement(link ? 'a' : 'div');
         if(link){ bar.href = link; bar.target = '_blank'; bar.rel = 'noopener'; }
         bar.className = 'gnt-banner ' + designOf(s.banner.design) + animClass(s, s.banner.animation, 'slide-down');
-        bar.textContent = s.banner.text;
+        bar.innerHTML = sceneHtml('banner', s.banner.scene || 'megaphone', 'size-icon') + '<span>' + escapeHtml(s.banner.text) + '</span>';
         document.body.insertBefore(bar, document.body.firstChild);
       }
       if(s.ad && s.ad.on && safeUrl(s.ad.image)){
         const link = safeUrl(s.ad.link);
         const ad = document.createElement(link ? 'a' : 'div');
         if(link){ ad.href = link; ad.target = '_blank'; ad.rel = 'noopener'; }
-        ad.className = 'gnt-ad ' + designOf(s.ad.design) + animClass(s, s.ad.animation, 'zoom');
-        ad.innerHTML = '<img src="' + escapeHtml(safeUrl(s.ad.image)) + '" alt="' + escapeHtml(s.ad.alt || 'Advertisement') + '">';
+        ad.className = 'gnt-ad ' + designOf(s.ad.design) + animClass(s, s.ad.animation, 'zoom') + ((s.ad.scene || 'shine') === 'shine' ? ' gnt-ad-shine' : '');
+        ad.innerHTML = '<img src="' + escapeHtml(safeUrl(s.ad.image)) + '" alt="' + escapeHtml(s.ad.alt || 'Advertisement') + '">' +
+          ((s.ad.scene || 'shine') !== 'none' ? '<span class="gnt-ad-scene">' + sceneHtml('ad', s.ad.scene || 'shine', 'size-sm') + '</span>' : '');
         const img = ad.querySelector('img');
         if(img) img.onerror = () => ad.remove();
         const main = document.querySelector('main');
@@ -1828,10 +1903,12 @@ img{max-width:100%;display:block}
           '<div class="section-eyebrow">Updates</div><h2 class="section-title">Latest updates</h2></div>' +
           s.posts.map(p =>
             '<div class="gnt-post ' + pd + postAnim + '">' +
+            ((s.postScene || 'badge-star') !== 'none' ? '<div class="gnt-post-scene">' + sceneHtml('post', s.postScene || 'badge-star', 'size-sm') + '</div>' : '') +
+            '<div class="gnt-post-body">' +
             (p.title ? '<h3>' + escapeHtml(p.title) + '</h3>' : '') +
             (p.text ? '<p>' + escapeHtml(p.text) + '</p>' : '') +
             (safeUrl(p.link) ? '<p style="margin-top:8px"><a href="' + escapeHtml(safeUrl(p.link)) + '" target="_blank" rel="noopener">Open link</a></p>' : '') +
-            '</div>').join('') + '</div>';
+            '</div></div>').join('') + '</div>';
         const footer = document.querySelector('.footer');
         if(footer) footer.parentNode.insertBefore(sec, footer);
       }
@@ -1848,7 +1925,8 @@ img{max-width:100%;display:block}
             const u = safeUrl(s.social[k]);
             if(u){
               const li = document.createElement('li');
-              li.innerHTML = '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + labels[k] + '</a>';
+              li.innerHTML = '<a class="gnt-social-scene-link" href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' +
+                sceneHtml('social', (s.social && s.social.scene) || 'chat-bubbles', 'size-icon') + '<span>' + labels[k] + '</span></a>';
               list.appendChild(li);
             }
           });
@@ -1860,7 +1938,7 @@ img{max-width:100%;display:block}
         }
       }
       if(s.popup && s.popup.on && (s.popup.title || s.popup.text)){
-        const key = 'gnt_popup_' + [s.popup.title,s.popup.text,s.popup.link,s.popup.design].join('|').length + '_' +
+        const key = 'gnt_popup_' + [s.popup.title,s.popup.text,s.popup.link,s.popup.design,s.popup.scene].join('|').length + '_' +
           [s.popup.title,s.popup.text,s.popup.link].join('|').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
         let seen = false;
         try{ seen = sessionStorage.getItem(key) === '1'; }catch(e){}
@@ -1869,6 +1947,7 @@ img{max-width:100%;display:block}
           wrap.className = 'gnt-popup ' + designOf(s.popup.design);
           const link = safeUrl(s.popup.link);
           wrap.innerHTML = '<div class="box' + animClass(s, s.popup.animation, 'zoom') + '">' +
+            ((s.popup.scene || 'gift') !== 'none' ? '<div class="gnt-popup-scene">' + sceneHtml('popup', s.popup.scene || 'gift', 'size-md') + '</div>' : '') +
             (s.popup.title ? '<h3>' + escapeHtml(s.popup.title) + '</h3>' : '') +
             (s.popup.text ? '<p>' + escapeHtml(s.popup.text) + '</p>' : '') +
             '<div class="btns">' +
@@ -1928,7 +2007,10 @@ img{max-width:100%;display:block}
     mainBtn.disabled = on;
     const span = mainBtn.querySelector('.btn-text');
     if(on){
-      span.innerHTML = '<span class="btn-spinner"></span>';
+      const dlScene = currentSettings && currentSettings.experience ? currentSettings.experience.downloadScene : 'gears';
+      span.innerHTML = (dlScene && dlScene !== 'none' && window.GNTScenes)
+        ? window.GNTScenes.html('download', dlScene, 'size-icon') + '<span>Working...</span>'
+        : '<span class="btn-spinner"></span>';
     }else{
       span.textContent = 'Download';
     }
@@ -2019,10 +2101,13 @@ img{max-width:100%;display:block}
   }
 
   function renderError(msg){
+    const errScene = currentSettings && currentSettings.experience ? currentSettings.experience.errorScene : 'robot-sad';
+    const errSceneHtml = (errScene && errScene !== 'none' && window.GNTScenes)
+      ? window.GNTScenes.html('error', errScene, 'size-sm') : '';
     resultsSection.innerHTML = `
       <div class="container">
         <div class="error-card">
-          <div class="error-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+          <div class="error-icon${errSceneHtml ? ' has-scene' : ''}">${errSceneHtml || '<i class="bi bi-exclamation-triangle-fill"></i>'}</div>
           <div class="error-content">
             <h4>Couldn't process this link</h4>
             <p>${escapeHtml(msg)}</p>
@@ -2053,9 +2138,18 @@ img{max-width:100%;display:block}
     });
   });
 
+  function progressHtml(label, pct){
+    const dlScene = currentSettings && currentSettings.experience ? currentSettings.experience.downloadScene : 'gears';
+    const scene = (dlScene && dlScene !== 'none' && window.GNTScenes)
+      ? window.GNTScenes.html('download', dlScene, 'size-xs') : '';
+    const bar = (typeof pct === 'number')
+      ? `<div class="progress-bar"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>` : '';
+    return `<div class="progress-wrap">${scene}${bar}<div class="progress-text">${label}</div></div>`;
+  }
+
   async function downloadFile(url, filename, idx){
     const action = $(`fmt-action-${idx}`);
-    if(action) action.innerHTML = `<div class="progress-text">Starting…</div>`;
+    if(action) action.innerHTML = progressHtml('Starting…', 0);
 
     try{
       let res = await fetch(PROXY + encodeURIComponent(url)).catch(() => null);
@@ -2073,14 +2167,13 @@ img{max-width:100%;display:block}
         chunks.push(value);
         loaded += value.length;
         if(action){
-          const label = len
-            ? Math.round((loaded / len) * 100) + '%'
-            : (loaded / 1048576).toFixed(1) + ' MB';
-          action.innerHTML = `<div class="progress-text">${label}</div>`;
+          const pct = len ? Math.round((loaded / len) * 100) : null;
+          const label = len ? pct + '%' : (loaded / 1048576).toFixed(1) + ' MB';
+          action.innerHTML = progressHtml(label, pct);
         }
       }
 
-      if(action) action.innerHTML = `<div class="progress-text">Saving…</div>`;
+      if(action) action.innerHTML = progressHtml('Saving…', 100);
 
       const blob = new Blob(chunks);
       const a = document.createElement('a');

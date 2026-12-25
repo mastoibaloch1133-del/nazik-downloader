@@ -3,17 +3,19 @@ export const PLATFORMS = ['youtube','tiktok','instagram','facebook','twitter','p
 
 export function defaultSettings(){
   return {
-    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'fade' },
-    banner:{ on:false, text:'', link:'', design:'classic', animation:'slide-down' },
-    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'zoom' },
+    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'fade', template:'classic-center', scene:'gears' },
+    banner:{ on:false, text:'', link:'', design:'classic', animation:'slide-down', scene:'megaphone' },
+    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'zoom', scene:'gift' },
     posts:[],
     postDesign:'classic',
     postAnimation:'slide-up',
-    site:{ name:'GNT Downloader', logo:'', design:'classic', animation:'fade' },
-    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animation:'slide-up' },
+    postScene:'badge-star',
+    site:{ name:'GNT Downloader', logo:'', design:'classic', animation:'fade', scene:'orbit' },
+    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animation:'slide-up', scene:'chat-bubbles' },
     theme:{ accent:'#10a37f' },
-    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animation:'zoom' },
+    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animation:'zoom', scene:'shine' },
     animations:{ on:true, speed:'normal' },
+    experience:{ downloadScene:'gears', errorScene:'robot-sad' },
     platforms:Object.fromEntries(PLATFORMS.map(p=>[p,true])),
     blockedWords:[],
     customApis:[]
@@ -52,7 +54,8 @@ export async function saveSettings(env, settings){
 export function publicSettings(s){
   return {
     maintenance:s.maintenance, banner:s.banner, popup:s.popup,
-    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimation:s.postAnimation||'slide-up',
+    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimation:s.postAnimation||'slide-up', postScene:s.postScene||'badge-star',
+    experience:s.experience||{ downloadScene:'gears', errorScene:'robot-sad' },
     animations:s.animations||{ on:true, speed:'normal' },
     site:s.site, social:s.social, theme:s.theme, ad:s.ad,
     platforms:s.platforms
@@ -154,6 +157,18 @@ export async function fetchJson(url, options={}, ms=8000){
 export const DESIGNS = ['classic','dark','gradient','minimal','card','neon'];
 export const ANIMATIONS = ['none','fade','slide-up','slide-down','slide-left','slide-right','zoom','bounce','pulse','float','glow','shake','typewriter'];
 export const ANIMATION_SPEEDS = ['slow','normal','fast'];
+export const MAINTENANCE_TEMPLATES = ['classic-center','dark-night','gradient-sky','construction','minimal','neon-city','sunset','ocean'];
+export const SCENES = {
+  maintenance:['gears','worker','crane','rocket','moon','robot','hourglass','cone','wrench','laptop','none'],
+  popup:['gift','bell','rocket','stars','party','heart','chat','none'],
+  banner:['megaphone','lightning','fire','stars','rocket','heart','bell','none'],
+  post:['badge-star','pin','rocket','heart','fire','check','chat','none'],
+  ad:['shine','stars','spotlight','confetti','arrow','tag','none'],
+  site:['orbit','gear','download','sparkle','pulse-rings','rocket','wave','none'],
+  social:['chat-bubbles','hearts','stars','orbit','wave','bell','none'],
+  download:['gears','progress','rocket','download','orbit','worker','wave','hourglass','none'],
+  error:['robot-sad','cone','cloud-rain','magnifier','broken-link','sleeping','gear-stuck','none']
+};
 const str = (v, max=2000) => String(v==null?'':v).trim().slice(0,max);
 const bool = v => v===true;
 export function safeUrl(v){
@@ -163,6 +178,9 @@ export function safeUrl(v){
 }
 const design = v => DESIGNS.includes(v) ? v : 'classic';
 const animation = (v, fallback) => ANIMATIONS.includes(v) ? v : fallback;
+const scene = (feature, v, fallback) => SCENES[feature].includes(v) ? v : fallback;
+const maintTemplate = (v, oldDesign) => MAINTENANCE_TEMPLATES.includes(v) ? v :
+  ({classic:'classic-center',dark:'dark-night',gradient:'gradient-sky',minimal:'minimal',card:'classic-center',neon:'neon-city'}[oldDesign] || 'classic-center');
 
 // Clean any settings object coming from the panel / a backup file.
 // Bad types, javascript: links, empty site name etc. can never be saved.
@@ -170,12 +188,13 @@ export function sanitizeSettings(input){
   const d = defaultSettings();
   const s = (input && typeof input==='object') ? input : {};
   const o = (k)=> (s[k] && typeof s[k]==='object' && !Array.isArray(s[k])) ? s[k] : {};
-  let m=o('maintenance'), b=o('banner'), pp=o('popup'), site=o('site'), soc=o('social'), th=o('theme'), ad=o('ad'), anim=o('animations');
+  let m=o('maintenance'), b=o('banner'), pp=o('popup'), site=o('site'), soc=o('social'), th=o('theme'), ad=o('ad'), anim=o('animations'), exp=o('experience');
   d.maintenance={ on:bool(m.on), message:str(m.message,500)||d.maintenance.message,
-    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animation:animation(m.animation,'fade') };
-  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'slide-down') };
+    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animation:animation(m.animation,'fade'),
+    template:maintTemplate(m.template,m.design), scene:scene('maintenance',m.scene,'gears') };
+  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'slide-down'), scene:scene('banner',b.scene,'megaphone') };
   d.popup={ on:bool(pp.on), title:str(pp.title,200), text:str(pp.text,1000), link:safeUrl(pp.link),
-    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'zoom') };
+    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'zoom'), scene:scene('popup',pp.scene,'gift') };
   d.posts=(Array.isArray(s.posts)?s.posts:[]).slice(0,100).map(p=>({
     id:str(p&&p.id,60)||('p'+Math.random().toString(36).slice(2,10)),
     title:str(p&&p.title,200), text:str(p&&p.text,2000), link:safeUrl(p&&p.link),
@@ -183,13 +202,15 @@ export function sanitizeSettings(input){
   })).filter(p=>p.title||p.text);
   d.postDesign=design(s.postDesign);
   d.postAnimation=animation(s.postAnimation,'slide-up');
-  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design), animation:animation(site.animation,'fade') };
+  d.postScene=scene('post',s.postScene,'badge-star');
+  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design), animation:animation(site.animation,'fade'), scene:scene('site',site.scene,'orbit') };
   d.social={ whatsapp:safeUrl(soc.whatsapp), telegram:safeUrl(soc.telegram), youtube:safeUrl(soc.youtube),
-    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design), animation:animation(soc.animation,'slide-up') };
+    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design), animation:animation(soc.animation,'slide-up'), scene:scene('social',soc.scene,'chat-bubbles') };
   d.theme={ accent:/^#[0-9a-fA-F]{6}$/.test(str(th.accent,10))?str(th.accent,10):'#10a37f' };
   d.ad={ on:bool(ad.on), image:safeUrl(ad.image), link:safeUrl(ad.link),
-    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animation:animation(ad.animation,'zoom') };
+    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animation:animation(ad.animation,'zoom'), scene:scene('ad',ad.scene,'shine') };
   d.animations={ on:anim.on!==false, speed:ANIMATION_SPEEDS.includes(anim.speed)?anim.speed:'normal' };
+  d.experience={ downloadScene:scene('download',exp.downloadScene,'gears'), errorScene:scene('error',exp.errorScene,'robot-sad') };
   const plats=o('platforms');
   for(const p of PLATFORMS) d.platforms[p]=plats[p]!==false;
   d.blockedWords=(Array.isArray(s.blockedWords)?s.blockedWords:[]).map(w=>str(w,200)).filter(Boolean).slice(0,200);
