@@ -5,7 +5,7 @@
 'use strict';
 
 var TEMPLATES=[
-  ['classic-center','Classic Center','🏠'],
+  ['classic-center','Default Plain','○'],
   ['dark-night','Dark Night','🌙'],
   ['gradient-sky','Gradient Sky','🌈'],
   ['construction','Construction Zone','🚧'],
@@ -155,19 +155,21 @@ var CSS = `
 
 /* Full maintenance page templates (public page + admin preview) */
 .gnt-maint-page{position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  background:var(--bg,#f7f7f5);color:var(--text,#111)}
 .gnt-maint.gnt-maint-page{position:fixed;inset:0;z-index:9999;display:flex;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  background:radial-gradient(circle at 50% 0%,rgba(16,163,127,.18),transparent 55%),var(--bg,#f7f7f5);color:var(--text,#111)}
 .gnt-maint-page .maint-inner{position:relative;z-index:2;max-width:620px;width:100%;margin:auto;padding:38px 26px}
 .gnt-maint-page h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.03em}
 .gnt-maint-page .msg{font-size:17px;line-height:1.65;opacity:.82;max-width:520px;margin:0 auto}
 .gnt-maint-page .until{margin-top:16px;font-weight:700}
 .gnt-maint-page .maint-brand{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;opacity:.72}
 .gnt-countdown{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.gnt-countdown span{min-width:70px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.72);color:#10201a;
-  box-shadow:0 8px 24px rgba(0,0,0,.10);font-weight:800;font-size:20px;line-height:1.1}
+.gnt-countdown span{min-width:70px;padding:10px 8px;border-radius:12px;background:#fff;color:#10201a;
+  border:1px solid rgba(15,40,30,.14);font-weight:800;font-size:20px;line-height:1.1}
 .gnt-countdown small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.62;margin-top:3px}
-.gnt-maint-page.template-classic-center .maint-inner{background:rgba(255,255,255,.72);border:1px solid rgba(16,163,127,.18);
-  border-radius:30px;box-shadow:0 24px 70px rgba(15,40,30,.14);backdrop-filter:blur(12px)}
+/* DEFAULT maintenance look: plain original page — site name, message and
+   timer only. No card, no glass, no gradient, no decoration, no animation. */
+.gnt-maint-page.template-classic-center{background:var(--bg,#f7f7f5);color:var(--text,#111)}
+.gnt-maint-page.template-classic-center .maint-inner{background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:32px 22px}
 .gnt-maint-page.template-dark-night{background:
   radial-gradient(circle at 82% 13%,rgba(255,244,190,.95) 0 34px,rgba(255,244,190,.22) 35px 72px,transparent 73px),
   radial-gradient(circle at 12% 20%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 28% 9%,#fff 0 1px,transparent 2px),

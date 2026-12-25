@@ -136,7 +136,7 @@ textarea{min-height:84px;resize:vertical}
 .scene-opt.selected,.template-opt.selected{border-color:var(--accent);background:rgba(16,163,127,.1)}
 .template-opt{min-height:104px}
 .template-opt .template-thumb{height:62px;border-radius:11px;margin-bottom:7px;display:grid;place-items:center;font-size:25px;border:1px solid var(--border);overflow:hidden;position:relative}
-.template-opt[data-template=classic-center] .template-thumb{background:radial-gradient(circle at 50% 0%,rgba(16,163,127,.25),transparent 60%),#fff}
+.template-opt[data-template=classic-center] .template-thumb{background:#fff;color:#5f6f66}
 .template-opt[data-template=dark-night] .template-thumb{background:radial-gradient(circle at 82% 18%,#fef3c7 0 12px,transparent 13px),linear-gradient(180deg,#050816,#172554);color:#fff}
 .template-opt[data-template=gradient-sky] .template-thumb{background:linear-gradient(145deg,#10a37f,#0ea5e9,#6366f1);color:#fff}
 .template-opt[data-template=construction] .template-thumb{background:repeating-linear-gradient(45deg,#111 0 12px,#facc15 12px 24px);color:#111}
@@ -370,6 +370,209 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);
   .mobile-nav .nav-btn.active{background:linear-gradient(120deg,var(--accent),#0b8a6a)}
   .state-chip{font-size:12px;padding:5px 9px}
 }
+
+/* ============================================================
+   PRO ADMIN UI — clean SaaS dashboard system (final layer)
+   One consistent scale: 4/8/12/16/20/24 spacing, 14px radius,
+   neutral surfaces, one accent, subtle borders, no clutter.
+   ============================================================ */
+:root{
+  --bg:#eef1ef;--surface:#ffffff;--surface2:#f6f8f7;--border:#dde4e0;
+  --text:#101613;--text2:#5f6f66;--accent:#0e9f7a;--accent-dark:#0a7a5e;
+  --danger:#d92d20;--success:#12805c;--warn:#b54708;
+  --radius:16px;--shadow:0 1px 2px rgba(16,24,20,.05),0 4px 16px rgba(16,24,20,.05);
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0b0f0d;--surface:#141a17;--surface2:#1a211d;--border:#26302a;
+  --text:#eef4f0;--text2:#9db0a4;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 16px rgba(0,0,0,.35)}}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);font-size:15.5px;overflow-x:hidden}
+::selection{background:rgba(14,159,122,.25)}
+
+/* ---- layout / sidebar / topbar ---- */
+.layout{align-items:stretch}
+.sidebar{width:256px;flex:0 0 256px;background:#0b1511;box-shadow:none;
+  padding:20px 14px 16px;gap:4px}
+.sidebar .brand{padding:2px 10px 18px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand-mark{width:40px;height:40px;border-radius:11px;font-size:14px;letter-spacing:.02em;
+  background:linear-gradient(135deg,#0e9f7a,#0b7a9e);box-shadow:none}
+.brand b{font-size:16px;color:#fff}
+.brand span{font-size:11px;color:#7fa392;letter-spacing:.14em}
+.nav-btn{padding:11px 12px;border-radius:10px;font-size:14.5px;font-weight:600;color:#b9d2c4;gap:11px}
+.nav-btn .ic{width:22px;font-size:16px}
+.nav-btn:hover{background:rgba(255,255,255,.06);transform:none}
+.nav-btn.active{background:#0e9f7a;color:#fff;box-shadow:none}
+.side-foot{font-size:12.5px;color:#7fa392;line-height:1.5;padding:12px 10px 2px;border-top:1px solid rgba(255,255,255,.08)}
+.main{max-width:1040px;padding:28px 28px 100px}
+.topbar{align-items:center;margin-bottom:2px}
+.topbar h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+#logoutBtn{margin-top:0!important;padding:9px 16px;min-height:40px;font-size:14px}
+.sub{font-size:14.5px;margin-bottom:16px}
+.search-wrap{margin-bottom:18px}
+.search-wrap input{padding:13px 16px 13px 44px;border-radius:12px;font-size:15.5px;box-shadow:none}
+.search-results{border-radius:12px;box-shadow:0 16px 40px rgba(16,24,20,.16)}
+.search-results button{padding:12px 15px;font-size:14.5px}
+
+/* ---- cards ---- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow)}
+.card-head{align-items:center;gap:12px;margin-bottom:4px}
+.card-head>div:nth-child(2){min-width:0}
+.num{width:34px;height:34px;border-radius:10px;font-size:14px;background:rgba(14,159,122,.12);
+  color:var(--accent-dark);border:0}
+.card h2{font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+.explain{font-size:14px;line-height:1.55;margin:4px 0 14px;max-width:72ch}
+.badge{font-size:11px;padding:5px 10px;letter-spacing:.06em;white-space:nowrap}
+.state-line{gap:6px;margin:2px 0 10px}
+.state-chip{font-size:12px;padding:5px 10px;background:var(--surface2)}
+.state-chip.hot{background:rgba(14,159,122,.12);border-color:rgba(14,159,122,.35)}
+
+/* ---- forms ---- */
+label{font-size:13.5px;font-weight:600;margin:16px 0 7px;color:var(--text)}
+input[type=text],input[type=url],input[type=password],input[type=datetime-local],textarea,select{
+  padding:12px 14px;border:1px solid var(--border);border-radius:11px;background:var(--surface);
+  font-size:16px;min-height:48px;min-width:0}
+textarea{min-height:80px;line-height:1.55}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(14,159,122,.18)}
+input[type=color]{height:48px;border-radius:11px;padding:4px}
+.switch-row{padding:13px 0;gap:16px}
+.switch-row .name{font-size:15px;font-weight:600}
+.switch-row .hint{font-size:13px;line-height:1.45;margin-top:2px}
+.switch{width:56px;height:32px}
+.switch .track{background:#c9d4cd;box-shadow:none}
+.switch .track:after{width:26px;height:26px;top:3px;left:3px}
+.switch input:checked + .track{background:var(--accent)}
+.switch input:checked + .track:after{left:27px}
+.switch input:focus-visible + .track{box-shadow:0 0 0 3px rgba(14,159,122,.3)}
+
+/* ---- buttons ---- */
+.btn{background:var(--accent);border-radius:11px;padding:12px 20px;min-height:48px;
+  font-weight:700;font-size:15px;box-shadow:none;margin-top:18px}
+.btn:hover{background:var(--accent-dark);box-shadow:none;transform:none}
+.btn:active{transform:scale(.99)}
+.btn.secondary{background:var(--surface);border:1px solid var(--border);color:var(--text);box-shadow:none}
+.btn.secondary:hover{background:var(--surface2)}
+.btn.danger{background:var(--danger);box-shadow:none}
+.btn.reset-btn{background:transparent;border:1px dashed var(--border);color:var(--text2);
+  min-height:44px;font-size:14px;margin-top:10px;box-shadow:none}
+.btn.reset-btn:hover{border-color:var(--danger);color:var(--danger);background:transparent}
+.btn.big{width:100%}
+
+/* ---- editor + preview ---- */
+.editor{grid-template-columns:minmax(0,1fr) 308px;gap:24px}
+.preview-wrap{position:sticky;top:20px}
+.preview-label{font-size:11px;letter-spacing:.12em;text-align:left;margin-bottom:8px}
+.phone{border:1px solid var(--border);border-radius:20px;background:var(--surface2);
+  box-shadow:var(--shadow);min-height:0}
+.phone-bar{padding:10px 14px;font-size:13.5px;background:var(--surface)}
+.phone-body{padding:14px}
+.pv-maint-page{min-height:270px;border-radius:14px}
+.pv-maint-page .maint-inner{padding:24px 16px}
+.pv-maint-page h1{font-size:25px}
+.pv-note{font-size:12px;margin-top:8px}
+.pv-empty{padding:20px 10px}
+
+/* ---- pickers: one clean grid system ---- */
+.designs,.anims,.scenes{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.templates{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:2px}
+.design-opt,.anim-opt,.scene-opt,.template-opt{
+  border:1.5px solid var(--border);background:var(--surface);border-radius:12px;
+  padding:10px 6px 9px;font-size:12.5px;font-weight:600;line-height:1.3;
+  transition:border-color .15s,background .15s;min-height:0}
+.design-opt:hover,.anim-opt:hover,.scene-opt:hover,.template-opt:hover{
+  transform:none;box-shadow:none;border-color:#b9cdc2}
+.design-opt.selected,.anim-opt.selected,.scene-opt.selected,.template-opt.selected{
+  border-color:var(--accent);background:rgba(14,159,122,.08);
+  box-shadow:inset 0 0 0 1px var(--accent)}
+.design-opt .thumb{height:30px;border-radius:8px;margin-bottom:6px}
+.anim-opt .ic{font-size:17px;margin-bottom:3px}
+.scene-opt .scene-thumb{height:46px;margin-bottom:4px}
+.scene-opt .scene-thumb .gnt-scene{width:46px}
+.scene-opt[data-scene-feature=maintenance] .scene-thumb .gnt-scene{width:68px}
+.template-opt .template-thumb{height:54px;border-radius:9px;margin-bottom:6px;font-size:20px}
+.template-opt[data-template=classic-center] .template-thumb{background:#fff;color:#5f6f66}
+.swatches{gap:9px}
+.swatch{width:42px;height:42px}
+.swatch:hover{transform:none}
+
+/* ---- dashboard ---- */
+.stats{gap:12px;margin-bottom:16px}
+.stat{border-radius:16px;padding:18px 12px;box-shadow:var(--shadow)}
+.stat:before{display:none}
+.stat .ic{font-size:20px}
+.stat .num2{font-size:28px}
+.stat .lbl{font-size:12.5px}
+.bar-row{grid-template-columns:96px 1fr 36px;font-size:14px}
+.week{height:118px}
+.week .bars{height:80px}
+.health-score{gap:14px}
+.score-ring{width:76px;height:76px;font-size:21px}
+.quick{gap:9px}
+.quick .btn{margin-top:0}
+.alert-card{border-radius:13px;padding:14px;border-left-width:4px;margin-top:10px}
+.alert-card .aic{font-size:20px}
+.presets{gap:10px}
+.preset{border-radius:14px;padding:15px 10px;min-height:96px;box-shadow:none}
+.preset:hover{transform:none;box-shadow:none}
+.preset .pic{font-size:26px}
+.activity-item{gap:10px;padding:10px 0;font-size:14px}
+.activity-item .when{white-space:normal}
+.item{border-radius:13px;padding:15px}
+.hist-row{font-size:13.5px}
+.theme-opt{border-radius:13px;padding:13px 14px;margin-top:10px}
+
+/* ---- toast / sticky / login ---- */
+.toast{border-radius:13px;font-size:14.5px}
+.sticky-save,.undo-toast{border-radius:14px;background:#0b1511}
+.login-wrap{padding:18px}
+.login-card{border-radius:20px;padding:32px 26px;box-shadow:var(--shadow)}
+.login-card h1{font-size:23px}
+.flash{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- phone: 360–390px first ---- */
+@media(max-width:860px){
+  .main{padding:18px 14px 104px}
+  .topbar h1{font-size:23px}
+  .sub{margin-bottom:12px}
+  .search-wrap{margin-bottom:10px}
+  .mobile-nav{position:sticky;top:8px;z-index:55;display:flex;gap:7px;overflow-x:auto;
+    padding:6px;margin:0 -2px 16px;background:rgba(238,241,239,.92);
+    backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:14px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  @media(prefers-color-scheme:dark){.mobile-nav{background:rgba(11,15,13,.92)}}
+  .mobile-nav::-webkit-scrollbar{display:none}
+  .mobile-nav .nav-btn{flex:0 0 auto;width:auto;padding:10px 14px;border-radius:10px;
+    background:transparent;border:0;color:var(--text2);font-size:14px;box-shadow:none}
+  .mobile-nav .nav-btn.active{background:var(--accent);color:#fff}
+  .editor{grid-template-columns:minmax(0,1fr);gap:18px}
+  .preview-wrap{position:static;order:-1}
+  .phone{border-radius:18px}
+  .pv-maint-page{min-height:240px}
+  .card{padding:18px 16px;border-radius:16px;margin-bottom:14px}
+  .card h2{font-size:16.5px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:15px 8px}
+  .stat .num2{font-size:24px}
+  .quick{grid-template-columns:1fr 1fr}
+  .presets{grid-template-columns:1fr 1fr}
+  .designs,.anims,.scenes{grid-template-columns:repeat(3,1fr)}
+  .templates{grid-template-columns:repeat(2,1fr)}
+  .bar-row{grid-template-columns:84px 1fr 32px}
+  .health-score{align-items:flex-start}
+  .sticky-save,.undo-toast{left:10px;right:10px}
+}
+@media(max-width:380px){
+  .main{padding:16px 11px 104px}
+  .card{padding:16px 13px}
+  .design-opt,.anim-opt,.scene-opt{font-size:11.5px;padding:9px 3px 8px}
+  .scene-opt .scene-thumb{height:42px}
+  .badge{font-size:10.5px;padding:4px 8px}
+  .num{width:31px;height:31px}
+  .quick{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -467,7 +670,7 @@ function scenePicker(feature,label){
     }).join('')+'</div>';
 }
 function templatePicker(){
-  return '<label>Choose a full maintenance page design</label><div class="templates" data-template-picker="maintenance">'+
+  return '<label>Maintenance page design (Default Plain = original, no decoration)</label><div class="templates" data-template-picker="maintenance">'+
     TEMPLATE_CATALOG.map(function(t){
       return '<button type="button" class="template-opt" data-template="'+t[0]+'"><span class="template-thumb"><span>'+t[2]+'</span></span>'+t[1]+'</button>';
     }).join('')+'</div>';
@@ -477,7 +680,7 @@ function card(num,title,explain,badgeId,inner){
     (badgeId?'<span class="badge" id="'+badgeId+'">—</span>':'')+'</div><p class="explain">'+explain+'</p>'+inner+'</section>';
 }
 function preview(id){
-  return '<div class="preview-wrap"><div class="preview-label">👀 Live preview — how it looks on your website</div>'+
+  return '<div class="preview-wrap"><div class="preview-label">Live preview</div>'+
     '<div class="phone"><div class="phone-bar"><span class="dot"></span><span data-pv-sitename>GNT Downloader</span></div>'+
     '<div class="phone-body" id="'+id+'"></div></div></div>';
 }
@@ -531,13 +734,13 @@ function buildViews(){
       '<button class="btn" id="presetSave" type="button" disabled>Save Theme</button>'+
       '<button class="btn secondary" id="presetUndo" type="button" disabled>↩ Undo</button></div>'+
       '<p class="explain" id="presetNote" style="margin-top:10px">Tap a theme to preview it in the cards below. Nothing changes on the website until you tap Save Theme. Maintenance, platforms, APIs and blocked words are never changed by a theme.</p>')+
-    card('✨','Animations On / Off','This is the MASTER switch: it controls animations and scene decorations for EVERYTHING below. Each thing also has its own animation and scene choice in its own card — normal/default for every thing is No Animation + No Scene, so nothing moves or shows until you pick it yourself.','badgeAnim',
+    card('✨','Animations On / Off','Default is OFF — no animation anywhere, exactly like the original website. Turn it ON only if you pick an animation or scene yourself in a card below.','badgeAnim',
       stateLine('animations')+
-      switchRow('animOn','Animations (master switch)','ON = the animation/scene you picked in each card shows. OFF = clean normal look everywhere, no animations and no scene decorations (your choices stay saved).')+
+      switchRow('animOn','Animations (master switch)','Default OFF = clean original look, nothing moves. ON = only the animation/scene you picked yourself in each card shows.')+
       '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
       '<option value="slow">🐢 Slow</option><option value="normal">🚶 Normal</option><option value="fast">⚡ Fast</option></select>'+
       saveBtn('animations','Save Animation Settings')+resetBtn('animations','Reset Animations to Normal'))+
-    card(2,'Maintenance Mode','Turn ON to close the website. Visitors see a maintenance page instead of the downloader.','badgeMaint',
+    card(2,'Maintenance Mode','Turn ON to close the website. Default look is plain and original: site name, your message and the timer only — no animation, no scene, no fancy design, until you pick one yourself below.','badgeMaint',
       '<div class="editor"><div>'+stateLine('maintenance')+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
       '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
@@ -683,8 +886,8 @@ function fill(){
   if(/^#[0-9a-fA-F]{6}$/.test(S.theme.accent||''))$('themeColor').value=S.theme.accent;
   designState={maintenance:S.maintenance.design||'classic',banner:S.banner.design||'classic',popup:S.popup.design||'classic',
     site:S.site.design||'classic',social:S.social.design||'classic',ad:S.ad.design||'classic',postDesign:S.postDesign||'classic'};
-  var ga=S.animations||{on:true,speed:'normal'};
-  $('animOn').checked=ga.on!==false;
+  var ga=S.animations||{on:false,speed:'normal'};
+  $('animOn').checked=ga.on===true;
   $('animSpeed').value=['slow','normal','fast'].indexOf(ga.speed)>=0?ga.speed:'normal';
   animState={maintenance:animOf(S.maintenance.animation,'none'),banner:animOf(S.banner.animation,'none'),
     popup:animOf(S.popup.animation,'none'),site:animOf(S.site.animation,'none'),social:animOf(S.social.animation,'none'),
@@ -733,7 +936,7 @@ function renderBadges(){
   set('badgeBanner',S.banner.on,'● ON','● OFF');
   set('badgePopup',S.popup.on,'● ON','● OFF');
   set('badgeAd',S.ad.on,'● ON','● OFF');
-  set('badgeAnim',!S.animations||S.animations.on!==false,'● ON','● OFF');
+  set('badgeAnim',!!(S.animations&&S.animations.on===true),'● ON','● OFF');
   var site=$('ovSite');if(site)site.textContent=S.maintenance.on?'Closed 🔴':'Open 🟢';
 }
 
@@ -879,7 +1082,8 @@ function renderStateLines(){
   set('animations',chip('Master switch',masterOn?'ON':'OFF',!masterOn)+
     chip('Speed',($('animSpeed')?$('animSpeed').value:'normal'))+
     chip('Controls','ALL cards below'));
-  set('maintenance',chip('Maintenance',$('maintOn')&&$('maintOn').checked?'ON (closed)':'OFF (open)',$('maintOn')&&$('maintOn').checked)+look('maintenance','maintenance','maintenance'));
+  var tplName=(TEMPLATE_CATALOG.find(function(t){return t[0]===templateState})||[])[1]||templateState;
+  set('maintenance',chip('Maintenance',$('maintOn')&&$('maintOn').checked?'ON (closed)':'OFF (open)',$('maintOn')&&$('maintOn').checked)+chip('Page design',tplName,templateState!=='classic-center')+look('maintenance','maintenance','maintenance'));
   set('banner',chip('Banner',$('bannerOn')&&$('bannerOn').checked?'ON':'OFF',$('bannerOn')&&$('bannerOn').checked)+look('banner','banner','banner'));
   set('popup',chip('Popup',$('popupOn')&&$('popupOn').checked?'ON':'OFF',$('popupOn')&&$('popupOn').checked)+look('popup','popup','popup'));
   set('site',look('site','site','site'));
@@ -939,6 +1143,8 @@ function renderPreviews(){
     sceneHtml('maintenance',sceneState.maintenance,'size-lg')+
     '<h1>Under Maintenance</h1><p class="msg">'+esc($('maintMsg').value||'We are doing some work on the site. Please come back soon.')+'</p>'+
     until+countdown+'</div></div>'+
+    ((templateState==='classic-center'&&sceneState.maintenance==='none'&&animState.maintenance==='none')
+      ?'<div class="pv-note">Default plain look — no animation, no scene.</div>':'')+
     ($('maintOn').checked?'':'<div class="pv-note">Preview only — maintenance is OFF right now.</div>');
 
   var bannerText=$('bannerText').value.trim()||'Your announcement will show here';
@@ -1285,7 +1491,7 @@ function savePreset(){
     else merged[sec]=part[sec];
   });
   /* master switch + maintenance + experience are never part of a theme */
-  merged.animations=JSON.parse(JSON.stringify(S.animations||{on:true,speed:'normal'}));
+  merged.animations=JSON.parse(JSON.stringify(S.animations||{on:false,speed:'normal'}));
   merged.maintenance=JSON.parse(JSON.stringify(S.maintenance));
   merged.experience=JSON.parse(JSON.stringify(S.experience||{downloadScene:'none',errorScene:'none'}));
   var pr=PRESETS.find(function(x){return x.id===activePreset});
@@ -1331,7 +1537,7 @@ var RESET_INFO={
   social:{name:'Social Links',resets:'design, animated scene and animation',stays:'all your social links'},
   ad:{name:'Ad Banner',resets:'design, animated scene and animation',stays:'ad image, link and ON/OFF switch'},
   postDesign:{name:'Posts',resets:'post design, animated scene and animation',stays:'all your posts'},
-  animations:{name:'Animations master switch',resets:'master switch ON and speed back to Normal (nothing moves by itself — each card is still No Animation / No Scene until you pick)',stays:'the animation and scene chosen in each card'},
+  animations:{name:'Animations master switch',resets:'master switch OFF and speed back to Normal — default means no animation anywhere',stays:'the animation and scene chosen in each card'},
   experience:{name:'Download & Error Scenes',resets:'both scenes to No Scene (plain spinner + plain warning icon)',stays:'everything else'}
 };
 function collectDesignMerged(){
@@ -1459,6 +1665,12 @@ $('stickySaveBtn').addEventListener('click',function(){
   sections.forEach(function(sec){chain=chain.then(function(){return saveSection(sec,null)})});
   chain.then(function(){busy($('stickySaveBtn'),false);updateSticky();loadStats()});
 });
+
+function ensureAnimationsOn(){
+  var box=$('animOn');
+  if(box&&!box.checked){box.checked=true;dirtySections.add('animations');updateSticky();
+    toast('Animations master switch turned ON so your pick shows. Save to apply.',true)}
+}
 document.addEventListener('click',function(e){
   var go=e.target.closest('[data-goto-view]');
   if(go){var sr=$('searchResults');if(sr)sr.classList.add('hidden');goTo(go.dataset.gotoView,go.dataset.gotoCard);return}
@@ -1484,14 +1696,14 @@ document.addEventListener('click',function(e){
   var ao=e.target.closest('.anim-opt');
   if(ao){
     var apicker=ao.closest('[data-anim-picker]');
-    animState[apicker.dataset.animPicker]=ao.dataset.anim;
+    animState[apicker.dataset.animPicker]=ao.dataset.anim;if(ao.dataset.anim!=='none')ensureAnimationsOn();
     apicker.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b===ao)});
     renderPreviews();return;
   }
   var so=e.target.closest('.scene-opt');
   if(so){
     var spicker=so.closest('[data-scene-picker]');
-    sceneState[spicker.dataset.scenePicker]=so.dataset.scene;
+    sceneState[spicker.dataset.scenePicker]=so.dataset.scene;if(so.dataset.scene!=='none')ensureAnimationsOn();
     spicker.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b===so)});
     renderPreviews();return;
   }

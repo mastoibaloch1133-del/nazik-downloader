@@ -1,11 +1,11 @@
 // Shared helpers for GNT Downloader Pages Functions.
 export const PLATFORMS = ['youtube','tiktok','instagram','facebook','twitter','pinterest','threads','snapchat','reddit','dailymotion','vimeo','spotify','soundcloud','other'];
 
-// NORMAL / DEFAULT = clean original website: classic design, NO animated
-// scene decorations and NO per-feature animation anywhere. Decorations only
-// appear when the owner picks them himself in that feature's own card.
-// (animations.on stays true as the master switch, but with every feature's
-// animation/scene = 'none' nothing moves and nothing extra is shown.)
+// NORMAL / DEFAULT = clean original website: classic design, animations
+// master switch OFF, NO animated scene decorations and NO per-feature
+// animation anywhere. Maintenance default is the plain original page
+// (site name + message + timer only). Decorations only appear when the
+// owner picks them himself in that feature's own card.
 export function defaultSettings(){
   return {
     maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'none', template:'classic-center', scene:'none', schedule:{ on:false, start:'', end:'' } },
@@ -19,7 +19,7 @@ export function defaultSettings(){
     social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animation:'none', scene:'none' },
     theme:{ accent:'#10a37f' },
     ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animation:'none', scene:'none' },
-    animations:{ on:true, speed:'normal' },
+    animations:{ on:false, speed:'normal' },
     experience:{ downloadScene:'none', errorScene:'none' },
     platforms:Object.fromEntries(PLATFORMS.map(p=>[p,true])),
     blockedWords:[],
@@ -61,7 +61,7 @@ export function publicSettings(s){
     maintenance:s.maintenance, banner:s.banner, popup:s.popup,
     posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimation:s.postAnimation||'none', postScene:s.postScene||'none',
     experience:s.experience||{ downloadScene:'none', errorScene:'none' },
-    animations:s.animations||{ on:true, speed:'normal' },
+    animations:s.animations||{ on:false, speed:'normal' },
     site:s.site, social:s.social, theme:s.theme, ad:s.ad,
     platforms:s.platforms
   };
@@ -275,7 +275,7 @@ export function sanitizeSettings(input){
   d.theme={ accent:/^#[0-9a-fA-F]{6}$/.test(str(th.accent,10))?str(th.accent,10):'#10a37f' };
   d.ad={ on:bool(ad.on), image:safeUrl(ad.image), link:safeUrl(ad.link),
     alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animation:animation(ad.animation,'none'), scene:scene('ad',ad.scene,'none') };
-  d.animations={ on:anim.on!==false, speed:ANIMATION_SPEEDS.includes(anim.speed)?anim.speed:'normal' };
+  d.animations={ on:anim.on===true, speed:ANIMATION_SPEEDS.includes(anim.speed)?anim.speed:'normal' };
   d.experience={ downloadScene:scene('download',exp.downloadScene,'none'), errorScene:scene('error',exp.errorScene,'none') };
   const plats=o('platforms');
   for(const p of PLATFORMS) d.platforms[p]=plats[p]!==false;

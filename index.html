@@ -1798,12 +1798,12 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
   function designOf(v){ return ['classic','dark','gradient','minimal','card','neon'].includes(v) ? v : 'classic'; }
   const ANIMATIONS = ['none','fade','slide-up','slide-down','slide-left','slide-right','zoom','bounce','pulse','float','glow','shake','typewriter'];
   function animClass(s, v, fallback){
-    if(s && s.animations && s.animations.on === false) return '';
+    if(!s || !s.animations || s.animations.on !== true) return '';
     const a = ANIMATIONS.includes(v) ? v : fallback;
     return (!a || a === 'none') ? '' : ' gnt-anim-' + a;
   }
   function animationsOff(){
-    return !!(currentSettings && currentSettings.animations && currentSettings.animations.on === false);
+    return !(currentSettings && currentSettings.animations && currentSettings.animations.on === true);
   }
   function sceneHtml(feature, scene, size){
     /* Animations OFF: no scene decoration at all (clean normal look).
@@ -1832,7 +1832,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
     if(!s) return;
     try{
       currentSettings = s;
-      document.body.classList.toggle('gnt-scenes-off', !!(s.animations && s.animations.on === false));
+      document.body.classList.toggle('gnt-scenes-off', !(s.animations && s.animations.on === true));
       document.documentElement.style.setProperty('--gnt-scene-mult',
         ({ slow:'1.65', normal:'1', fast:'.58' })[s.animations && s.animations.speed] || '1');
       const speeds = { slow:'1.4s', normal:'.7s', fast:'.35s' };
