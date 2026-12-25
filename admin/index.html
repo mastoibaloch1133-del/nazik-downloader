@@ -135,6 +135,37 @@ textarea{min-height:84px;resize:vertical}
 .design-opt[data-design=card] .thumb{box-shadow:var(--shadow);border-left:5px solid var(--accent)}
 .design-opt[data-design=neon] .thumb{background:#050505;color:#22ff9a;border:1.5px solid #22ff9a}
 .design-opt.selected{border-color:var(--accent);background:rgba(16,163,127,.1)}
+.anims{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.anim-opt{border:2px solid var(--border);background:var(--surface2);border-radius:14px;padding:11px 5px 9px;cursor:pointer;text-align:center;font-weight:700;font-size:13px;color:var(--text)}
+.anim-opt .ic{display:block;font-size:19px;margin-bottom:4px}
+.anim-opt.selected{border-color:var(--accent);background:rgba(16,163,127,.1)}
+/* animations (admin-controlled) */
+:root{--anim-dur:.7s}
+@keyframes gnt-fade{from{opacity:0}to{opacity:1}}
+@keyframes gnt-slide-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes gnt-slide-down{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
+@keyframes gnt-slide-left{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes gnt-slide-right{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+@keyframes gnt-zoom{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes gnt-bounce{0%{opacity:0;transform:translateY(36px)}55%{opacity:1;transform:translateY(-10px)}75%{transform:translateY(5px)}100%{opacity:1;transform:none}}
+@keyframes gnt-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes gnt-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes gnt-glow{0%,100%{box-shadow:0 0 0 rgba(16,163,127,0)}50%{box-shadow:0 0 26px rgba(16,163,127,.65)}}
+@keyframes gnt-shake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes gnt-typewriter{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.anim-fade{animation:gnt-fade var(--anim-dur) ease both}
+.anim-slide-up{animation:gnt-slide-up var(--anim-dur) ease both}
+.anim-slide-down{animation:gnt-slide-down var(--anim-dur) ease both}
+.anim-slide-left{animation:gnt-slide-left var(--anim-dur) ease both}
+.anim-slide-right{animation:gnt-slide-right var(--anim-dur) ease both}
+.anim-zoom{animation:gnt-zoom var(--anim-dur) ease both}
+.anim-bounce{animation:gnt-bounce var(--anim-dur) ease both}
+.anim-pulse{animation:gnt-pulse calc(var(--anim-dur)*2.2) ease-in-out infinite}
+.anim-float{animation:gnt-float calc(var(--anim-dur)*2.2) ease-in-out infinite}
+.anim-glow{animation:gnt-glow calc(var(--anim-dur)*2.2) ease-in-out infinite}
+.anim-shake{animation:gnt-shake var(--anim-dur) ease both}
+.anim-typewriter{animation:gnt-typewriter calc(var(--anim-dur)*2) steps(28,end) both}
+@media(prefers-reduced-motion:reduce){[class*='anim-']{animation:none!important}}
 .swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .swatch{width:46px;height:46px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--border);cursor:pointer}
 .swatch.selected{box-shadow:0 0 0 3px var(--accent)}
@@ -211,6 +242,10 @@ var $=function(id){return document.getElementById(id)};
 var PLATFORMS=['youtube','tiktok','instagram','facebook','twitter','pinterest','threads','snapchat','reddit','dailymotion','vimeo','spotify','soundcloud','other'];
 var NAMES={youtube:'YouTube',tiktok:'TikTok',instagram:'Instagram',facebook:'Facebook',twitter:'Twitter / X',pinterest:'Pinterest',threads:'Threads',snapchat:'Snapchat',reddit:'Reddit',dailymotion:'Dailymotion',vimeo:'Vimeo',spotify:'Spotify',soundcloud:'SoundCloud',other:'Other sites'};
 var DESIGNS=[['classic','Classic'],['dark','Dark'],['gradient','Gradient'],['minimal','Minimal'],['card','Card'],['neon','Neon']];
+var ANIMATIONS=[['none','🚫','No Animation'],['fade','🌫️','Fade'],['slide-up','⬆️','Slide Up'],['slide-down','⬇️','Slide Down'],
+ ['slide-left','⬅️','Slide Left'],['slide-right','➡️','Slide Right'],['zoom','🔍','Zoom / Pop'],['bounce','🏀','Bounce'],
+ ['pulse','💓','Pulse'],['float','🎈','Float'],['glow','✨','Glow'],['shake','📳','Shake'],['typewriter','⌨️','Typewriter']];
+var ANIM_KEYS=ANIMATIONS.map(function(a){return a[0]});
 var VIEWS=[
  {id:'dashboard',icon:'🏠',title:'Dashboard',sub:'Your website at a glance.'},
  {id:'look',icon:'🎨',title:'Website Look',sub:'Maintenance, banner, popup, name, color and more — with live preview.'},
@@ -239,6 +274,10 @@ function api(action,extra){
   })});
 }
 
+function animationPicker(key){
+  return '<label>Choose an animation (tap one to replay the preview)</label><div class="anims" data-anim-picker="'+key+'">'+
+    ANIMATIONS.map(function(a){return '<button type="button" class="anim-opt" data-anim="'+a[0]+'"><span class="ic">'+a[1]+'</span>'+a[2]+'</button>'}).join('')+'</div>';
+}
 function designPicker(key){
   return '<label>Choose a design</label><div class="designs" data-design-picker="'+key+'">'+
     DESIGNS.map(function(d){return '<button type="button" class="design-opt" data-design="'+d[0]+'"><span class="thumb">Aa</span>'+d[1]+'</button>'}).join('')+'</div>';
@@ -279,28 +318,33 @@ function buildViews(){
       '<label>Top downloads by platform</label><div id="topList"><p class="explain">No downloads counted yet.</p></div>');
 
   var look =
+    card('✨','Animations On / Off','One switch for every animation on the website. Each thing below also has its own animation choice.','badgeAnim',
+      switchRow('animOn','Animations','ON = animations play on the website. OFF = everything stays still.')+
+      '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
+      '<option value="slow">🐢 Slow</option><option value="normal">🚶 Normal</option><option value="fast">⚡ Fast</option></select>'+
+      saveBtn('animations','Save Animation Settings'))+
     card(2,'Maintenance Mode','Turn ON to close the website. Visitors see a maintenance page instead of the downloader.','badgeMaint',
       '<div class="editor"><div>'+switchRow('maintOn','Maintenance mode','ON = website closed for visitors. This panel stays open.')+
       '<label for="maintMsg">Message visitors will see</label><textarea id="maintMsg"></textarea>'+
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
-      designPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
+      designPicker('maintenance')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
       '<div class="editor"><div>'+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
       '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
-      designPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
+      designPicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+'</div>'+preview('pvBanner')+'</div>')+
     card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
       '<div class="editor"><div>'+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
       '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
       '<label for="popupText">Popup text</label><textarea id="popupText"></textarea>'+
       '<label for="popupLink">Button link (optional)</label><input type="url" id="popupLink" placeholder="https://...">'+
       '<label for="popupLinkText">Button text</label><input type="text" id="popupLinkText" placeholder="Open">'+
-      designPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
+      designPicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+'</div>'+preview('pvPopup')+'</div>')+
     card(9,'Site Name & Logo','The name and logo shown at the top of your website.','',
       '<div class="editor"><div>'+
       '<label for="siteName">Site name</label><input type="text" id="siteName">'+
       '<label for="siteLogo">Logo image link (leave empty for the GNT box)</label><input type="url" id="siteLogo" placeholder="https://.../logo.png">'+
-      designPicker('site')+saveBtn('site','Save Name & Logo')+'</div>'+preview('pvSite')+'</div>')+
+      designPicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+'</div>'+preview('pvSite')+'</div>')+
     card(12,'Theme Color','The main color of buttons and highlights on the website. Pick a ready color or your own.','',
       '<div class="editor"><div><label>Ready colors</label><div class="swatches" id="swatches"></div>'+
       '<label for="themeColor">Or pick any color</label><input type="color" id="themeColor" value="#10a37f">'+
@@ -312,12 +356,12 @@ function buildViews(){
       '<label for="socialYoutube">YouTube link</label><input type="url" id="socialYoutube">'+
       '<label for="socialTiktok">TikTok link</label><input type="url" id="socialTiktok">'+
       '<label for="socialInstagram">Instagram link</label><input type="url" id="socialInstagram">'+
-      designPicker('social')+saveBtn('social','Save Social Links')+'</div>'+preview('pvSocial')+'</div>')+
+      designPicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+'</div>'+preview('pvSocial')+'</div>')+
     card(11,'Ad Banner','Show your own ad image on the website. Turn OFF to hide it.','badgeAd',
       '<div class="editor"><div>'+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
       '<label for="adImage">Ad image link</label><input type="url" id="adImage" placeholder="https://.../ad.jpg">'+
       '<label for="adLink">Link when ad is clicked</label><input type="url" id="adLink" placeholder="https://...">'+
-      designPicker('ad')+saveBtn('ad','Save Ad Banner')+'</div>'+preview('pvAd')+'</div>');
+      designPicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+'</div>'+preview('pvAd')+'</div>');
 
   var content =
     card(5,'Posts / Updates','Write updates here. They appear on the website for your visitors.','',
@@ -325,9 +369,9 @@ function buildViews(){
       '<label for="postTitle">Post title</label><input type="text" id="postTitle" placeholder="Example: Instagram downloads fixed">'+
       '<label for="postText">Post text</label><textarea id="postText"></textarea>'+
       '<label for="postLink">Link (optional)</label><input type="url" id="postLink" placeholder="https://...">'+
-      designPicker('postDesign')+
+      designPicker('postDesign')+animationPicker('postDesign')+
       '<button class="btn big" id="addPostBtn" type="button">Publish Post</button>'+
-      '<button class="btn secondary big" type="button" data-save="postDesign">Save Post Design Only</button>'+
+      '<button class="btn secondary big" type="button" data-save="postDesign">Save Post Design & Animation</button>'+
       '</div>'+preview('pvPost')+'</div><div id="postList"></div>');
 
   var downloads =
@@ -376,6 +420,13 @@ function showView(id){
 
 /* ---------- state <-> form ---------- */
 var designState={maintenance:'classic',banner:'classic',popup:'classic',site:'classic',social:'classic',ad:'classic',postDesign:'classic'};
+var animState={maintenance:'fade',banner:'slide-down',popup:'zoom',site:'fade',social:'slide-up',ad:'zoom',postDesign:'slide-up'};
+function animOf(v,fallback){return ANIM_KEYS.indexOf(v)>=0?v:fallback}
+function pvAnim(key){ // preview animation class, respects global switch
+  var on=$('animOn')?$('animOn').checked:true;
+  if(!on||!animState[key]||animState[key]==='none')return '';
+  return ' anim-'+animState[key];
+}
 var PRESET_COLORS=['#10a37f','#2563eb','#7c3aed','#e11d48','#ea580c','#0891b2','#16a34a','#111111'];
 
 function fill(){
@@ -391,6 +442,16 @@ function fill(){
   if(/^#[0-9a-fA-F]{6}$/.test(S.theme.accent||''))$('themeColor').value=S.theme.accent;
   designState={maintenance:S.maintenance.design||'classic',banner:S.banner.design||'classic',popup:S.popup.design||'classic',
     site:S.site.design||'classic',social:S.social.design||'classic',ad:S.ad.design||'classic',postDesign:S.postDesign||'classic'};
+  var ga=S.animations||{on:true,speed:'normal'};
+  $('animOn').checked=ga.on!==false;
+  $('animSpeed').value=['slow','normal','fast'].indexOf(ga.speed)>=0?ga.speed:'normal';
+  animState={maintenance:animOf(S.maintenance.animation,'fade'),banner:animOf(S.banner.animation,'slide-down'),
+    popup:animOf(S.popup.animation,'zoom'),site:animOf(S.site.animation,'fade'),social:animOf(S.social.animation,'slide-up'),
+    ad:animOf(S.ad.animation,'zoom'),postDesign:animOf(S.postAnimation,'slide-up')};
+  document.querySelectorAll('[data-anim-picker]').forEach(function(p){
+    var key=p.dataset.animPicker;
+    p.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.anim===animState[key])});
+  });
   document.querySelectorAll('[data-design-picker]').forEach(function(p){
     var key=p.dataset.designPicker;
     p.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b.dataset.design===designState[key])});
@@ -414,21 +475,23 @@ function renderBadges(){
   set('badgeBanner',S.banner.on,'● ON','● OFF');
   set('badgePopup',S.popup.on,'● ON','● OFF');
   set('badgeAd',S.ad.on,'● ON','● OFF');
+  set('badgeAnim',!S.animations||S.animations.on!==false,'● ON','● OFF');
   var site=$('ovSite');if(site)site.textContent=S.maintenance.on?'Closed 🔴':'Open 🟢';
 }
 
 function collectSection(section){
   var out=JSON.parse(JSON.stringify(S));
-  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance};
-  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner};
-  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup};
-  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site};
+  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animation:animState.maintenance};
+  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animation:animState.banner};
+  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animation:animState.popup};
+  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site,animation:animState.site};
   if(section==='theme')out.theme={accent:$('themeColor').value};
-  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social};
-  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad};
+  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social,animation:animState.social};
+  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad,animation:animState.ad};
   if(section==='platforms')PLATFORMS.forEach(function(p){out.platforms[p]=$('plat-'+p).checked});
   if(section==='blockedWords')out.blockedWords=$('blockedWords').value.split('\n').map(function(w){return w.trim()}).filter(Boolean);
-  if(section==='postDesign')out.postDesign=designState.postDesign;
+  if(section==='postDesign'){out.postDesign=designState.postDesign;out.postAnimation=animState.postDesign}
+  if(section==='animations')out.animations={on:$('animOn').checked,speed:$('animSpeed').value};
   return out;
 }
 
@@ -465,37 +528,39 @@ function saveSection(section,btn){
 function renderPreviews(){
   if(!S)return;
   var accent=$('themeColor')?$('themeColor').value:'#10a37f';
+  var speeds={slow:'1.4s',normal:'.7s',fast:'.35s'};
+  document.documentElement.style.setProperty('--anim-dur',speeds[$('animSpeed')?$('animSpeed').value:'normal']||'.7s');
   document.documentElement.style.setProperty('--accent',accent);
   document.querySelectorAll('[data-pv-sitename]').forEach(function(el){el.textContent=$('siteName').value.trim()||'GNT Downloader'});
   var until='';
   if($('maintUntil').value){var d=new Date($('maintUntil').value);if(!isNaN(d))until='<p style="font-weight:700;margin-top:8px">Expected back: '+esc(d.toLocaleString())+'</p>'}
   $('pvMaintenance').innerHTML=$('maintOn').checked
-    ? '<div class="pv-maint '+designState.maintenance+'"><div class="ic">🛠️</div><h3>Under Maintenance</h3><p>'+esc($('maintMsg').value||'We are doing some work on the site.')+'</p>'+until+'</div>'
+    ? '<div class="pv-maint '+designState.maintenance+pvAnim('maintenance')+'"><div class="ic">🛠️</div><h3>Under Maintenance</h3><p>'+esc($('maintMsg').value||'We are doing some work on the site.')+'</p>'+until+'</div>'
     : '<div class="pv-empty">Maintenance is OFF.<br>Your website is open normally. Turn it ON to see the maintenance page preview.</div>';
   $('pvBanner').innerHTML=($('bannerOn').checked&&$('bannerText').value.trim())
-    ? '<div class="pv-banner '+designState.banner+'">'+esc($('bannerText').value)+'</div><div class="pv-empty">⬇️ Downloader starts here</div>'
+    ? '<div class="pv-banner '+designState.banner+pvAnim('banner')+'">'+esc($('bannerText').value)+'</div><div class="pv-empty">⬇️ Downloader starts here</div>'
     : '<div class="pv-empty">Banner is OFF or text is empty.</div>';
   $('pvPopup').innerHTML=($('popupOn').checked&&($('popupTitle').value.trim()||$('popupText').value.trim()))
-    ? '<div class="pv-popup '+designState.popup+'"><div class="box"><h3>'+esc($('popupTitle').value)+'</h3><p>'+esc($('popupText').value)+'</p>'+
+    ? '<div class="pv-popup '+designState.popup+'"><div class="box'+pvAnim('popup')+'"><h3>'+esc($('popupTitle').value)+'</h3><p>'+esc($('popupText').value)+'</p>'+
       (safeUrl($('popupLink').value)?'<span class="go">'+esc($('popupLinkText').value||'Open')+'</span>':'')+'<span class="close">Close</span></div></div>'
     : '<div class="pv-empty">Popup is OFF or empty.</div>';
   var logo=safeUrl($('siteLogo').value);
-  $('pvSite').innerHTML='<div class="pv-brand"><div class="mark '+designState.site+'">'+
+  $('pvSite').innerHTML='<div class="pv-brand'+pvAnim('site')+'"><div class="mark '+designState.site+'">'+
     (logo?'<img src="'+esc(logo)+'" alt="" onerror="this.parentNode.textContent=\'GNT\'">':'GNT')+'</div><b>'+esc($('siteName').value.trim()||'GNT Downloader')+'</b></div>';
   $('pvTheme').innerHTML='<div style="text-align:center;padding:8px 0"><div style="background:'+esc(accent)+';color:#fff;font-weight:800;padding:14px;border-radius:13px">Download Button</div>'+
     '<p style="margin-top:12px;color:var(--text2)">Links and highlights will use this color: <b style="color:'+esc(accent)+'">'+esc(accent)+'</b></p></div>';
   var soc=[['WhatsApp Channel','socialWhatsapp'],['Telegram','socialTelegram'],['YouTube','socialYoutube'],['TikTok','socialTiktok'],['Instagram','socialInstagram']]
     .filter(function(x){return safeUrl($(x[1]).value)});
   $('pvSocial').innerHTML=soc.length
-    ? '<div class="pv-social '+designState.social+'">'+soc.map(function(x){return '<span>'+x[0]+'</span>'}).join('')+'<span>Email Support</span></div>'
+    ? '<div class="pv-social '+designState.social+pvAnim('social')+'">'+soc.map(function(x){return '<span>'+x[0]+'</span>'}).join('')+'<span>Email Support</span></div>'
     : '<div class="pv-empty">No social links yet.</div>';
   var adImg=safeUrl($('adImage').value);
   $('pvAd').innerHTML=($('adOn').checked&&adImg)
-    ? '<div class="pv-ad '+designState.ad+'"><img src="'+esc(adImg)+'" alt="Ad preview" onerror="this.parentNode.innerHTML=\'<div class=pv-empty>Ad image could not load. Check the image link.</div>\'"></div>'
+    ? '<div class="pv-ad '+designState.ad+pvAnim('ad')+'"><img src="'+esc(adImg)+'" alt="Ad preview" onerror="this.parentNode.innerHTML=\'<div class=pv-empty>Ad image could not load. Check the image link.</div>\'"></div>'
     : '<div class="pv-empty">Ad is OFF or image link is empty.</div>';
   var pt=$('postTitle').value.trim(),px=$('postText').value.trim();
   $('pvPost').innerHTML=(pt||px)
-    ? '<div class="pv-post '+designState.postDesign+'"><h3>'+esc(pt)+'</h3><p>'+esc(px)+'</p>'+
+    ? '<div class="pv-post '+designState.postDesign+pvAnim('postDesign')+'"><h3>'+esc(pt)+'</h3><p>'+esc(px)+'</p>'+
       (safeUrl($('postLink').value)?'<p style="margin-top:7px"><a>Open link</a></p>':'')+'</div>'
     : '<div class="pv-empty">Write a post title or text to see its preview here.</div>';
 }
@@ -555,6 +620,13 @@ document.addEventListener('click',function(e){
     var picker=opt.closest('[data-design-picker]');
     designState[picker.dataset.designPicker]=opt.dataset.design;
     picker.querySelectorAll('.design-opt').forEach(function(b){b.classList.toggle('selected',b===opt)});
+    renderPreviews();return;
+  }
+  var ao=e.target.closest('.anim-opt');
+  if(ao){
+    var apicker=ao.closest('[data-anim-picker]');
+    animState[apicker.dataset.animPicker]=ao.dataset.anim;
+    apicker.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b===ao)});
     renderPreviews();return;
   }
   var sw=e.target.closest('.swatch');
