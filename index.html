@@ -1797,18 +1797,27 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
   function safeUrl(u){ u=String(u||'').trim(); return /^https?:\/\/[^\s]+$/i.test(u) ? u : ''; }
   function designOf(v){ return ['classic','dark','gradient','minimal','card','neon'].includes(v) ? v : 'classic'; }
   const ANIMATIONS = ['none','fade','slide-up','slide-down','slide-left','slide-right','zoom','bounce','pulse','float','glow','shake','typewriter'];
-  function animClass(s, v, fallback){
-    if(!s || !s.animations || s.animations.on !== true) return '';
+  function masterAnimationsOn(s){
+    const settings = s || currentSettings;
+    return !!(settings && settings.animations && settings.animations.on === true);
+  }
+  function featureAnimationOn(featureOn, s){
+    /* Both switches must be ON: master controls all features, and each
+       feature has its own separate animation switch. */
+    return masterAnimationsOn(s) && featureOn === true;
+  }
+  function animClass(s, v, fallback, featureOn){
+    if(!featureAnimationOn(featureOn, s)) return '';
     const a = ANIMATIONS.includes(v) ? v : fallback;
     return (!a || a === 'none') ? '' : ' gnt-anim-' + a;
   }
   function animationsOff(){
-    return !(currentSettings && currentSettings.animations && currentSettings.animations.on === true);
+    return !masterAnimationsOn();
   }
-  function sceneHtml(feature, scene, size){
-    /* Animations OFF: no scene decoration at all (clean normal look).
-       The saved scene choice is untouched and returns when ON. */
-    if(animationsOff()) return '';
+  function sceneHtml(feature, scene, size, featureOn){
+    /* Master OFF or this feature OFF: no scene decoration at all (clean
+       normal look). Saved scene choices return when both are ON. */
+    if(!featureAnimationOn(featureOn)) return '';
     return (window.GNTScenes && scene && scene !== 'none') ? window.GNTScenes.html(feature, scene, size || 'size-md') : '';
   }
   function maintTemplateOf(m){
@@ -1844,7 +1853,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
       if(s.site && s.site.name){
         document.querySelectorAll('.brand-name').forEach(el => el.textContent = s.site.name);
       }
-      const siteAnim = animClass(s, s.site && s.site.animation, 'none');
+      const siteAnim = animClass(s, s.site && s.site.animation, 'none', s.site && s.site.animationOn);
       if(siteAnim) document.querySelectorAll('.brand, .footer-brand').forEach(el => {
         siteAnim.trim().split(' ').forEach(c => el.classList.add(c));
       });
@@ -1858,7 +1867,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
           const img = el.querySelector('img');
           if(img) img.onerror = () => { el.textContent = old; };
         }
-        const logoScene = sceneHtml('site', s.site && s.site.scene, 'size-xs');
+        const logoScene = sceneHtml('site', s.site && s.site.scene, 'size-xs', s.site && s.site.animationOn);
         if(logoScene){
           const badge = document.createElement('span');
           badge.innerHTML = logoScene;
@@ -1879,10 +1888,10 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
         }
         const overlay = document.createElement('div');
         overlay.className = 'gnt-maint gnt-maint-page template-' + maintTemplateOf(s.maintenance) + ' ' + designOf(s.maintenance.design);
-        const maintBoxAnim = animClass(s, s.maintenance.animation, 'none');
+        const maintBoxAnim = animClass(s, s.maintenance.animation, 'none', s.maintenance.animationOn);
         overlay.innerHTML = '<div class="maint-inner' + maintBoxAnim + '">' +
           '<div class="maint-brand">' + escapeHtml((s.site && s.site.name) || 'GNT Downloader') + '</div>' +
-          sceneHtml('maintenance', s.maintenance.scene || 'none', 'size-xl') +
+          sceneHtml('maintenance', s.maintenance.scene || 'none', 'size-xl', s.maintenance.animationOn) +
           '<h1>Under Maintenance</h1>' +
           '<p class="msg">' + escapeHtml(s.maintenance.message || 'We are doing some work on the site. Please come back soon.') + '</p>' + until + '</div>';
         document.body.appendChild(overlay);
@@ -1907,17 +1916,17 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
         const link = safeUrl(s.banner.link);
         const bar = document.createElement(link ? 'a' : 'div');
         if(link){ bar.href = link; bar.target = '_blank'; bar.rel = 'noopener'; }
-        bar.className = 'gnt-banner ' + designOf(s.banner.design) + animClass(s, s.banner.animation, 'none');
-        bar.innerHTML = sceneHtml('banner', s.banner.scene || 'none', 'size-icon') + '<span>' + escapeHtml(s.banner.text) + '</span>';
+        bar.className = 'gnt-banner ' + designOf(s.banner.design) + animClass(s, s.banner.animation, 'none', s.banner.animationOn);
+        bar.innerHTML = sceneHtml('banner', s.banner.scene || 'none', 'size-icon', s.banner.animationOn) + '<span>' + escapeHtml(s.banner.text) + '</span>';
         document.body.insertBefore(bar, document.body.firstChild);
       }
       if(s.ad && s.ad.on && safeUrl(s.ad.image)){
         const link = safeUrl(s.ad.link);
         const ad = document.createElement(link ? 'a' : 'div');
         if(link){ ad.href = link; ad.target = '_blank'; ad.rel = 'noopener'; }
-        ad.className = 'gnt-ad ' + designOf(s.ad.design) + animClass(s, s.ad.animation, 'none') + (!animationsOff() && s.ad.scene === 'shine' ? ' gnt-ad-shine' : '');
+        ad.className = 'gnt-ad ' + designOf(s.ad.design) + animClass(s, s.ad.animation, 'none', s.ad.animationOn) + (featureAnimationOn(s.ad.animationOn, s) && s.ad.scene === 'shine' ? ' gnt-ad-shine' : '');
         ad.innerHTML = '<img src="' + escapeHtml(safeUrl(s.ad.image)) + '" alt="' + escapeHtml(s.ad.alt || 'Advertisement') + '">' +
-          ((s.ad.scene && s.ad.scene !== 'none') ? '<span class="gnt-ad-scene">' + sceneHtml('ad', s.ad.scene, 'size-sm') + '</span>' : '');
+          ((featureAnimationOn(s.ad.animationOn, s) && s.ad.scene && s.ad.scene !== 'none') ? '<span class="gnt-ad-scene">' + sceneHtml('ad', s.ad.scene, 'size-sm', s.ad.animationOn) + '</span>' : '');
         const img = ad.querySelector('img');
         if(img) img.onerror = () => ad.remove();
         const main = document.querySelector('main');
@@ -1925,14 +1934,14 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
       }
       if(Array.isArray(s.posts) && s.posts.length){
         const pd = designOf(s.postDesign);
-        const postAnim = animClass(s, s.postAnimation, 'none');
+        const postAnim = animClass(s, s.postAnimation, 'none', s.postAnimationOn);
         const sec = document.createElement('section');
         sec.className = 'faq';
         sec.innerHTML = '<div class="container"><div class="section-head">' +
           '<div class="section-eyebrow">Updates</div><h2 class="section-title">Latest updates</h2></div>' +
           s.posts.map(p =>
             '<div class="gnt-post ' + pd + postAnim + '">' +
-            ((s.postScene && s.postScene !== 'none') ? '<div class="gnt-post-scene">' + sceneHtml('post', s.postScene, 'size-sm') + '</div>' : '') +
+            ((featureAnimationOn(s.postAnimationOn, s) && s.postScene && s.postScene !== 'none') ? '<div class="gnt-post-scene">' + sceneHtml('post', s.postScene, 'size-sm', s.postAnimationOn) + '</div>' : '') +
             '<div class="gnt-post-body">' +
             (p.title ? '<h3>' + escapeHtml(p.title) + '</h3>' : '') +
             (p.text ? '<p>' + escapeHtml(p.text) + '</p>' : '') +
@@ -1948,14 +1957,14 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
           const list = cols[1];
           const emailItem = list.querySelector('a[href^="mailto:"]');
           const sd = designOf(s.social.design);
-          list.className = 'gnt-social-' + (sd==='classic'?'classic':sd==='card'?'card':sd) + animClass(s, s.social.animation, 'none');
+          list.className = 'gnt-social-' + (sd==='classic'?'classic':sd==='card'?'card':sd) + animClass(s, s.social.animation, 'none', s.social.animationOn);
           list.innerHTML = '';
           Object.keys(labels).forEach(k => {
             const u = safeUrl(s.social[k]);
             if(u){
               const li = document.createElement('li');
               li.innerHTML = '<a class="gnt-social-scene-link" href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' +
-                sceneHtml('social', (s.social && s.social.scene) || 'none', 'size-icon') + '<span>' + labels[k] + '</span></a>';
+                sceneHtml('social', (s.social && s.social.scene) || 'none', 'size-icon', s.social && s.social.animationOn) + '<span>' + labels[k] + '</span></a>';
               list.appendChild(li);
             }
           });
@@ -1975,8 +1984,8 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
           const wrap = document.createElement('div');
           wrap.className = 'gnt-popup ' + designOf(s.popup.design);
           const link = safeUrl(s.popup.link);
-          wrap.innerHTML = '<div class="box' + animClass(s, s.popup.animation, 'none') + '">' +
-            ((s.popup.scene && s.popup.scene !== 'none') ? '<div class="gnt-popup-scene">' + sceneHtml('popup', s.popup.scene, 'size-md') + '</div>' : '') +
+          wrap.innerHTML = '<div class="box' + animClass(s, s.popup.animation, 'none', s.popup.animationOn) + '">' +
+            ((featureAnimationOn(s.popup.animationOn, s) && s.popup.scene && s.popup.scene !== 'none') ? '<div class="gnt-popup-scene">' + sceneHtml('popup', s.popup.scene, 'size-md', s.popup.animationOn) + '</div>' : '') +
             (s.popup.title ? '<h3>' + escapeHtml(s.popup.title) + '</h3>' : '') +
             (s.popup.text ? '<p>' + escapeHtml(s.popup.text) + '</p>' : '') +
             '<div class="btns">' +
@@ -2040,7 +2049,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
     const span = mainBtn.querySelector('.btn-text');
     if(on){
       const dlScene = currentSettings && currentSettings.experience ? currentSettings.experience.downloadScene : 'none';
-      span.innerHTML = (!animationsOff() && dlScene && dlScene !== 'none' && window.GNTScenes)
+      span.innerHTML = (featureAnimationOn(currentSettings && currentSettings.experience && currentSettings.experience.animationOn) && dlScene && dlScene !== 'none' && window.GNTScenes)
         ? window.GNTScenes.html('download', dlScene, 'size-icon') + '<span>Working...</span>'
         : '<span class="btn-spinner"></span><span>Working...</span>';
     }else{
@@ -2134,7 +2143,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
 
   function renderError(msg){
     const errScene = currentSettings && currentSettings.experience ? currentSettings.experience.errorScene : 'none';
-    const errSceneHtml = (!animationsOff() && errScene && errScene !== 'none' && window.GNTScenes)
+    const errSceneHtml = (featureAnimationOn(currentSettings && currentSettings.experience && currentSettings.experience.animationOn) && errScene && errScene !== 'none' && window.GNTScenes)
       ? window.GNTScenes.html('error', errScene, 'size-sm') : '';
     resultsSection.innerHTML = `
       <div class="container">
@@ -2172,7 +2181,7 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
 
   function progressHtml(label, pct){
     const dlScene = currentSettings && currentSettings.experience ? currentSettings.experience.downloadScene : 'none';
-    const scene = (!animationsOff() && dlScene && dlScene !== 'none' && window.GNTScenes)
+    const scene = (featureAnimationOn(currentSettings && currentSettings.experience && currentSettings.experience.animationOn) && dlScene && dlScene !== 'none' && window.GNTScenes)
       ? window.GNTScenes.html('download', dlScene, 'size-xs') : '';
     const bar = (typeof pct === 'number')
       ? `<div class="progress-bar"><i style="width:${Math.max(0, Math.min(100, pct))}%"></i></div>` : '';

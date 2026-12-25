@@ -652,6 +652,9 @@ function switchRow(id,name,hint){
   return '<div class="switch-row"><div><div class="name">'+name+'</div><div class="hint">'+hint+'</div></div>'+
     '<label class="switch"><input type="checkbox" id="'+id+'"><span class="track"></span></label></div>';
 }
+function featureAnimSwitch(id,label){
+  return switchRow(id,label+' animation','Separate switch for ONLY '+label.toLowerCase()+'. OFF = clean/static, no animation or scene decoration; your choices stay saved. ON = your chosen animation/scene plays. The Animations master switch must also be ON.');
+}
 function saveBtn(section,label){return '<button class="btn big" type="button" data-save="'+section+'">'+label+'</button>'}
 function resetBtn(section,label){return '<button class="btn reset-btn big" type="button" data-reset="'+section+'">↩️ '+(label||'Reset Design to Normal')+'</button>'}
 function stateLine(id){return '<div class="state-line" id="state-'+id+'" aria-live="polite"></div>'}
@@ -701,15 +704,15 @@ function buildViews(){
   var look =
     card('🪄','One-Tap Themes','A theme changes ONLY the main color and the design style of banner, popup, logo, social links, ad and posts. It does NOT touch your animations, scenes, ON/OFF switches or text — unless you tick the boxes below. Preview first, then save. Undo brings your exact previous settings back.','',
       '<div class="presets" id="presetList"></div>'+
-      '<label class="theme-opt"><input type="checkbox" id="presetAnimScene"> <span><b>Also change animations &amp; scenes</b><small>Theme animation/scene styles replace your current choices. Your Animations ON/OFF switch itself never changes.</small></span></label>'+
+      '<label class="theme-opt"><input type="checkbox" id="presetAnimScene"> <span><b>Also change animations &amp; scenes</b><small>Theme animation/scene styles replace your current choices. Your master switch and every feature animation switch never change.</small></span></label>'+
       '<label class="theme-opt"><input type="checkbox" id="presetText"> <span><b>Also add theme banner &amp; popup text and turn them ON</b><small>Without this tick, your banner/popup text and ON/OFF switches stay exactly as they are.</small></span></label>'+
       '<div style="display:flex;gap:9px;flex-wrap:wrap">'+
       '<button class="btn" id="presetSave" type="button" disabled>Save Theme</button>'+
       '<button class="btn secondary" id="presetUndo" type="button" disabled>↩ Undo</button></div>'+
       '<p class="explain" id="presetNote" style="margin-top:10px">Tap a theme to preview it. Each feature page preview updates with the theme. Nothing changes on the website until you tap Save Theme. Maintenance, platforms, APIs and blocked words are never changed by a theme.</p>')+
-    card('✨','Animations On / Off','Default is OFF — no animation anywhere, exactly like the original website. Turn it ON only if you pick an animation or scene yourself in a card below.','badgeAnim',
+    card('✨','Animations On / Off','This is the MASTER switch for the whole website. Every feature also has its own separate animation switch on its own page. Master OFF = all animations OFF. Master ON = a feature animates only if its own switch is also ON.','badgeAnim',
       stateLine('animations')+
-      switchRow('animOn','Animations (master switch)','Default OFF = clean original look, nothing moves. ON = only the animation/scene you picked yourself in each card shows.')+
+      switchRow('animOn','Animations (master switch)','OFF = every animation and scene decoration is hidden, clean original look. ON = each feature follows its own animation switch.')+
       '<label for="animSpeed">Animation speed</label><select id="animSpeed">'+
       '<option value="slow">🐢 Slow</option><option value="normal">🚶 Normal</option><option value="fast">⚡ Fast</option></select>'+
       saveBtn('animations','Save Animation Settings')+resetBtn('animations','Reset Animations to Normal'))+
@@ -719,14 +722,14 @@ function buildViews(){
       '<label for="maintUntil">Expected back time (optional)</label><input type="datetime-local" id="maintUntil">'+
       switchRow('maintSchedOn','⏰ Schedule (auto on/off)','ON = maintenance turns on and off by itself at the times below.')+
       '<label for="maintSchedStart">Start date & time</label><input type="datetime-local" id="maintSchedStart">'+
-      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+templatePicker()+designPicker('maintenance')+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+resetBtn('maintenance','Reset Maintenance Design to Normal')+'</div>'+preview('pvMaintenance')+'</div>')+
+      '<label for="maintSchedEnd">End date & time</label><input type="datetime-local" id="maintSchedEnd">'+featureAnimSwitch('maintAnimOn','Maintenance')+templatePicker()+designPicker('maintenance')+scenePicker('maintenance','Choose an animated scene for the maintenance page')+animationPicker('maintenance')+saveBtn('maintenance','Save Maintenance')+resetBtn('maintenance','Reset Maintenance Design to Normal')+'</div>'+preview('pvMaintenance')+'</div>')+
     card(3,'Announcement Banner','A strip at the top of the website with your message.','badgeBanner',
       '<div class="editor"><div>'+stateLine('banner')+switchRow('bannerOn','Show banner','ON = banner visible on the website.')+
       '<label for="bannerText">Banner text</label><input type="text" id="bannerText" placeholder="Example: New platforms added!">'+
       '<label for="bannerLink">Link when clicked (optional)</label><input type="url" id="bannerLink" placeholder="https://...">'+
       switchRow('bannerSchedOn','⏰ Schedule (auto on/off)','ON = the banner turns on and off by itself at the times below.')+
       '<label for="bannerSchedStart">Start date & time</label><input type="datetime-local" id="bannerSchedStart">'+
-      '<label for="bannerSchedEnd">End date & time</label><input type="datetime-local" id="bannerSchedEnd">'+designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+resetBtn('banner','Reset Banner Design to Normal')+'</div>'+preview('pvBanner')+'</div>')+
+      '<label for="bannerSchedEnd">End date & time</label><input type="datetime-local" id="bannerSchedEnd">'+featureAnimSwitch('bannerAnimOn','Banner')+designPicker('banner')+scenePicker('banner')+animationPicker('banner')+saveBtn('banner','Save Banner')+resetBtn('banner','Reset Banner Design to Normal')+'</div>'+preview('pvBanner')+'</div>')+
     card(4,'Popup Message','A box that pops up when a visitor opens the website. Shows once per visit.','badgePopup',
       '<div class="editor"><div>'+stateLine('popup')+switchRow('popupOn','Show popup','ON = popup visible. OFF = no popup at all.')+
       '<label for="popupTitle">Popup title</label><input type="text" id="popupTitle" placeholder="Example: Welcome!">'+
@@ -735,12 +738,12 @@ function buildViews(){
       '<label for="popupLinkText">Button text</label><input type="text" id="popupLinkText" placeholder="Open">'+
       switchRow('popupSchedOn','⏰ Schedule (auto on/off)','ON = the popup turns on and off by itself at the times below.')+
       '<label for="popupSchedStart">Start date & time</label><input type="datetime-local" id="popupSchedStart">'+
-      '<label for="popupSchedEnd">End date & time</label><input type="datetime-local" id="popupSchedEnd">'+designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+resetBtn('popup','Reset Popup Design to Normal')+'</div>'+preview('pvPopup')+'</div>')+
+      '<label for="popupSchedEnd">End date & time</label><input type="datetime-local" id="popupSchedEnd">'+featureAnimSwitch('popupAnimOn','Popup')+designPicker('popup')+scenePicker('popup')+animationPicker('popup')+saveBtn('popup','Save Popup')+resetBtn('popup','Reset Popup Design to Normal')+'</div>'+preview('pvPopup')+'</div>')+
     card(9,'Site Name & Logo','The name and logo shown at the top of your website. Normal = clean logo, no ring/scene around it.','',
       '<div class="editor"><div>'+stateLine('site')+
       '<label for="siteName">Site name</label><input type="text" id="siteName">'+
       '<label for="siteLogo">Logo image link (leave empty for the GNT box)</label><input type="url" id="siteLogo" placeholder="https://.../logo.png">'+
-      designPicker('site')+scenePicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+resetBtn('site','Reset Design to Normal')+'</div>'+preview('pvSite')+'</div>')+
+      featureAnimSwitch('siteAnimOn','Site name & logo')+designPicker('site')+scenePicker('site')+animationPicker('site')+saveBtn('site','Save Name & Logo')+resetBtn('site','Reset Design to Normal')+'</div>'+preview('pvSite')+'</div>')+
     card(12,'Theme Color','The main color of buttons and highlights on the website. Pick a ready color or your own.','',
       '<div class="editor"><div>'+stateLine('theme')+'<label>Ready colors</label><div class="swatches" id="swatches"></div>'+
       '<label for="themeColor">Or pick any color</label><input type="color" id="themeColor" value="#10a37f">'+
@@ -752,12 +755,12 @@ function buildViews(){
       '<label for="socialYoutube">YouTube link</label><input type="url" id="socialYoutube">'+
       '<label for="socialTiktok">TikTok link</label><input type="url" id="socialTiktok">'+
       '<label for="socialInstagram">Instagram link</label><input type="url" id="socialInstagram">'+
-      designPicker('social')+scenePicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+resetBtn('social','Reset Design to Normal')+'</div>'+preview('pvSocial')+'</div>')+
+      featureAnimSwitch('socialAnimOn','Social links')+designPicker('social')+scenePicker('social')+animationPicker('social')+saveBtn('social','Save Social Links')+resetBtn('social','Reset Design to Normal')+'</div>'+preview('pvSocial')+'</div>')+
     card(11,'Ad Banner','Show your own ad image on the website. Turn OFF to hide it.','badgeAd',
       '<div class="editor"><div>'+stateLine('ad')+switchRow('adOn','Show ad banner','ON = ad visible on the website.')+
       '<label for="adImage">Ad image link</label><input type="url" id="adImage" placeholder="https://.../ad.jpg">'+
       '<label for="adLink">Link when ad is clicked</label><input type="url" id="adLink" placeholder="https://...">'+
-      designPicker('ad')+scenePicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+resetBtn('ad','Reset Ad Design to Normal')+'</div>'+preview('pvAd')+'</div>')+
+      featureAnimSwitch('adAnimOn','Ad banner')+designPicker('ad')+scenePicker('ad')+animationPicker('ad')+saveBtn('ad','Save Ad Banner')+resetBtn('ad','Reset Ad Design to Normal')+'</div>'+preview('pvAd')+'</div>')+
     card('↩️','Reset All Design & Looks','One tap brings the whole website back to the exact original design, like the first day it was deployed.','',
       '<p class="explain">✅ <b>Back to original:</b> original GNT color, name, logo and social links; maintenance OFF with the default message; banner, popup and ad OFF and cleared; Classic design, No Animation and No Scene everywhere — no logo ring, nothing extra. Exactly the first deployed website.</p>'+
       '<p class="explain">💾 <b>Will stay:</b> your posts, platform switches, custom APIs, blocked words, password and stats.</p>'+
@@ -769,7 +772,7 @@ function buildViews(){
       '<label for="postTitle">Post title</label><input type="text" id="postTitle" placeholder="Example: Instagram downloads fixed">'+
       '<label for="postText">Post text</label><textarea id="postText"></textarea>'+
       '<label for="postLink">Link (optional)</label><input type="url" id="postLink" placeholder="https://...">'+
-      designPicker('postDesign')+scenePicker('post','Choose an animated scene for posts')+animationPicker('postDesign')+
+      featureAnimSwitch('postAnimOn','Posts')+designPicker('postDesign')+scenePicker('post','Choose an animated scene for posts')+animationPicker('postDesign')+
       '<button class="btn big" id="addPostBtn" type="button">Publish Post</button>'+
       '<button class="btn secondary big" type="button" data-save="postDesign">Save Post Design & Animation</button>'+
       resetBtn('postDesign','Reset Post Design to Normal')+
@@ -777,7 +780,7 @@ function buildViews(){
 
   var downloads =
     card('🎬','Download & Error Scenes','Choose the animated scene while a download is working, and the scene visitors see if a link fails. Normal = plain spinner and plain warning icon.','',
-      '<div class="editor"><div>'+stateLine('experience')+
+      '<div class="editor"><div>'+stateLine('experience')+featureAnimSwitch('experienceAnimOn','Download & error scenes')+
       scenePicker('download','Scene while downloading')+
       scenePicker('error','Scene when a link fails')+
       saveBtn('experience','Save Download & Error Scenes')+resetBtn('experience','Reset Scenes to Normal')+'</div>'+preview('pvExperience')+'</div>')+
@@ -839,28 +842,39 @@ var animState={maintenance:'none',banner:'none',popup:'none',site:'none',social:
 var sceneState={maintenance:'none',banner:'none',popup:'none',site:'none',social:'none',ad:'none',post:'none',download:'none',error:'none'};
 var templateState='classic-center';
 function animOf(v,fallback){return ANIM_KEYS.indexOf(v)>=0?v:fallback}
-function pvAnim(key){ // preview animation class, respects global switch
-  var on=$('animOn')?$('animOn').checked:true;
-  if(!on||!animState[key]||animState[key]==='none')return '';
+var FEATURE_ANIM_INPUT={maintenance:'maintAnimOn',banner:'bannerAnimOn',popup:'popupAnimOn',site:'siteAnimOn',
+  social:'socialAnimOn',ad:'adAnimOn',postDesign:'postAnimOn',experience:'experienceAnimOn'};
+function featureAnimOn(key){
+  var master=$('animOn')?$('animOn').checked:false;
+  var el=$(FEATURE_ANIM_INPUT[key]);
+  return master&&!!(el&&el.checked);
+}
+function pvAnim(key){ // preview animation class, respects master + feature switch
+  if(!featureAnimOn(key)||!animState[key]||animState[key]==='none')return '';
   return ' anim-'+animState[key];
+}
+function pvSceneHtml(key,feature,scene,size){
+  return featureAnimOn(key)?sceneHtml(feature,scene,size):'';
 }
 var PRESET_COLORS=['#10a37f','#2563eb','#7c3aed','#e11d48','#ea580c','#0891b2','#16a34a','#111111'];
 
 function fill(){
   function fillSched(prefix,item){var s=(item&&item.schedule)||{};$(''+prefix+'SchedOn').checked=!!s.on;$(''+prefix+'SchedStart').value=(s.start||'').slice(0,16);$(''+prefix+'SchedEnd').value=(s.end||'').slice(0,16)}
   fillSched('maint',S.maintenance);fillSched('banner',S.banner);fillSched('popup',S.popup);
-  $('maintOn').checked=!!S.maintenance.on;$('maintMsg').value=S.maintenance.message||'';$('maintUntil').value=S.maintenance.until||'';
-  $('bannerOn').checked=!!S.banner.on;$('bannerText').value=S.banner.text||'';$('bannerLink').value=S.banner.link||'';
-  $('popupOn').checked=!!S.popup.on;$('popupTitle').value=S.popup.title||'';$('popupText').value=S.popup.text||'';
+  $('maintOn').checked=!!S.maintenance.on;$('maintAnimOn').checked=S.maintenance.animationOn===true;$('maintMsg').value=S.maintenance.message||'';$('maintUntil').value=S.maintenance.until||'';
+  $('bannerOn').checked=!!S.banner.on;$('bannerAnimOn').checked=S.banner.animationOn===true;$('bannerText').value=S.banner.text||'';$('bannerLink').value=S.banner.link||'';
+  $('popupOn').checked=!!S.popup.on;$('popupAnimOn').checked=S.popup.animationOn===true;$('popupTitle').value=S.popup.title||'';$('popupText').value=S.popup.text||'';
   $('popupLink').value=S.popup.link||'';$('popupLinkText').value=S.popup.linkText||'Open';
   $('blockedWords').value=(S.blockedWords||[]).join('\n');
-  $('siteName').value=S.site.name||'';$('siteLogo').value=S.site.logo||'';
-  $('socialWhatsapp').value=S.social.whatsapp||'';$('socialTelegram').value=S.social.telegram||'';
+  $('siteAnimOn').checked=S.site.animationOn===true;$('siteName').value=S.site.name||'';$('siteLogo').value=S.site.logo||'';
+  $('socialAnimOn').checked=S.social.animationOn===true;$('socialWhatsapp').value=S.social.whatsapp||'';$('socialTelegram').value=S.social.telegram||'';
   $('socialYoutube').value=S.social.youtube||'';$('socialTiktok').value=S.social.tiktok||'';$('socialInstagram').value=S.social.instagram||'';
-  $('adOn').checked=!!S.ad.on;$('adImage').value=S.ad.image||'';$('adLink').value=S.ad.link||'';
+  $('adOn').checked=!!S.ad.on;$('adAnimOn').checked=S.ad.animationOn===true;$('adImage').value=S.ad.image||'';$('adLink').value=S.ad.link||'';
   if(/^#[0-9a-fA-F]{6}$/.test(S.theme.accent||''))$('themeColor').value=S.theme.accent;
   designState={maintenance:S.maintenance.design||'classic',banner:S.banner.design||'classic',popup:S.popup.design||'classic',
     site:S.site.design||'classic',social:S.social.design||'classic',ad:S.ad.design||'classic',postDesign:S.postDesign||'classic'};
+  $('postAnimOn').checked=S.postAnimationOn===true;
+  $('experienceAnimOn').checked=!!(S.experience&&S.experience.animationOn===true);
   var ga=S.animations||{on:false,speed:'normal'};
   $('animOn').checked=ga.on===true;
   $('animSpeed').value=['slow','normal','fast'].indexOf(ga.speed)>=0?ga.speed:'normal';
@@ -923,17 +937,17 @@ function readSched(prefix){
 }
 function collectSection(section){
   var out=JSON.parse(JSON.stringify(S));
-  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animation:animState.maintenance,template:templateState,scene:sceneState.maintenance,schedule:readSched('maint')};
-  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animation:animState.banner,scene:sceneState.banner,schedule:readSched('banner')};
-  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animation:animState.popup,scene:sceneState.popup,schedule:readSched('popup')};
-  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site,animation:animState.site,scene:sceneState.site};
+  if(section==='maintenance')out.maintenance={on:$('maintOn').checked,message:$('maintMsg').value.trim(),until:$('maintUntil').value,design:designState.maintenance,animationOn:$('maintAnimOn').checked,animation:animState.maintenance,template:templateState,scene:sceneState.maintenance,schedule:readSched('maint')};
+  if(section==='banner')out.banner={on:$('bannerOn').checked,text:$('bannerText').value.trim(),link:$('bannerLink').value.trim(),design:designState.banner,animationOn:$('bannerAnimOn').checked,animation:animState.banner,scene:sceneState.banner,schedule:readSched('banner')};
+  if(section==='popup')out.popup={on:$('popupOn').checked,title:$('popupTitle').value.trim(),text:$('popupText').value.trim(),link:$('popupLink').value.trim(),linkText:$('popupLinkText').value.trim()||'Open',design:designState.popup,animationOn:$('popupAnimOn').checked,animation:animState.popup,scene:sceneState.popup,schedule:readSched('popup')};
+  if(section==='site')out.site={name:$('siteName').value.trim(),logo:$('siteLogo').value.trim(),design:designState.site,animationOn:$('siteAnimOn').checked,animation:animState.site,scene:sceneState.site};
   if(section==='theme')out.theme={accent:$('themeColor').value};
-  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social,animation:animState.social,scene:sceneState.social};
-  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad,animation:animState.ad,scene:sceneState.ad};
+  if(section==='social')out.social={whatsapp:$('socialWhatsapp').value.trim(),telegram:$('socialTelegram').value.trim(),youtube:$('socialYoutube').value.trim(),tiktok:$('socialTiktok').value.trim(),instagram:$('socialInstagram').value.trim(),design:designState.social,animationOn:$('socialAnimOn').checked,animation:animState.social,scene:sceneState.social};
+  if(section==='ad')out.ad={on:$('adOn').checked,image:$('adImage').value.trim(),link:$('adLink').value.trim(),alt:'Advertisement',design:designState.ad,animationOn:$('adAnimOn').checked,animation:animState.ad,scene:sceneState.ad};
   if(section==='platforms')PLATFORMS.forEach(function(p){out.platforms[p]=$('plat-'+p).checked});
   if(section==='blockedWords')out.blockedWords=$('blockedWords').value.split('\n').map(function(w){return w.trim()}).filter(Boolean);
-  if(section==='postDesign'){out.postDesign=designState.postDesign;out.postAnimation=animState.postDesign;out.postScene=sceneState.post}
-  if(section==='experience')out.experience={downloadScene:sceneState.download,errorScene:sceneState.error};
+  if(section==='postDesign'){out.postDesign=designState.postDesign;out.postAnimationOn=$('postAnimOn').checked;out.postAnimation=animState.postDesign;out.postScene=sceneState.post}
+  if(section==='experience')out.experience={animationOn:$('experienceAnimOn').checked,downloadScene:sceneState.download,errorScene:sceneState.error};
   if(section==='animations')out.animations={on:$('animOn').checked,speed:$('animSpeed').value};
   return out;
 }
@@ -966,13 +980,13 @@ function validate(section){
    Saving/resetting one section must not wipe unsaved edits typed in other
    cards. captureForm/restoreForm keep other cards exactly as typed. */
 var SECTION_INPUTS={
-  maintenance:['maintOn','maintMsg','maintUntil','maintSchedOn','maintSchedStart','maintSchedEnd'],
-  banner:['bannerOn','bannerText','bannerLink','bannerSchedOn','bannerSchedStart','bannerSchedEnd'],
-  popup:['popupOn','popupTitle','popupText','popupLink','popupLinkText','popupSchedOn','popupSchedStart','popupSchedEnd'],
-  site:['siteName','siteLogo'], theme:['themeColor'],
-  social:['socialWhatsapp','socialTelegram','socialYoutube','socialTiktok','socialInstagram'],
-  ad:['adOn','adImage','adLink'], postDesign:['postTitle','postText','postLink'],
-  animations:['animOn','animSpeed'], experience:[],
+  maintenance:['maintOn','maintMsg','maintUntil','maintSchedOn','maintSchedStart','maintSchedEnd','maintAnimOn'],
+  banner:['bannerOn','bannerText','bannerLink','bannerSchedOn','bannerSchedStart','bannerSchedEnd','bannerAnimOn'],
+  popup:['popupOn','popupTitle','popupText','popupLink','popupLinkText','popupSchedOn','popupSchedStart','popupSchedEnd','popupAnimOn'],
+  site:['siteName','siteLogo','siteAnimOn'], theme:['themeColor'],
+  social:['socialWhatsapp','socialTelegram','socialYoutube','socialTiktok','socialInstagram','socialAnimOn'],
+  ad:['adOn','adImage','adLink','adAnimOn'], postDesign:['postTitle','postText','postLink','postAnimOn'],
+  animations:['animOn','animSpeed'], experience:['experienceAnimOn'],
   platforms:PLATFORMS.map(function(x){return 'plat-'+x}), blockedWords:['blockedWords']
 };
 var SECTION_SCENE_KEYS={maintenance:['maintenance'],banner:['banner'],popup:['popup'],site:['site'],
@@ -1008,6 +1022,7 @@ function restoreForm(cap,except,designOnly){
     if(designOnly){
       if(sec==='theme')skipInputs.themeColor=1;
       if(sec==='animations'){skipInputs.animOn=1;skipInputs.animSpeed=1}
+      if(FEATURE_ANIM_INPUT[sec])skipInputs[FEATURE_ANIM_INPUT[sec]]=1;
     }else{
       (SECTION_INPUTS[sec]||[]).forEach(function(id){skipInputs[id]=1});
     }
@@ -1049,14 +1064,16 @@ function renderStateLines(){
   function set(id,html){var el=$('state-'+id);if(el)el.innerHTML=html}
   var masterOn=!$('animOn')||$('animOn').checked;
   function look(key,feature,sceneKey){
+    var featureOn=!!($(FEATURE_ANIM_INPUT[key])&&$(FEATURE_ANIM_INPUT[key]).checked);
     return chip('Design',designName(designState[key]))+
-      chip('Animation',animName(animState[key]),animState[key]!=='none'&&masterOn)+
-      chip('Scene',sceneName(feature,sceneState[sceneKey]),sceneState[sceneKey]!=='none'&&masterOn)+
-      (masterOn?'':chip('Master switch','OFF — hidden',true));
+      chip('Animation',featureOn?'ON':'OFF',featureOn&&masterOn)+
+      chip('Animation style',animName(animState[key]),featureOn&&animState[key]!=='none'&&masterOn)+
+      chip('Scene',sceneName(feature,sceneState[sceneKey]),featureOn&&sceneState[sceneKey]!=='none'&&masterOn)+
+      (masterOn?'':chip('Master switch','OFF — all hidden',true));
   }
   set('animations',chip('Master switch',masterOn?'ON':'OFF',!masterOn)+
     chip('Speed',($('animSpeed')?$('animSpeed').value:'normal'))+
-    chip('Controls','ALL cards below'));
+    chip('Controls','ALL features — each feature also has its own switch')) ;
   var tplName=(TEMPLATE_CATALOG.find(function(t){return t[0]===templateState})||[])[1]||templateState;
   set('maintenance',chip('Maintenance',$('maintOn')&&$('maintOn').checked?'ON (closed)':'OFF (open)',$('maintOn')&&$('maintOn').checked)+chip('Page design',tplName,templateState!=='classic-center')+look('maintenance','maintenance','maintenance'));
   set('banner',chip('Banner',$('bannerOn')&&$('bannerOn').checked?'ON':'OFF',$('bannerOn')&&$('bannerOn').checked)+look('banner','banner','banner'));
@@ -1066,8 +1083,10 @@ function renderStateLines(){
   set('social',look('social','social','social'));
   set('ad',chip('Ad',$('adOn')&&$('adOn').checked?'ON':'OFF',$('adOn')&&$('adOn').checked)+look('ad','ad','ad'));
   set('postDesign',look('postDesign','post','post'));
-  set('experience',chip('Download scene',sceneName('download',sceneState.download),sceneState.download!=='none'&&masterOn)+
-    chip('Error scene',sceneName('error',sceneState.error),sceneState.error!=='none'&&masterOn)+
+  var expOn=!!($('experienceAnimOn')&&$('experienceAnimOn').checked);
+  set('experience',chip('Animation',expOn?'ON':'OFF',expOn&&masterOn)+
+    chip('Download scene',sceneName('download',sceneState.download),expOn&&sceneState.download!=='none'&&masterOn)+
+    chip('Error scene',sceneName('error',sceneState.error),expOn&&sceneState.error!=='none'&&masterOn)+
     (masterOn?'':chip('Master switch','OFF — plain icons',true)));
 }
 
@@ -1115,23 +1134,23 @@ function renderPreviews(){
   $('pvMaintenance').innerHTML=
     '<div class="gnt-maint-page pv-maint-page template-'+templateState+'"><div class="maint-inner'+pvAnim('maintenance')+'">'+
     '<div class="maint-brand">'+esc($('siteName').value.trim()||'GNT Downloader')+'</div>'+
-    sceneHtml('maintenance',sceneState.maintenance,'size-lg')+
+    pvSceneHtml('maintenance','maintenance',sceneState.maintenance,'size-lg')+
     '<h1>Under Maintenance</h1><p class="msg">'+esc($('maintMsg').value||'We are doing some work on the site. Please come back soon.')+'</p>'+
     until+countdown+'</div></div>'+
-    ((templateState==='classic-center'&&sceneState.maintenance==='none'&&animState.maintenance==='none')
+    ((templateState==='classic-center'&&!featureAnimOn('maintenance'))
       ?'<div class="pv-note">Default plain look — no animation, no scene.</div>':'')+
     ($('maintOn').checked?'':'<div class="pv-note">Preview only — maintenance is OFF right now.</div>');
 
   var bannerText=$('bannerText').value.trim()||'Your announcement will show here';
   $('pvBanner').innerHTML='<div class="pv-banner '+designState.banner+pvAnim('banner')+'">'+
-    sceneHtml('banner',sceneState.banner,'size-icon')+'<span>'+esc(bannerText)+'</span></div>'+
+    pvSceneHtml('banner','banner',sceneState.banner,'size-icon')+'<span>'+esc(bannerText)+'</span></div>'+
     '<div class="pv-empty">⬇️ Downloader starts here</div>'+
     (($('bannerOn').checked&&$('bannerText').value.trim())?'':'<div class="pv-note">Preview only — banner is OFF or text is empty.</div>');
 
   var popupTitle=$('popupTitle').value.trim()||'Welcome!';
   var popupText=$('popupText').value.trim()||'Your popup message will show here.';
   $('pvPopup').innerHTML='<div class="pv-popup '+designState.popup+'"><div class="box'+pvAnim('popup')+'">'+
-    (sceneState.popup!=='none'?'<div class="gnt-popup-scene">'+sceneHtml('popup',sceneState.popup,'size-md')+'</div>':'')+
+    (featureAnimOn('popup')&&sceneState.popup!=='none'?'<div class="gnt-popup-scene">'+pvSceneHtml('popup','popup',sceneState.popup,'size-md')+'</div>':'')+
     '<h3>'+esc(popupTitle)+'</h3><p>'+esc(popupText)+'</p>'+
     (safeUrl($('popupLink').value)?'<span class="go">'+esc($('popupLinkText').value||'Open')+'</span>':'')+
     '<span class="close">Close</span></div></div>'+
@@ -1140,7 +1159,7 @@ function renderPreviews(){
   var logo=safeUrl($('siteLogo').value);
   $('pvSite').innerHTML='<div class="pv-brand'+pvAnim('site')+'"><div class="mark '+designState.site+'">'+
     (logo?'<img src="'+esc(logo)+'" alt="" onerror="this.parentNode.textContent=\'GNT\'">':'GNT')+
-    (sceneState.site!=='none'?'<span class="gnt-logo-scene">'+sceneHtml('site',sceneState.site,'size-xs')+'</span>':'')+
+    (featureAnimOn('site')&&sceneState.site!=='none'?'<span class="gnt-logo-scene">'+pvSceneHtml('site','site',sceneState.site,'size-xs')+'</span>':'')+
     '</div><b>'+esc($('siteName').value.trim()||'GNT Downloader')+'</b></div>';
 
   $('pvTheme').innerHTML='<div style="text-align:center;padding:8px 0"><div style="background:'+esc(accent)+';color:#fff;font-weight:800;padding:14px;border-radius:13px">Download Button</div>'+
@@ -1150,34 +1169,34 @@ function renderPreviews(){
     .filter(function(x){return safeUrl($(x[1]).value)});
   if(!soc.length)soc=[['WhatsApp Channel','socialWhatsapp']];
   $('pvSocial').innerHTML='<div class="pv-social '+designState.social+pvAnim('social')+'">'+
-    soc.map(function(x){return '<span>'+sceneHtml('social',sceneState.social,'size-icon')+x[0]+'</span>'}).join('')+
+    soc.map(function(x){return '<span>'+pvSceneHtml('social','social',sceneState.social,'size-icon')+x[0]+'</span>'}).join('')+
     '<span>Email Support</span></div>';
 
   var adImg=safeUrl($('adImage').value);
   var adInner=adImg
     ? '<img src="'+esc(adImg)+'" alt="Ad preview" onerror="this.outerHTML=\'<div class=pv-empty>Ad image could not load. Check the image link.</div>\'">'
     : '<div style="min-height:130px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#fff;font-family:\'Plus Jakarta Sans\';font-size:24px;border-radius:14px">YOUR AD HERE</div>';
-  $('pvAd').innerHTML='<div class="pv-ad '+designState.ad+pvAnim('ad')+(sceneState.ad==='shine'?' gnt-ad-shine':'')+'">'+adInner+
-    (sceneState.ad!=='none'?'<span class="gnt-ad-scene">'+sceneHtml('ad',sceneState.ad,'size-sm')+'</span>':'')+'</div>'+
+  $('pvAd').innerHTML='<div class="pv-ad '+designState.ad+pvAnim('ad')+(featureAnimOn('ad')&&sceneState.ad==='shine'?' gnt-ad-shine':'')+'">'+adInner+
+    (featureAnimOn('ad')&&sceneState.ad!=='none'?'<span class="gnt-ad-scene">'+pvSceneHtml('ad','ad',sceneState.ad,'size-sm')+'</span>':'')+'</div>'+
     (($('adOn').checked&&adImg)?'':'<div class="pv-note">Preview only — ad is OFF or image link is empty.</div>');
 
   var pt=$('postTitle').value.trim()||'Latest update';
   var px=$('postText').value.trim()||'Your post text will show here for visitors.';
   $('pvPost').innerHTML='<div class="pv-post '+designState.postDesign+pvAnim('postDesign')+'">'+
-    (sceneState.post!=='none'?'<div class="gnt-post-scene">'+sceneHtml('post',sceneState.post,'size-sm')+'</div>':'')+
+    (featureAnimOn('postDesign')&&sceneState.post!=='none'?'<div class="gnt-post-scene">'+pvSceneHtml('postDesign','post',sceneState.post,'size-sm')+'</div>':'')+
     '<div class="gnt-post-body"><h3>'+esc(pt)+'</h3><p>'+esc(px)+'</p>'+
     (safeUrl($('postLink').value)?'<p style="margin-top:7px"><a>Open link</a></p>':'')+'</div></div>';
 
   var pvExp=$('pvExperience');
   if(pvExp){
-    var animsOn=!$('animOn')||$('animOn').checked; // OFF preview = plain icon/spinner, like the website
+    var animsOn=featureAnimOn('experience'); // master or feature OFF = plain icon/spinner, like the website
     pvExp.innerHTML='<div class="pv-experience">'+
       '<div class="pv-loading"><div class="fake-btn">'+
-        (animsOn&&sceneState.download!=='none'?sceneHtml('download',sceneState.download,'size-icon'):'<span>⏳</span>')+
+        (animsOn&&sceneState.download!=='none'?pvSceneHtml('experience','download',sceneState.download,'size-icon'):'<span>⏳</span>')+
         '<span>Working... 68%</span></div><div class="pv-progress"><i></i></div>'+
         '<p class="pv-note">While downloading</p></div>'+
       '<div class="pv-error">'+
-        (animsOn&&sceneState.error!=='none'?sceneHtml('error',sceneState.error,'size-sm'):'<span style="font-size:34px">⚠️</span>')+
+        (animsOn&&sceneState.error!=='none'?pvSceneHtml('experience','error',sceneState.error,'size-sm'):'<span style="font-size:34px">⚠️</span>')+
         '<div><strong>Couldn\'t process this link</strong><p>Please check the link and try again.</p></div></div>'+
       '<p class="pv-note">When a link fails</p></div>';
   }
@@ -1437,6 +1456,10 @@ function applyPreset(pr){
     download:(b.experience&&b.experience.downloadScene)||'none',error:(b.experience&&b.experience.errorScene)||'none'};
   $('bannerText').value=b.banner.text||'';$('bannerOn').checked=!!b.banner.on;
   $('popupTitle').value=b.popup.title||'';$('popupText').value=b.popup.text||'';$('popupOn').checked=!!b.popup.on;
+  /* theme never touches master or per-feature animation switches */
+  $('bannerAnimOn').checked=b.banner.animationOn===true;$('popupAnimOn').checked=b.popup.animationOn===true;
+  $('siteAnimOn').checked=b.site.animationOn===true;$('socialAnimOn').checked=b.social.animationOn===true;
+  $('adAnimOn').checked=b.ad.animationOn===true;$('postAnimOn').checked=b.postAnimationOn===true;
   /* theme itself: color + design style only */
   ['banner','popup','site','social','ad','postDesign'].forEach(function(k){designState[k]=pr.design});
   $('themeColor').value=pr.theme;
@@ -1453,7 +1476,7 @@ function applyPreset(pr){
   $('presetNote').textContent=pr.icon+' '+pr.name+' preview is on. Will change: main color + design style'+
     (withAnimScene?' + animations & scenes (ticked)':'')+(withText?' + banner/popup text ON (ticked)':'')+
     '. Will NOT change: '+(withAnimScene?'':'your animations & scenes, ')+(withText?'':'banner/popup text & ON/OFF, ')+
-    'Animations master switch, maintenance, posts, platforms, APIs. Tap Save Theme to make it live.';
+    'Animations master switch, every feature animation switch, maintenance, posts, platforms, APIs. Tap Save Theme to make it live.';
   THEME_SECTIONS.forEach(function(s){dirtySections.add(s)});
   updateSticky();
   toast(pr.name+' preview applied — tap Save Theme to make it live.',true);
@@ -1462,13 +1485,13 @@ function savePreset(){
   var merged=JSON.parse(JSON.stringify(S));
   THEME_SECTIONS.forEach(function(sec){
     var part=collectSection(sec);
-    if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
+    if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimationOn=part.postAnimationOn;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
     else merged[sec]=part[sec];
   });
   /* master switch + maintenance + experience are never part of a theme */
   merged.animations=JSON.parse(JSON.stringify(S.animations||{on:false,speed:'normal'}));
   merged.maintenance=JSON.parse(JSON.stringify(S.maintenance));
-  merged.experience=JSON.parse(JSON.stringify(S.experience||{downloadScene:'none',errorScene:'none'}));
+  merged.experience=JSON.parse(JSON.stringify(S.experience||{animationOn:false,downloadScene:'none',errorScene:'none'}));
   var pr=PRESETS.find(function(x){return x.id===activePreset});
   var cap=captureForm();
   busy($('presetSave'),true,'Saving theme...');
@@ -1504,22 +1527,22 @@ function undoPreset(){
 /* ---------- reset design settings ---------- */
 var DESIGN_SECTION_KEYS=['maintenance','banner','popup','site','theme','social','ad','postDesign','animations','experience'];
 var RESET_INFO={
-  maintenance:{name:'Maintenance',resets:'page design, animated scene and animation',stays:'your message, ON/OFF switch and schedule'},
-  banner:{name:'Banner',resets:'design, animated scene and animation',stays:'banner text, link, ON/OFF switch and schedule'},
-  popup:{name:'Popup',resets:'design, animated scene and animation',stays:'popup title, text, button, ON/OFF switch and schedule'},
-  site:{name:'Site Name & Logo',resets:'design, animated scene and animation',stays:'your site name and logo'},
+  maintenance:{name:'Maintenance',resets:'page design, animation switch OFF, animated scene and animation',stays:'your message, maintenance ON/OFF switch and schedule'},
+  banner:{name:'Banner',resets:'design, animation switch OFF, animated scene and animation',stays:'banner text, link, ON/OFF switch and schedule'},
+  popup:{name:'Popup',resets:'design, animation switch OFF, animated scene and animation',stays:'popup title, text, button, ON/OFF switch and schedule'},
+  site:{name:'Site Name & Logo',resets:'design, animation switch OFF, animated scene and animation',stays:'your site name and logo'},
   theme:{name:'Theme Color',resets:'main color (back to GNT green)',stays:'everything else'},
-  social:{name:'Social Links',resets:'design, animated scene and animation',stays:'all your social links'},
-  ad:{name:'Ad Banner',resets:'design, animated scene and animation',stays:'ad image, link and ON/OFF switch'},
-  postDesign:{name:'Posts',resets:'post design, animated scene and animation',stays:'all your posts'},
-  animations:{name:'Animations master switch',resets:'master switch OFF and speed back to Normal — default means no animation anywhere',stays:'the animation and scene chosen in each card'},
-  experience:{name:'Download & Error Scenes',resets:'both scenes to No Scene (plain spinner + plain warning icon)',stays:'everything else'}
+  social:{name:'Social Links',resets:'design, animation switch OFF, animated scene and animation',stays:'all your social links'},
+  ad:{name:'Ad Banner',resets:'design, animation switch OFF, animated scene and animation',stays:'ad image, link and ON/OFF switch'},
+  postDesign:{name:'Posts',resets:'post design, animation switch OFF, animated scene and animation',stays:'all your posts'},
+  animations:{name:'Animations master switch',resets:'master switch OFF and speed back to Normal — default means no animation anywhere',stays:'each feature animation switch and the animation/scene chosen in each card'},
+  experience:{name:'Download & Error Scenes',resets:'animation switch OFF and both scenes to No Scene (plain spinner + plain warning icon)',stays:'everything else'}
 };
 function collectDesignMerged(){
   var merged=JSON.parse(JSON.stringify(S));
   DESIGN_SECTION_KEYS.forEach(function(sec){
     var part=collectSection(sec);
-    if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
+    if(sec==='postDesign'){merged.postDesign=part.postDesign;merged.postAnimationOn=part.postAnimationOn;merged.postAnimation=part.postAnimation;merged.postScene=part.postScene}
     else merged[sec]=part[sec];
   });
   return merged;
@@ -1644,10 +1667,18 @@ $('stickySaveBtn').addEventListener('click',function(){
   chain.then(function(){busy($('stickySaveBtn'),false);updateSticky();loadStats()});
 });
 
-function ensureAnimationsOn(){
+function ensureAnimationsOn(featureKey){
+  var turned=[];
   var box=$('animOn');
-  if(box&&!box.checked){box.checked=true;dirtySections.add('animations');updateSticky();
-    toast('Animations master switch turned ON so your pick shows. Save to apply.',true)}
+  if(box&&!box.checked){box.checked=true;dirtySections.add('animations');turned.push('master switch')}
+  var featureBox=featureKey?$(FEATURE_ANIM_INPUT[featureKey]):null;
+  if(featureBox&&!featureBox.checked){
+    featureBox.checked=true;
+    dirtySections.add(featureKey);
+    turned.push('this feature animation switch');
+  }
+  if(turned.length){updateSticky();
+    toast('Turned ON: '+turned.join(' + ')+' so your pick shows. Save to apply.',true)}
 }
 document.addEventListener('click',function(e){
   var go=e.target.closest('[data-goto-view]');
@@ -1674,14 +1705,15 @@ document.addEventListener('click',function(e){
   var ao=e.target.closest('.anim-opt');
   if(ao){
     var apicker=ao.closest('[data-anim-picker]');
-    animState[apicker.dataset.animPicker]=ao.dataset.anim;if(ao.dataset.anim!=='none')ensureAnimationsOn();
+    animState[apicker.dataset.animPicker]=ao.dataset.anim;if(ao.dataset.anim!=='none')ensureAnimationsOn(apicker.dataset.animPicker);
     apicker.querySelectorAll('.anim-opt').forEach(function(b){b.classList.toggle('selected',b===ao)});
     renderPreviews();return;
   }
   var so=e.target.closest('.scene-opt');
   if(so){
     var spicker=so.closest('[data-scene-picker]');
-    sceneState[spicker.dataset.scenePicker]=so.dataset.scene;if(so.dataset.scene!=='none')ensureAnimationsOn();
+    sceneState[spicker.dataset.scenePicker]=so.dataset.scene;
+    if(so.dataset.scene!=='none')ensureAnimationsOn(spicker.dataset.scenePicker==='post'?'postDesign':(spicker.dataset.scenePicker==='download'||spicker.dataset.scenePicker==='error')?'experience':spicker.dataset.scenePicker);
     spicker.querySelectorAll('.scene-opt').forEach(function(b){b.classList.toggle('selected',b===so)});
     renderPreviews();return;
   }

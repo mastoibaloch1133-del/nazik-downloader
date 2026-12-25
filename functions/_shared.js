@@ -8,19 +8,20 @@ export const PLATFORMS = ['youtube','tiktok','instagram','facebook','twitter','p
 // owner picks them himself in that feature's own card.
 export function defaultSettings(){
   return {
-    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animation:'none', template:'classic-center', scene:'none', schedule:{ on:false, start:'', end:'' } },
-    banner:{ on:false, text:'', link:'', design:'classic', animation:'none', scene:'none', schedule:{ on:false, start:'', end:'' } },
-    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animation:'none', scene:'none', schedule:{ on:false, start:'', end:'' } },
+    maintenance:{ on:false, message:'We are doing some work on the site. Please come back soon.', until:'', design:'classic', animationOn:false, animation:'none', template:'classic-center', scene:'none', schedule:{ on:false, start:'', end:'' } },
+    banner:{ on:false, text:'', link:'', design:'classic', animationOn:false, animation:'none', scene:'none', schedule:{ on:false, start:'', end:'' } },
+    popup:{ on:false, title:'', text:'', link:'', linkText:'Open', design:'classic', animationOn:false, animation:'none', scene:'none', schedule:{ on:false, start:'', end:'' } },
     posts:[],
     postDesign:'classic',
+    postAnimationOn:false,
     postAnimation:'none',
     postScene:'none',
-    site:{ name:'GNT Downloader', logo:'', design:'classic', animation:'none', scene:'none' },
-    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animation:'none', scene:'none' },
+    site:{ name:'GNT Downloader', logo:'', design:'classic', animationOn:false, animation:'none', scene:'none' },
+    social:{ whatsapp:'https://whatsapp.com/channel/0029VbDLdAz5K3zUnAgCuv2S', telegram:'', youtube:'', tiktok:'', instagram:'', design:'classic', animationOn:false, animation:'none', scene:'none' },
     theme:{ accent:'#10a37f' },
-    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animation:'none', scene:'none' },
+    ad:{ on:false, image:'', link:'', alt:'Advertisement', design:'classic', animationOn:false, animation:'none', scene:'none' },
     animations:{ on:false, speed:'normal' },
-    experience:{ downloadScene:'none', errorScene:'none' },
+    experience:{ animationOn:false, downloadScene:'none', errorScene:'none' },
     platforms:Object.fromEntries(PLATFORMS.map(p=>[p,true])),
     blockedWords:[],
     customApis:[]
@@ -59,8 +60,8 @@ export async function saveSettings(env, settings){
 export function publicSettings(s){
   return {
     maintenance:s.maintenance, banner:s.banner, popup:s.popup,
-    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimation:s.postAnimation||'none', postScene:s.postScene||'none',
-    experience:s.experience||{ downloadScene:'none', errorScene:'none' },
+    posts:(s.posts||[]).filter(p=>p && p.visible!==false), postDesign:s.postDesign||'classic', postAnimationOn:s.postAnimationOn===true, postAnimation:s.postAnimation||'none', postScene:s.postScene||'none',
+    experience:s.experience||{ animationOn:false, downloadScene:'none', errorScene:'none' },
     animations:s.animations||{ on:false, speed:'normal' },
     site:s.site, social:s.social, theme:s.theme, ad:s.ad,
     platforms:s.platforms
@@ -256,27 +257,28 @@ export function sanitizeSettings(input){
   const o = (k)=> (s[k] && typeof s[k]==='object' && !Array.isArray(s[k])) ? s[k] : {};
   let m=o('maintenance'), b=o('banner'), pp=o('popup'), site=o('site'), soc=o('social'), th=o('theme'), ad=o('ad'), anim=o('animations'), exp=o('experience');
   d.maintenance={ on:bool(m.on), message:str(m.message,500)||d.maintenance.message,
-    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animation:animation(m.animation,'none'),
+    until:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str(m.until,30))?str(m.until,30):'', design:design(m.design), animationOn:bool(m.animationOn), animation:animation(m.animation,'none'),
     template:maintTemplate(m.template,m.design), scene:scene('maintenance',m.scene,'none'), schedule:schedule(m.schedule) };
-  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animation:animation(b.animation,'none'), scene:scene('banner',b.scene,'none'), schedule:schedule(b.schedule) };
+  d.banner={ on:bool(b.on), text:str(b.text,300), link:safeUrl(b.link), design:design(b.design), animationOn:bool(b.animationOn), animation:animation(b.animation,'none'), scene:scene('banner',b.scene,'none'), schedule:schedule(b.schedule) };
   d.popup={ on:bool(pp.on), title:str(pp.title,200), text:str(pp.text,1000), link:safeUrl(pp.link),
-    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animation:animation(pp.animation,'none'), scene:scene('popup',pp.scene,'none'), schedule:schedule(pp.schedule) };
+    linkText:str(pp.linkText,60)||'Open', design:design(pp.design), animationOn:bool(pp.animationOn), animation:animation(pp.animation,'none'), scene:scene('popup',pp.scene,'none'), schedule:schedule(pp.schedule) };
   d.posts=(Array.isArray(s.posts)?s.posts:[]).slice(0,100).map(p=>({
     id:str(p&&p.id,60)||('p'+Math.random().toString(36).slice(2,10)),
     title:str(p&&p.title,200), text:str(p&&p.text,2000), link:safeUrl(p&&p.link),
     visible:!(p&&p.visible===false), createdAt:str(p&&p.createdAt,40)
   })).filter(p=>p.title||p.text);
   d.postDesign=design(s.postDesign);
+  d.postAnimationOn=bool(s.postAnimationOn);
   d.postAnimation=animation(s.postAnimation,'none');
   d.postScene=scene('post',s.postScene,'none');
-  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design), animation:animation(site.animation,'none'), scene:scene('site',site.scene,'none') };
+  d.site={ name:str(site.name,80)||'GNT Downloader', logo:safeUrl(site.logo), design:design(site.design), animationOn:bool(site.animationOn), animation:animation(site.animation,'none'), scene:scene('site',site.scene,'none') };
   d.social={ whatsapp:safeUrl(soc.whatsapp), telegram:safeUrl(soc.telegram), youtube:safeUrl(soc.youtube),
-    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design), animation:animation(soc.animation,'none'), scene:scene('social',soc.scene,'none') };
+    tiktok:safeUrl(soc.tiktok), instagram:safeUrl(soc.instagram), design:design(soc.design), animationOn:bool(soc.animationOn), animation:animation(soc.animation,'none'), scene:scene('social',soc.scene,'none') };
   d.theme={ accent:/^#[0-9a-fA-F]{6}$/.test(str(th.accent,10))?str(th.accent,10):'#10a37f' };
   d.ad={ on:bool(ad.on), image:safeUrl(ad.image), link:safeUrl(ad.link),
-    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animation:animation(ad.animation,'none'), scene:scene('ad',ad.scene,'none') };
+    alt:str(ad.alt,120)||'Advertisement', design:design(ad.design), animationOn:bool(ad.animationOn), animation:animation(ad.animation,'none'), scene:scene('ad',ad.scene,'none') };
   d.animations={ on:anim.on===true, speed:ANIMATION_SPEEDS.includes(anim.speed)?anim.speed:'normal' };
-  d.experience={ downloadScene:scene('download',exp.downloadScene,'none'), errorScene:scene('error',exp.errorScene,'none') };
+  d.experience={ animationOn:bool(exp.animationOn), downloadScene:scene('download',exp.downloadScene,'none'), errorScene:scene('error',exp.errorScene,'none') };
   const plats=o('platforms');
   for(const p of PLATFORMS) d.platforms[p]=plats[p]!==false;
   d.blockedWords=(Array.isArray(s.blockedWords)?s.blockedWords:[]).map(w=>str(w,200)).filter(Boolean).slice(0,200);
@@ -312,7 +314,7 @@ export function applyDesignReset(input, section){
     s.social=JSON.parse(JSON.stringify(d.social));
     s.theme=JSON.parse(JSON.stringify(d.theme));
     s.ad=JSON.parse(JSON.stringify(d.ad));
-    s.postDesign=d.postDesign; s.postAnimation=d.postAnimation; s.postScene=d.postScene;
+    s.postDesign=d.postDesign; s.postAnimationOn=d.postAnimationOn; s.postAnimation=d.postAnimation; s.postScene=d.postScene;
     s.animations=JSON.parse(JSON.stringify(d.animations));
     s.experience=JSON.parse(JSON.stringify(d.experience));
     return s;
@@ -322,12 +324,14 @@ export function applyDesignReset(input, section){
     switch(sec){
       case 'maintenance':
         s.maintenance.design=d.maintenance.design;
+        s.maintenance.animationOn=d.maintenance.animationOn;
         s.maintenance.animation=d.maintenance.animation;
         s.maintenance.template=d.maintenance.template;
         s.maintenance.scene=d.maintenance.scene;
         break;
       case 'banner': case 'popup': case 'site': case 'social': case 'ad':
         s[sec].design=d[sec].design;
+        s[sec].animationOn=d[sec].animationOn;
         s[sec].animation=d[sec].animation;
         s[sec].scene=d[sec].scene;
         break;
@@ -339,11 +343,12 @@ export function applyDesignReset(input, section){
         break;
       case 'postDesign':
         s.postDesign=d.postDesign;
+        s.postAnimationOn=d.postAnimationOn;
         s.postAnimation=d.postAnimation;
         s.postScene=d.postScene;
         break;
       case 'experience':
-        s.experience={ downloadScene:d.experience.downloadScene, errorScene:d.experience.errorScene };
+        s.experience={ animationOn:d.experience.animationOn, downloadScene:d.experience.downloadScene, errorScene:d.experience.errorScene };
         break;
       default:
         return null;
