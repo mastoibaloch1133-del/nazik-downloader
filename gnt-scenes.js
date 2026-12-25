@@ -155,6 +155,7 @@ var CSS = `
 
 /* Full maintenance page templates (public page + admin preview) */
 .gnt-maint-page{position:relative;isolation:isolate;overflow:hidden;text-align:center;
+.gnt-maint.gnt-maint-page{position:fixed;inset:0;z-index:9999;display:flex;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   background:radial-gradient(circle at 50% 0%,rgba(16,163,127,.18),transparent 55%),var(--bg,#f7f7f5);color:var(--text,#111)}
 .gnt-maint-page .maint-inner{position:relative;z-index:2;max-width:620px;width:100%;margin:auto;padding:38px 26px}
 .gnt-maint-page h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:16px 0 12px;letter-spacing:-.03em}

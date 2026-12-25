@@ -1285,6 +1285,7 @@ img{max-width:100%;display:block}
 .gnt-banner{display:flex;align-items:center;justify-content:center;gap:10px}
 .gnt-banner .gnt-scene{width:34px}
 .gnt-maint{display:grid;place-items:center;padding:24px}
+.gnt-maint.gnt-maint-page{position:fixed;inset:0;z-index:9999;display:flex;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .gnt-maint .maint-inner{width:100%}
 .gnt-popup .gnt-popup-scene{display:flex;justify-content:center;margin-bottom:8px}
 .gnt-post{display:flex;gap:16px;align-items:flex-start}
@@ -1700,6 +1701,14 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
     document.body.style.overflow = open ? 'hidden' : '';
   });
 
+  window.addEventListener('resize', () => {
+    if(window.innerWidth >= 860 && mobileNav.classList.contains('open')){
+      mobileNav.classList.remove('open');
+      menuIcon.className = 'bi bi-list';
+      document.body.style.overflow = '';
+    }
+  });
+
   window.scrollToId = (id) => {
     const el = $(id);
     if(!el) return;
@@ -1974,7 +1983,10 @@ body.gnt-scenes-off .gnt-ad.gnt-ad-shine:after{animation:none;opacity:0}
             (link ? '<a class="go" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(s.popup.linkText || 'Open') + '</a>' : '') +
             '<button type="button" class="close">Close</button></div></div>';
           document.body.appendChild(wrap);
-          const close = () => { wrap.remove(); try{ sessionStorage.setItem(key,'1'); }catch(e){} };
+          document.body.style.overflow = 'hidden';
+          const close = () => { wrap.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); try{ sessionStorage.setItem(key,'1'); }catch(e){} };
+          const onKey = e => { if(e.key === 'Escape') close(); };
+          document.addEventListener('keydown', onKey);
           wrap.querySelector('.close').addEventListener('click', close);
           wrap.addEventListener('click', e => { if(e.target === wrap) close(); });
         }
